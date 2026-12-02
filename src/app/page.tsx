@@ -1,69 +1,227 @@
-import Image from "next/image";
+import { siteConfig } from "@/config/site";
+import { formatMoney } from "@/lib/currency";
+import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { PaymentDemo } from "@/components/foundation/payment-demo";
 
-export default function Home() {
+const TOKEN_SWATCHES: readonly {
+  name: string;
+  token: string;
+  className: string;
+  usage: string;
+}[] = [
+  {
+    name: "Primary",
+    token: "--primary",
+    className: "bg-primary",
+    usage: "Primary CTAs, links, focus rings",
+  },
+  {
+    name: "Primary hover",
+    token: "--primary-hover",
+    className: "bg-primary-hover",
+    usage: "Hover states on primary actions",
+  },
+  {
+    name: "Deep forest",
+    token: "--forest",
+    className: "bg-forest",
+    usage: "Hero bands, footer anchor",
+  },
+  {
+    name: "Accent",
+    token: "--accent",
+    className: "bg-accent",
+    usage: "Verified badges, positive trends",
+  },
+  {
+    name: "Featured gold",
+    token: "--featured",
+    className: "bg-featured",
+    usage: "Premium listing pills only",
+  },
+  {
+    name: "Primary soft",
+    token: "--primary-soft",
+    className: "bg-primary-soft",
+    usage: "Active nav, tinted chips",
+  },
+  {
+    name: "Muted",
+    token: "--muted",
+    className: "bg-muted",
+    usage: "Filters, skeletons, zebra rows",
+  },
+  {
+    name: "Border",
+    token: "--border",
+    className: "bg-border",
+    usage: "Card dividers, input outlines",
+  },
+];
+
+function SkeletonPropertyCard() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <Card className="overflow-hidden">
+      <Skeleton className="aspect-[4/3] w-full rounded-none" />
+      <CardContent className="space-y-3 pt-4">
+        <Skeleton className="h-6 w-2/3" />
+        <Skeleton className="h-4 w-1/2" />
+        <div className="flex gap-2 pt-1">
+          <Skeleton className="h-7 w-16" />
+          <Skeleton className="h-7 w-16" />
+          <Skeleton className="h-7 w-16" />
+        </div>
+      </CardContent>
+      <div className="border-t border-border p-4">
+        <Skeleton className="h-8 w-32" />
+      </div>
+    </Card>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <div>
+      <section className="relative overflow-hidden bg-forest text-forest-foreground">
+        <div
+          className="pointer-events-none absolute -right-24 -top-32 size-96 rounded-full bg-primary/25 blur-3xl"
+          aria-hidden="true"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+        <div
+          className="pointer-events-none absolute -bottom-40 left-1/3 size-80 rounded-full bg-accent/15 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="container-page relative py-16 sm:py-24">
+          <span className="inline-flex items-center gap-2 rounded-full border border-forest-foreground/25 bg-forest-foreground/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-forest-foreground/85">
+            <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+            Phase 0 · Foundation
+          </span>
+
+          <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight sm:text-6xl">
+            ChrisHomes
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+          <p className="mt-4 max-w-2xl font-display text-xl font-semibold text-forest-foreground/90 sm:text-2xl">
+            {siteConfig.tagline}
+          </p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-forest-foreground/65 sm:text-base">
+            Phase 0 foundation: green design system, app shell, static payment safety.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="#design-system"
+              className="inline-flex h-11 items-center justify-center rounded-lg bg-forest-foreground px-6 text-sm font-semibold text-forest transition-colors hover:bg-forest-foreground/90"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
+              Explore the foundation
+            </a>
             <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="#payments"
+              className="inline-flex h-11 items-center justify-center rounded-lg border border-forest-foreground/30 px-6 text-sm font-semibold text-forest-foreground transition-colors hover:bg-forest-foreground/10"
             >
-              Learning
-            </a>{" "}
-            center.
+              Static payment safety
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="design-system" className="container-page scroll-mt-24 py-14">
+        <div className="max-w-2xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+            Design system
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
+            Emerald and forest green, in light and dark
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            Every surface, card, and control reads from semantic tokens. Switch the theme from the
+            header to verify both modes — no hardcoded surfaces.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {TOKEN_SWATCHES.map((swatch) => (
+            <div key={swatch.token} className="rounded-xl border border-border bg-card p-3">
+              <div className={cn("h-20 rounded-lg border border-border/60", swatch.className)} />
+              <p className="mt-3 text-sm font-semibold text-foreground">{swatch.name}</p>
+              <p className="font-mono text-xs text-muted-foreground">{swatch.token}</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">{swatch.usage}</p>
+            </div>
+          ))}
         </div>
-      </main>
+      </section>
+
+      <section className="container-page pb-14">
+        <Card>
+          <CardHeader>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+              Typography
+            </p>
+            <CardTitle className="text-2xl sm:text-3xl">
+              Find your next home across Nigeria
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-5">
+            <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
+              Plus Jakarta Sans carries display headings with Inter for body copy, labels, and
+              prices. All figures use tabular numerals so listing prices align cleanly in cards and
+              tables.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="tnum font-display text-2xl font-bold text-foreground">
+                {formatMoney(300_000_000, "NGN")}
+              </span>
+              <Badge variant="primary">New listing</Badge>
+              <Badge variant="verified">Verified agent</Badge>
+              <Badge variant="featured">Premium</Badge>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+
+      <section className="container-page pb-14">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+              Loading states
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
+              Property card skeletons
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm text-muted-foreground">
+            Shimmer placeholders keep layout stable while live listings load.
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <SkeletonPropertyCard />
+          <SkeletonPropertyCard />
+          <SkeletonPropertyCard />
+        </div>
+      </section>
+
+      <section id="payments" className="container-page scroll-mt-24 pb-16">
+        <div className="max-w-2xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+            Payments
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl">
+            Static payment safety
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            ChrisHomes has no online payments. Every pay, boost, or upgrade trigger shows the same
+            deterministic notice below — in dialog or inline banner form.
+          </p>
+        </div>
+
+        <div className="mt-6">
+          <PaymentDemo />
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,26 +1,188 @@
 @import "tailwindcss";
 
+/* Class-based dark mode — the boot script in the root layout sets `.dark` before paint. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* ChrisHomes Emerald / Forest tokens — Light mode (D-004) */
+  /* QA-04: interactive fills use emerald-700 so white text clears WCAG AA (5.49:1). */
+  --primary: #047857;
+  --primary-hover: #065f46;
+  --primary-foreground: #ffffff;
+  --primary-soft: #ecfdf5;
+  --forest: #064e3b;
+  --forest-foreground: #ecfdf5;
+  --forest-muted: #a7f3d0;
+  --accent: #10b981;
+  --featured: #d97706;
+  --background: #f8fafc;
+  --card: #ffffff;
+  --muted: #f1f5f9;
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: var(--primary);
+  --destructive: #dc2626;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* ChrisHomes Emerald / Forest tokens — Dark mode (D-004) */
+  --primary: #10b981;
+  --primary-hover: #34d399;
+  --primary-foreground: #052e22;
+  --primary-soft: #064e3b;
+  --forest: #022c22;
+  --forest-foreground: #ecfdf5;
+  --forest-muted: #a7f3d0;
+  --accent: #34d399;
+  --featured: #f59e0b;
+  --background: #090f0d;
+  --card: #111a17;
+  --muted: #1a2622;
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a3b8;
+  --border: #24342f;
+  --input: #2f423c;
+  --ring: var(--primary);
+  --destructive: #f87171;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-forest: var(--forest);
+  --color-forest-foreground: var(--forest-foreground);
+  --color-forest-muted: var(--forest-muted);
+  --color-accent: var(--accent);
+  --color-featured: var(--featured);
+  --color-destructive: var(--destructive);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --default-font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  --container-content: 80rem;
+  --shadow-popover: 0 18px 44px -22px rgb(2 6 23 / 0.45);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 28%, transparent);
+    color: var(--foreground);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Page gutter: max 1280px content with mobile-first responsive padding. */
+  .container-page {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 80rem;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .shimmer {
+    background-image: linear-gradient(
+      100deg,
+      var(--muted) 20%,
+      color-mix(in oklab, var(--muted) 55%, var(--card)) 45%,
+      var(--muted) 70%
+    );
+    background-size: 220% 100%;
+    animation: chrishomes-shimmer 1.7s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes chrishomes-shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
