@@ -1,7 +1,7 @@
 "use client";
 
 import { TriangleAlert, X } from "lucide-react";
-import { useId, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { useModal } from "@/components/ui/use-modal";
@@ -24,10 +24,28 @@ export function PaymentErrorDialog({
   className,
 }: PaymentErrorDialogProps) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
   const descriptionId = useId();
 
-  useModal(open, () => onOpenChange(false), panelRef);
+  /*
+   * Capture the trigger before useModal focuses the panel, so Escape, backdrop,
+   * and Close-button dismissal all return focus to the element that opened it.
+   */
+  useEffect(() => {
+    if (!open) return;
+
+    const active = document.activeElement;
+    returnFocusRef.current =
+      active instanceof HTMLElement &&
+      active !== document.body &&
+      active !== document.documentElement &&
+      active.tagName !== "SCRIPT"
+        ? active
+        : null;
+  }, [open]);
+
+  useModal(open, () => onOpenChange(false), panelRef, returnFocusRef);
 
   if (!open) return null;
 

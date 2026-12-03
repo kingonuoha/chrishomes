@@ -28,9 +28,12 @@ const TYPE_ROUTES: readonly SitemapRoute[] = CATEGORIES.flatMap((category) =>
 /**
  * Indexable ChrisHomes routes only.
  *
+ * Every entry is a static, query-less path whose page emits `index, follow`.
  * Utility and noindex routes (`/saved`, `/login`, `/register`, `/pricing`,
- * `/post-property`) are intentionally excluded. No upstream calls are made;
- * `lastModified` is the build/request timestamp.
+ * `/post-property`, `/requests/create`, `/not-found-page`) and live detail
+ * routes (`/property/*`, profiles, reports, area guides) are intentionally
+ * excluded: details are discovered by crawling, never enumerated here. No
+ * upstream calls are made; `lastModified` is the build/request timestamp.
  */
 const ROUTES: readonly SitemapRoute[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
@@ -51,6 +54,8 @@ const ROUTES: readonly SitemapRoute[] = [
   { path: "/about-us", priority: 0.5, changeFrequency: "monthly" },
   { path: "/contact-us", priority: 0.5, changeFrequency: "monthly" },
   { path: "/frequently-asked-questions", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/terms-of-use", priority: 0.3, changeFrequency: "yearly" },
 
   // Curated top Nigerian locations (state + locality landing routes).
   { path: "/for-sale/lagos", priority: 0.8, changeFrequency: "weekly" },

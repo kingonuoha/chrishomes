@@ -122,7 +122,7 @@ export const primaryNav: readonly NavigationItem[] = [
       {
         links: [
           { label: "All market data", href: "/market-trends", icon: TrendingUp },
-          { label: "Market reports", href: "/market-trends/market-reports", icon: Newspaper },
+          { label: "Market reports", href: "/market-reports", icon: Newspaper },
           { label: "Area guides", href: "/area-guides", icon: Compass },
         ],
       },

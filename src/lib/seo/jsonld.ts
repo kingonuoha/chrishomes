@@ -24,8 +24,12 @@ export function withContext(value: JsonLdObject): JsonLdObject {
   return { "@context": SCHEMA_CONTEXT, ...value };
 }
 
-const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
-const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+/**
+ * Stable node ids shared by every page, so cross-references emitted in separate
+ * `<JsonLd>` blocks resolve against the layout's `Organization`/`WebSite`.
+ */
+export const ORGANIZATION_NODE_ID = `${SITE_ORIGIN}/#organization`;
+export const WEBSITE_NODE_ID = `${SITE_ORIGIN}/#website`;
 
 function trimmed(value: string | null | undefined): string | null {
   if (typeof value !== "string") {
@@ -243,7 +247,7 @@ export function organizationJsonLd(): JsonLdObject {
 
   return withContext({
     "@type": "Organization",
-    "@id": ORGANIZATION_ID,
+    "@id": ORGANIZATION_NODE_ID,
     name: siteConfig.name,
     url: `${SITE_ORIGIN}/`,
     logo: {
@@ -264,12 +268,12 @@ export function organizationJsonLd(): JsonLdObject {
 export function websiteJsonLd(): JsonLdObject {
   return withContext({
     "@type": "WebSite",
-    "@id": WEBSITE_ID,
+    "@id": WEBSITE_NODE_ID,
     url: `${SITE_ORIGIN}/`,
     name: siteConfig.name,
     description: siteConfig.description,
     inLanguage: "en-NG",
-    publisher: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_NODE_ID },
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_ORIGIN}/for-sale?keywords={search_term_string}`,
@@ -280,7 +284,12 @@ export function websiteJsonLd(): JsonLdObject {
 
 export interface BreadcrumbInput {
   label: string;
-  href: string;
+  /**
+   * The level's own page. Omitted only when the hierarchy has no route for
+   * that level (for example a state inside the area-guides tree); a wrong or
+   * dead URL is worse than no `item`.
+   */
+  href?: string;
 }
 
 /** `BreadcrumbList` starting at position 1. */
@@ -291,7 +300,7 @@ export function breadcrumbJsonLd(items: readonly BreadcrumbInput[]): JsonLdObjec
       "@type": "ListItem",
       position: index + 1,
       name: item.label,
-      item: absoluteUrl(item.href),
+      ...(item.href ? { item: absoluteUrl(item.href) } : {}),
     })),
   });
 }
@@ -352,8 +361,8 @@ export function collectionPageJsonLd({
     name,
     description,
     inLanguage: "en-NG",
-    isPartOf: { "@id": WEBSITE_ID },
-    publisher: { "@id": ORGANIZATION_ID },
+    isPartOf: { "@id": WEBSITE_NODE_ID },
+    publisher: { "@id": ORGANIZATION_NODE_ID },
   });
 }
 
@@ -395,15 +404,15 @@ export function profilePageJsonLd({
     name,
     description,
     inLanguage: "en-NG",
-    isPartOf: { "@id": WEBSITE_ID },
-    publisher: { "@id": ORGANIZATION_ID },
+    isPartOf: { "@id": WEBSITE_NODE_ID },
+    publisher: { "@id": ORGANIZATION_NODE_ID },
     mainEntity: {
       "@type": type,
       name,
       url,
       ...(image ? { image } : {}),
       ...(address ? { address } : {}),
-      memberOf: { "@id": WEBSITE_ID },
+      memberOf: { "@id": WEBSITE_NODE_ID },
     },
   });
 }
@@ -512,76 +521,164 @@ export function faqJsonLd(faqs: readonly FaqInput[]): JsonLdObject | null {
   });
 }
 
-export interface DatasetRow {
-  label: string;
-  value: string | number;
-  unit?: string;
-}
-
 export interface DatasetInput {
   name: string;
   description: string;
-  metricSlug: string;
+  /** Site-relative page that publishes the table. */
+  path: string;
+  /** 1-based table position; builds a page-unique `@id` fragment. */
+  index: number;
   periodLabel: string;
-  rows: readonly DatasetRow[];
+  headers: readonly string[];
 }
 
-/** `Dataset` for a market-trends metric (GEO citation surface). */
+/**
+ * `Dataset` for one visible market-trends table (GEO citation surface).
+ * `variableMeasured` mirrors the table's own column headers, so no invented
+ * metric can appear; `temporalCoverage` is the release period the page shows.
+ */
 export function datasetJsonLd({
   name,
   description,
-  metricSlug,
+  path,
+  index,
   periodLabel,
-  rows,
+  headers,
 }: DatasetInput): JsonLdObject {
+  const url = absoluteUrl(path);
+  const measured = headers.map((header) => header.trim()).filter((header) => header.length > 0);
+
   return withContext({
     "@type": "Dataset",
+    "@id": `${url}#dataset-${index}`,
     name,
     description,
-    url: absoluteUrl(`/market-trends/${metricSlug}`),
-    temporalCoverage: periodLabel,
+    url,
+    ...(trimmed(periodLabel) ? { temporalCoverage: periodLabel } : {}),
+    ...(measured.length > 0
+      ? {
+          variableMeasured: measured.map((label) => ({
+            "@type": "PropertyValue",
+            name: label,
+          })),
+        }
+      : {}),
     inLanguage: "en-NG",
     isAccessibleForFree: true,
-    creator: { "@id": ORGANIZATION_ID },
-    variableMeasured: rows.map((row) => ({
-      "@type": "PropertyValue",
-      name: row.label,
-      value: row.value,
-      ...(trimmed(row.unit) ? { unitText: row.unit } : {}),
-    })),
+    creator: { "@id": ORGANIZATION_NODE_ID },
+    publisher: { "@id": ORGANIZATION_NODE_ID },
+    isPartOf: { "@id": WEBSITE_NODE_ID },
   });
 }
 
 export interface DataCatalogDatasetInput {
   name: string;
-  description: string;
-  metricSlug: string;
+  path: string;
+  index: number;
 }
 
 export interface DataCatalogInput {
   name: string;
   description: string;
+  path: string;
   datasets: readonly DataCatalogDatasetInput[];
 }
 
-/** `DataCatalog` wrapping the ChrisHomes market datasets. */
+/** `DataCatalog` wrapping the ChrisHomes market datasets on one page. */
 export function dataCatalogJsonLd({
   name,
   description,
+  path,
   datasets,
 }: DataCatalogInput): JsonLdObject {
+  const url = absoluteUrl(path);
+
   return withContext({
     "@type": "DataCatalog",
+    "@id": `${url}#datacatalog`,
     name,
     description,
-    url: absoluteUrl("/market-trends"),
+    url,
     inLanguage: "en-NG",
-    creator: { "@id": ORGANIZATION_ID },
+    creator: { "@id": ORGANIZATION_NODE_ID },
+    publisher: { "@id": ORGANIZATION_NODE_ID },
+    isPartOf: { "@id": WEBSITE_NODE_ID },
     dataset: datasets.map((dataset) => ({
       "@type": "Dataset",
+      "@id": `${absoluteUrl(dataset.path)}#dataset-${dataset.index}`,
       name: dataset.name,
-      description: dataset.description,
-      url: absoluteUrl(`/market-trends/${dataset.metricSlug}`),
+      url: absoluteUrl(dataset.path),
     })),
+  });
+}
+
+export interface ArticleInput {
+  headline: string;
+  description: string;
+  path: string;
+  /** Same-origin image URL (`mediaProxyUrl(...)`), already absolute. */
+  imageUrl?: string | null;
+  /** Emitted only when the page shows a real publication date. */
+  datePublished?: string | null;
+  /** Extra entity the article is about, e.g. a guide's `Place`. */
+  about?: JsonLdObject;
+}
+
+/** `Article` for market reports and area guides. */
+export function articleJsonLd({
+  headline,
+  description,
+  path,
+  imageUrl,
+  datePublished,
+  about,
+}: ArticleInput): JsonLdObject {
+  const url = absoluteUrl(path);
+  const image = siteAssetUrl(imageUrl);
+  const published = isoDate(datePublished);
+
+  return withContext({
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline,
+    description,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    inLanguage: "en-NG",
+    ...(image ? { image } : {}),
+    ...(published ? { datePublished: published } : {}),
+    ...(about ? { about } : {}),
+    publisher: { "@id": ORGANIZATION_NODE_ID },
+    isPartOf: { "@id": WEBSITE_NODE_ID },
+  });
+}
+
+export type WebPageSchemaType = "WebPage" | "AboutPage" | "ContactPage";
+
+export interface WebPageInput {
+  type?: WebPageSchemaType;
+  name: string;
+  description: string;
+  path: string;
+}
+
+/** `WebPage` / `AboutPage` / `ContactPage` for information and legal routes. */
+export function webPageJsonLd({
+  type = "WebPage",
+  name,
+  description,
+  path,
+}: WebPageInput): JsonLdObject {
+  const url = absoluteUrl(path);
+
+  return withContext({
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    inLanguage: "en-NG",
+    isPartOf: { "@id": WEBSITE_NODE_ID },
+    publisher: { "@id": ORGANIZATION_NODE_ID },
   });
 }

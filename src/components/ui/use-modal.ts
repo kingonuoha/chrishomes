@@ -21,8 +21,10 @@ export function useModal(
   open: boolean,
   onClose: () => void,
   containerRef: RefObject<HTMLElement | null>,
+  returnFocusRef?: RefObject<HTMLElement | null>,
 ): void {
   const onCloseRef = useRef(onClose);
+  const restoreFrameRef = useRef<number | null>(null);
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -34,8 +36,19 @@ export function useModal(
     const container = containerRef.current;
     if (!container) return;
 
-    const previouslyFocused =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (restoreFrameRef.current !== null) {
+      window.cancelAnimationFrame(restoreFrameRef.current);
+      restoreFrameRef.current = null;
+    }
+
+    const activeElement = document.activeElement;
+    const preferred = returnFocusRef?.current ?? null;
+    const previouslyFocused = isRestorable(preferred)
+      ? preferred
+      : isRestorable(activeElement)
+        ? activeElement
+        : null;
+
     const bodyOverflow = document.body.style.overflow;
     const bodyPaddingRight = document.body.style.paddingRight;
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
@@ -72,12 +85,12 @@ export function useModal(
 
       const firstElement = focusable[0];
       const lastElement = focusable[focusable.length - 1];
-      const activeElement = document.activeElement;
+      const active = document.activeElement;
 
-      if (event.shiftKey && (activeElement === firstElement || activeElement === container)) {
+      if (event.shiftKey && (active === firstElement || active === container)) {
         event.preventDefault();
         lastElement?.focus();
-      } else if (!event.shiftKey && activeElement === lastElement) {
+      } else if (!event.shiftKey && active === lastElement) {
         event.preventDefault();
         firstElement?.focus();
       }
@@ -89,7 +102,33 @@ export function useModal(
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = bodyOverflow;
       document.body.style.paddingRight = bodyPaddingRight;
-      previouslyFocused?.focus({ preventScroll: true });
+
+      if (previouslyFocused?.isConnected) {
+        const target = previouslyFocused;
+        const restore = () => {
+          restoreFrameRef.current = null;
+          if (target.isConnected) {
+            target.focus({ preventScroll: true });
+          }
+        };
+
+        /*
+         * Restore immediately, then once more on the next frame. Some browsers
+         * move focus to <body>/a script after the portal unmounts; the frame
+         * pass wins back the trigger for Escape, backdrop, and Close paths.
+         */
+        restore();
+        restoreFrameRef.current = window.requestAnimationFrame(restore);
+      }
     };
-  }, [open, containerRef]);
+  }, [open, containerRef, returnFocusRef]);
+}
+
+function isRestorable(element: Element | null): element is HTMLElement {
+  return (
+    element instanceof HTMLElement &&
+    element !== document.body &&
+    element !== document.documentElement &&
+    element.tagName !== "SCRIPT"
+  );
 }

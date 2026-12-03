@@ -303,6 +303,17 @@ export const AreaGuideDetailSchema = AreaGuideSummarySchema.extend({
 });
 export type AreaGuideDetail = z.infer<typeof AreaGuideDetailSchema>;
 
+/** Quarterly market report card (Phase 3, additive). */
+export const MarketReportSummarySchema = z.object({
+  slug: z.string(),
+  href: z.string(),
+  title: z.string(),
+  periodLabel: z.string(),
+  summary: z.string(),
+  publishedAt: z.string().optional(),
+});
+export type MarketReportSummary = z.infer<typeof MarketReportSummarySchema>;
+
 export const LocationSuggestionSchema = z.object({
   name: z.string(),
   slug: z.string(),
