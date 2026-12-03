@@ -99,12 +99,12 @@ export const primaryNav: readonly NavigationItem[] = [
   },
   {
     label: "Companies",
-    href: "/estate-agents",
+    href: "/agents",
     sections: [
       {
         links: [
-          { label: "Estate agents", href: "/estate-agents", icon: Briefcase },
-          { label: "Property developers", href: "/property-developers", icon: Building2 },
+          { label: "Estate agents", href: "/agents", icon: Briefcase },
+          { label: "Property developers", href: "/developers", icon: Building2 },
           { label: "Post a request", href: "/requests/create", icon: Send },
           { label: "View property requests", href: "/requests", icon: MessageSquare },
         ],

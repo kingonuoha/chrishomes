@@ -40,6 +40,8 @@ const ROUTES: readonly SitemapRoute[] = [
 
   ...TYPE_ROUTES,
 
+  // Directory state filters are query-based (`/agents?state=lagos`) — no state
+  // directory paths exist, and query-string URLs are never listed.
   { path: "/agents", priority: 0.7, changeFrequency: "weekly" },
   { path: "/developers", priority: 0.7, changeFrequency: "weekly" },
   { path: "/market-trends", priority: 0.7, changeFrequency: "weekly" },

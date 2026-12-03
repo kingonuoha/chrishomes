@@ -6,6 +6,8 @@ export interface PaymentErrorBannerProps {
   title?: string;
   description?: string;
   onDismiss?: () => void;
+  /** Accessible name for the dismiss control; should describe the notice it closes. */
+  dismissLabel?: string;
   className?: string;
 }
 
@@ -13,6 +15,7 @@ export function PaymentErrorBanner({
   title = PAYMENT_ERROR_TITLE,
   description = PAYMENT_ERROR_MESSAGE,
   onDismiss,
+  dismissLabel = "Dismiss notice",
   className,
 }: PaymentErrorBannerProps) {
   return (
@@ -37,7 +40,7 @@ export function PaymentErrorBanner({
           className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <X className="size-4" aria-hidden="true" />
-          <span className="sr-only">Dismiss payment notice</span>
+          <span className="sr-only">{dismissLabel}</span>
         </button>
       ) : null}
     </div>

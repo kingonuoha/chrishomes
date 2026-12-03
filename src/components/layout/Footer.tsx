@@ -29,8 +29,8 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
     links: [
       { label: "Market trends", href: "/market-trends" },
       { label: "Area guides", href: "/area-guides" },
-      { label: "Estate agents", href: "/estate-agents" },
-      { label: "Property developers", href: "/property-developers" },
+      { label: "Estate agents", href: "/agents" },
+      { label: "Property developers", href: "/developers" },
       { label: "Saved properties", href: "/saved" },
     ],
   },

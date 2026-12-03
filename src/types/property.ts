@@ -231,6 +231,34 @@ export const AgentDetailSchema = AgentSummarySchema.extend({
 });
 export type AgentDetail = z.infer<typeof AgentDetailSchema>;
 
+/** Directory listing response for `/agents` and `/developers` (Phase 2). */
+export const AgentDirectoryResponseSchema = z.object({
+  heading: z.string(),
+  totalCount: z.number().int().nonnegative().nullable(),
+  currentPage: z.number().int().positive(),
+  totalPages: z.number().int().nonnegative(),
+  hasNextPage: z.boolean(),
+  hasPrevPage: z.boolean(),
+  items: z.array(AgentSummarySchema),
+  featured: z.array(AgentSummarySchema),
+  states: z.array(
+    z.object({
+      name: z.string(),
+      slug: z.string(),
+    }),
+  ),
+  breadcrumbs: z.array(BreadcrumbSchema),
+});
+export type AgentDirectoryResponse = z.infer<typeof AgentDirectoryResponseSchema>;
+
+/** Canonical directory query for the agents/developers loaders and API routes. */
+export const DirectoryQuerySchema = z.object({
+  q: z.string().optional(),
+  state: z.string().optional(),
+  page: z.number().int().positive().optional(),
+});
+export type DirectoryQuery = z.infer<typeof DirectoryQuerySchema>;
+
 export const MarketTrendDataSchema = z.object({
   metricSlug: z.string(),
   title: z.string(),

@@ -24,7 +24,12 @@ export function PaymentDemo() {
       </div>
 
       <div id="payment-error-banner-demo" aria-live="polite">
-        {showBanner ? <PaymentErrorBanner onDismiss={() => setShowBanner(false)} /> : null}
+        {showBanner ? (
+          <PaymentErrorBanner
+            onDismiss={() => setShowBanner(false)}
+            dismissLabel="Dismiss payment notice"
+          />
+        ) : null}
       </div>
     </div>
   );
