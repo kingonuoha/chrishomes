@@ -1,7 +1,14 @@
+import { siteConfig } from "@/config/site";
+
 export const MEDIA_HOST_ALLOWLIST: readonly string[] = [
   "images.nigeriapropertycentre.com",
   "assets.nigeriapropertycentre.com",
 ];
+
+export const MEDIA_PROXY_HOST = "images.nigeriapropertycentre.com";
+export const MEDIA_PROXY_PREFIX = "/media";
+const MEDIA_SEGMENT_PATTERN = /^[A-Za-z0-9._-]+$/;
+const MEDIA_EXTENSION_PATTERN = /\.(?:webp|jpe?g|png|gif)$/i;
 
 export function isAllowedMediaUrl(candidate: string): boolean {
   try {
@@ -20,4 +27,59 @@ export function resolveMediaUrl(candidate: string | null | undefined): string | 
     return null;
   }
   return isAllowedMediaUrl(candidate) ? candidate : null;
+}
+
+/**
+ * Validates an upstream image URL and converts it to the same-origin proxy path.
+ * Listing photos only (`images.` host); editorial `assets.` images are not proxied.
+ */
+export function mediaProxyPath(candidate: string | null | undefined): string | null {
+  if (!candidate || candidate.includes("..")) {
+    return null;
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(candidate);
+  } catch {
+    return null;
+  }
+
+  if (
+    parsed.protocol !== "https:" ||
+    parsed.hostname !== MEDIA_PROXY_HOST ||
+    parsed.username ||
+    parsed.password
+  ) {
+    return null;
+  }
+
+  const segments = parsed.pathname.split("/").filter(Boolean);
+  if (segments.length === 0) {
+    return null;
+  }
+  if (
+    !segments.every(
+      (segment) =>
+        MEDIA_SEGMENT_PATTERN.test(segment) && !segment.includes(".."),
+    )
+  ) {
+    return null;
+  }
+
+  const last = segments[segments.length - 1];
+  if (!MEDIA_EXTENSION_PATTERN.test(last)) {
+    return null;
+  }
+
+  return `${MEDIA_PROXY_PREFIX}/${segments.join("/")}`;
+}
+
+/** Absolute same-origin proxy URL for `og:image` and JSON-LD `image` values. */
+export function mediaProxyUrl(candidate: string | null | undefined): string | null {
+  const path = mediaProxyPath(candidate);
+  if (!path) {
+    return null;
+  }
+  return `${siteConfig.url.replace(/\/+$/, "")}${path}`;
 }

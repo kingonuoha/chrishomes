@@ -53,6 +53,12 @@ export interface ApiSuccess<T> {
   meta: UpstreamMeta;
 }
 
+/** Envelope for local, non-upstream data (e.g. location autocomplete). */
+export interface LocalSuccess<T> {
+  ok: true;
+  data: T;
+}
+
 export type ApiResult<T> = ApiSuccess<T> | ApiFailure;
 
 export const BreadcrumbSchema = z.object({
@@ -110,6 +116,7 @@ export const PropertyDetailSchema = PropertySummarySchema.extend({
       officeLocation: z.string().optional(),
       verified: z.boolean().optional(),
       readOnly: z.literal(true),
+      memberSince: z.string().optional(),
     })
     .nullable(),
   areaGuideSummary: z
@@ -164,8 +171,15 @@ export const ListingSearchResponseSchema = z.object({
       answer: z.string(),
     }),
   ),
+  averagePriceDisplay: z.string().optional(),
 });
 export type ListingSearchResponse = z.infer<typeof ListingSearchResponseSchema>;
+
+export const HomepageStatSchema = z.object({
+  label: z.string(),
+  value: z.string(),
+});
+export type HomepageStat = z.infer<typeof HomepageStatSchema>;
 
 export const HomepageDataSchema = z.object({
   categoryCounts: z.array(
@@ -189,9 +203,11 @@ export const HomepageDataSchema = z.object({
           href: z.string(),
         }),
       ),
+      countLabel: z.string().optional(),
     }),
   ),
   featuredAgents: z.array(z.lazy(() => AgentSummarySchema)),
+  stats: z.array(HomepageStatSchema).optional(),
 });
 export type HomepageData = z.infer<typeof HomepageDataSchema>;
 
@@ -258,3 +274,13 @@ export const AreaGuideDetailSchema = AreaGuideSummarySchema.extend({
   relatedListings: z.array(PropertySummarySchema),
 });
 export type AreaGuideDetail = z.infer<typeof AreaGuideDetailSchema>;
+
+export const LocationSuggestionSchema = z.object({
+  name: z.string(),
+  slug: z.string(),
+  stateName: z.string(),
+  stateSlug: z.string(),
+  type: z.enum(["state", "locality"]),
+  href: z.string().startsWith("/for-sale/"),
+});
+export type LocationSuggestion = z.infer<typeof LocationSuggestionSchema>;

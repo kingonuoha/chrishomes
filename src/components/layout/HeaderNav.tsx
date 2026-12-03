@@ -97,7 +97,7 @@ function HeaderNavMenu({ item }: HeaderNavMenuProps) {
                 href={item.viewAll.href}
                 role="menuitem"
                 onClick={close}
-                className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:bg-primary-soft focus-visible:outline-none"
+                className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-primary-soft-foreground transition-colors hover:bg-primary-soft focus-visible:bg-primary-soft focus-visible:outline-none"
               >
                 <span>{item.viewAll.label}</span>
                 <ArrowRight className="size-4" aria-hidden="true" />

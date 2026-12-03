@@ -8,7 +8,7 @@ export const size = {
 export const contentType = "image/png";
 
 /**
- * Generated ChrisHomes favicon: white "C" on emerald (#059669).
+ * Generated ChrisHomes favicon: white "C" on emerald (#047857).
  * Kept geometric and high-contrast so it stays crisp at 16px.
  */
 export default function Icon() {
@@ -21,7 +21,7 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#059669",
+          background: "#047857",
           borderRadius: 14,
         }}
       >

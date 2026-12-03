@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { PROPERTY_TYPES_BY_CATEGORY } from "@/lib/npc/parsers/listings";
 import { absoluteUrl } from "@/lib/seo/metadata";
 
 type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
@@ -8,6 +9,21 @@ interface SitemapRoute {
   priority: number;
   changeFrequency: ChangeFrequency;
 }
+
+const CATEGORIES = ["for-sale", "for-rent", "short-let"] as const;
+
+/**
+ * Type routes are generated from the backend's per-category contract
+ * (`PROPERTY_TYPES_BY_CATEGORY`), so the sitemap can never advertise a type the
+ * route parser rejects: for-sale 4, for-rent 5, short-let 0 (no type routes).
+ */
+const TYPE_ROUTES: readonly SitemapRoute[] = CATEGORIES.flatMap((category) =>
+  PROPERTY_TYPES_BY_CATEGORY[category].map((type) => ({
+    path: `/${category}/${type}`,
+    priority: category === "for-sale" ? 0.8 : 0.7,
+    changeFrequency: "daily" as const,
+  })),
+);
 
 /**
  * Indexable ChrisHomes routes only.
@@ -21,6 +37,9 @@ const ROUTES: readonly SitemapRoute[] = [
   { path: "/for-sale", priority: 0.9, changeFrequency: "daily" },
   { path: "/for-rent", priority: 0.9, changeFrequency: "daily" },
   { path: "/short-let", priority: 0.9, changeFrequency: "daily" },
+
+  ...TYPE_ROUTES,
+
   { path: "/agents", priority: 0.7, changeFrequency: "weekly" },
   { path: "/developers", priority: 0.7, changeFrequency: "weekly" },
   { path: "/market-trends", priority: 0.7, changeFrequency: "weekly" },
@@ -49,11 +68,22 @@ const ROUTES: readonly SitemapRoute[] = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+  const seen = new Set<string>();
+  const entries: MetadataRoute.Sitemap = [];
 
-  return ROUTES.map((route) => ({
-    url: absoluteUrl(route.path),
-    lastModified,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  for (const route of ROUTES) {
+    const url = absoluteUrl(route.path);
+    if (seen.has(url)) {
+      continue;
+    }
+    seen.add(url);
+    entries.push({
+      url,
+      lastModified,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    });
+  }
+
+  return entries;
 }

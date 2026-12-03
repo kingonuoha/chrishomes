@@ -24,7 +24,7 @@ export function SiteLogo({ className, tone = "default" }: SiteLogoProps) {
           "grid size-9 place-items-center rounded-xl ring-1 transition-colors",
           isInverse
             ? "bg-forest-foreground/10 text-forest-foreground ring-forest-foreground/20"
-            : "bg-primary-soft text-primary ring-primary/20",
+            : "bg-primary-soft text-primary-soft-foreground ring-primary/20",
         )}
       >
         <svg

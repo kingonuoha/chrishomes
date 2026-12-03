@@ -58,6 +58,7 @@ const RENT_SECTIONS: NavigationSection[] = [
       { label: "Flats & Apartments", href: "/for-rent/flats-apartments", icon: Building2 },
       { label: "Lands", href: "/for-rent/land", icon: LandPlot },
       { label: "Commercial Property", href: "/for-rent/commercial-property", icon: Store },
+      { label: "Office Spaces", href: "/for-rent/office-space", icon: Briefcase },
     ],
   },
   {

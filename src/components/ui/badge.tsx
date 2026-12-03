@@ -7,7 +7,7 @@ const BASE_STYLES =
   "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold leading-5";
 
 const VARIANT_STYLES: Record<BadgeVariant, string> = {
-  primary: "bg-primary-soft text-primary",
+  primary: "bg-primary-soft text-primary-soft-foreground",
   verified: "bg-primary text-primary-foreground",
   featured: "border border-featured/40 bg-featured/10 text-foreground",
   neutral: "bg-muted text-foreground",

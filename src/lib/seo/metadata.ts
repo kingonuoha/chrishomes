@@ -106,6 +106,8 @@ export interface BuildMetadataInput {
   description: string;
   path?: string;
   noindex?: boolean;
+  /** Crawl-follow signal for `noindex` pages. Defaults to `true`. */
+  follow?: boolean;
   ogImage?: string | null;
 }
 
@@ -121,12 +123,13 @@ export function buildMetadata({
   description,
   path = "/",
   noindex = false,
+  follow = true,
   ogImage,
 }: BuildMetadataInput): Metadata {
   const canonical = canonicalFor(path);
   const image = siteAssetUrl(ogImage);
   const images = image ? [{ url: image, alt: title }] : undefined;
-  const sendIndex = noindex ? { index: false, follow: true } : { index: true, follow: true };
+  const sendIndex = noindex ? { index: false, follow } : { index: true, follow: true };
 
   return {
     title,

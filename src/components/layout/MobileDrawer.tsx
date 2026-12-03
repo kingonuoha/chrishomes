@@ -190,7 +190,7 @@ export function MobileDrawer() {
                       className={cn(
                         "flex h-11 flex-col items-center justify-center rounded-lg border text-xs font-semibold transition-colors",
                         active
-                          ? "border-primary bg-primary-soft text-primary"
+                          ? "border-primary bg-primary-soft text-primary-soft-foreground"
                           : "border-border bg-card text-muted-foreground hover:text-foreground",
                       )}
                     >
@@ -220,7 +220,7 @@ export function MobileDrawer() {
                       className={cn(
                         "flex h-11 items-center justify-center gap-1.5 rounded-lg border text-xs font-semibold transition-colors",
                         active
-                          ? "border-primary bg-primary-soft text-primary"
+                          ? "border-primary bg-primary-soft text-primary-soft-foreground"
                           : "border-border bg-card text-muted-foreground hover:text-foreground",
                       )}
                     >

@@ -7,11 +7,13 @@
   color-scheme: light;
 
   /* ChrisHomes Emerald / Forest tokens — Light mode (D-004) */
-  /* QA-04: interactive fills use emerald-700 so white text clears WCAG AA (5.49:1). */
+  /* QA-04: interactive fills use emerald-700 so white text clears WCAG AA (5.48:1). */
   --primary: #047857;
   --primary-hover: #065f46;
   --primary-foreground: #ffffff;
   --primary-soft: #ecfdf5;
+  /* QA-05: text on --primary-soft keeps ≥4.5:1 in both modes. */
+  --primary-soft-foreground: #047857;
   --forest: #064e3b;
   --forest-foreground: #ecfdf5;
   --forest-muted: #a7f3d0;
@@ -36,6 +38,7 @@
   --primary-hover: #34d399;
   --primary-foreground: #052e22;
   --primary-soft: #064e3b;
+  --primary-soft-foreground: #6ee7b7;
   --forest: #022c22;
   --forest-foreground: #ecfdf5;
   --forest-muted: #a7f3d0;
@@ -67,6 +70,7 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
   --color-forest: var(--forest);
   --color-forest-foreground: var(--forest-foreground);
   --color-forest-muted: var(--forest-muted);

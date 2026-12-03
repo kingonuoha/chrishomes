@@ -1,4 +1,5 @@
 import { hasContactValue, siteConfig } from "@/config/site";
+import { mediaProxyPath } from "@/lib/npc/media";
 import type { PropertyDetail } from "@/types/property";
 import { SITE_ORIGIN, absoluteUrl, siteAssetUrl } from "./metadata";
 
@@ -172,7 +173,9 @@ function postalAddress(detail: PropertyDetail): JsonLdObject | null {
 function listingImages(detail: PropertyDetail): string[] {
   const collected: string[] = [];
   for (const candidate of [...detail.galleryImages, detail.thumbnailUrl]) {
-    const resolved = siteAssetUrl(candidate);
+    /* Upstream media URLs are converted to same-origin `/media/...` first (D-010). */
+    const proxied = mediaProxyPath(candidate) ?? candidate;
+    const resolved = siteAssetUrl(proxied);
     if (resolved && !collected.includes(resolved)) {
       collected.push(resolved);
     }
@@ -215,7 +218,7 @@ export function realEstateListingJsonLd(detail: PropertyDetail): JsonLdObject {
       url,
       priceCurrency: "NGN",
       availability: "https://schema.org/InStock",
-      ...(hasPrice ? { price: String(detail.priceNgn) } : {}),
+      ...(hasPrice ? { price: detail.priceNgn } : {}),
     },
     ...(address ? { address } : {}),
     ...(hasBedrooms ? { numberOfRooms: detail.bedrooms } : {}),

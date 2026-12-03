@@ -25,7 +25,7 @@ export function EmptyState({
       )}
     >
       {Icon ? (
-        <span className="grid size-12 place-items-center rounded-full bg-primary-soft text-primary">
+        <span className="grid size-12 place-items-center rounded-full bg-primary-soft text-primary-soft-foreground">
           <Icon className="size-6" aria-hidden="true" />
         </span>
       ) : null}
