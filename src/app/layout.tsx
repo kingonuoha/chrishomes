@@ -67,10 +67,10 @@ export const metadata: Metadata = {
 };
 
 /**
- * No-flash theme boot: resolves `chrishomes-theme` from localStorage (or the
- * system preference) and applies `.dark` before first paint.
+ * No-flash theme boot: defaults strictly to light mode unless the user has
+ * explicitly saved "dark" (or "system") under `chrishomes-theme`.
  */
-const themeBootScript = `(function(){try{var key="chrishomes-theme";var stored=window.localStorage.getItem(key);var isDark=stored==="dark"||((!stored||stored==="system")&&window.matchMedia("(prefers-color-scheme: dark)").matches);var root=document.documentElement;if(isDark){root.classList.add("dark");}else{root.classList.remove("dark");}root.style.colorScheme=isDark?"dark":"light";}catch(e){void 0;}})();`;
+const themeBootScript = `(function(){try{var key="chrishomes-theme";var stored=window.localStorage.getItem(key);var isDark=stored==="dark"||(stored==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var root=document.documentElement;if(isDark){root.classList.add("dark");}else{root.classList.remove("dark");}root.style.colorScheme=isDark?"dark":"light";}catch(e){void 0;}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

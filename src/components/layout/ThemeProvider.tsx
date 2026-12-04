@@ -19,9 +19,9 @@ const THEME_CHANGE_EVENT = "chrishomes-theme-change";
 const DARK_MEDIA_QUERY = "(prefers-color-scheme: dark)";
 
 export const THEME_OPTIONS: readonly { value: ThemeMode; label: string }[] = [
-  { value: "system", label: "System" },
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
 ];
 
 interface ThemeContextValue {
@@ -48,13 +48,13 @@ function subscribeTheme(callback: () => void): () => void {
 function readStoredTheme(): ThemeMode {
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return isThemeMode(stored) ? stored : "system";
+    return isThemeMode(stored) ? stored : "light";
   } catch {
-    return "system";
+    return "light";
   }
 }
 
-const getServerTheme = (): ThemeMode => "system";
+const getServerTheme = (): ThemeMode => "light";
 
 function subscribeSystemTheme(callback: () => void): () => void {
   const media = window.matchMedia(DARK_MEDIA_QUERY);
