@@ -1,0 +1,2468 @@
+{
+  "trends": [
+    {
+      "metricSlug": "average-prices",
+      "title": "ChrisHomes Rent, House Price and Short-let Index.",
+      "periodLabel": "October 2026",
+      "summaryParagraphs": [
+        "Median asking rents, sale prices and short-let nightly rates for every state, measured each month from listings active on ChrisHomes."
+      ],
+      "tables": [
+        {
+          "caption": "Rent by state, October 2026",
+          "headers": [
+            "State",
+            "Figure",
+            "Typical range",
+            "On last month",
+            "On a year ago",
+            "Listings",
+            "Labels"
+          ],
+          "rows": [
+            [
+              "Lagos",
+              "₦13.1M",
+              "Typical ₦6.5M–₦27.6M",
+              "On last month: ▼ −0.1%",
+              "On a year ago: From Sept 2027",
+              "Listings: 36,404",
+              ""
+            ],
+            [
+              "Abuja",
+              "₦12.5M",
+              "Typical ₦7.2M–₦23.7M",
+              "On last month: ▲ +1.1%",
+              "On a year ago: From Sept 2027",
+              "Listings: 6,358",
+              ""
+            ],
+            [
+              "Rivers",
+              "₦5.3M",
+              "Typical ₦2.9M–₦10.5M",
+              "On last month: ▲ +5.2%",
+              "On a year ago: From Sept 2027",
+              "Listings: 163",
+              ""
+            ],
+            [
+              "Oyo",
+              "₦3.8M",
+              "Typical ₦1.5M–₦7.6M",
+              "On last month: ▼ −10.1%",
+              "On a year ago: From Sept 2027",
+              "Listings: 233",
+              ""
+            ],
+            [
+              "Akwa Ibom",
+              "₦3.6M",
+              "Typical ₦1.5M–₦5.7M",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: 27",
+              "3-month figure"
+            ],
+            [
+              "Enugu",
+              "₦2.1M",
+              "Typical ₦1.3M–₦3.5M",
+              "On last month: Not available",
+              "On a year ago: From Sept 2027",
+              "Listings: 24",
+              "Small sample"
+            ],
+            [
+              "Ogun",
+              "₦1.5M",
+              "Typical ₦768.4K–₦2.9M",
+              "On last month: ▲ +24.3%",
+              "On a year ago: From Sept 2027",
+              "Listings: 220",
+              ""
+            ],
+            [
+              "Edo",
+              "₦1.5M",
+              "Typical ₦760.9K–₦3.3M",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: 21",
+              "3-month figure"
+            ],
+            [
+              "Delta",
+              "₦1.5M",
+              "Typical ₦1.2M–₦3.3M",
+              "On last month: ▼ −14.4%",
+              "On a year ago: From Sept 2027",
+              "Listings: 21",
+              "Small sample"
+            ],
+            [
+              "Abia",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Anambra",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Imo",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Kano",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Kwara",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Nasarawa",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Ondo",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Plateau",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ]
+          ]
+        },
+        {
+          "caption": "Sale by state, October 2026",
+          "headers": [
+            "State",
+            "Figure",
+            "Typical range",
+            "On last month",
+            "On a year ago",
+            "Listings",
+            "Labels"
+          ],
+          "rows": [
+            [
+              "Lagos",
+              "₦321.2M",
+              "Typical ₦172.4M–₦621.7M",
+              "On last month: ▲ +0.9%",
+              "On a year ago: From Sept 2027",
+              "Listings: 59,688",
+              ""
+            ],
+            [
+              "Abuja",
+              "₦291.8M",
+              "Typical ₦158.8M–₦557.6M",
+              "On last month: ▲ +2.1%",
+              "On a year ago: From Sept 2027",
+              "Listings: 10,951",
+              ""
+            ],
+            [
+              "Kaduna",
+              "₦240.4M",
+              "Typical ₦153.7M–₦430.4M",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: 22",
+              "3-month figure"
+            ],
+            [
+              "Delta",
+              "₦219M",
+              "Typical ₦102.2M–₦351M",
+              "On last month: ▼ −16.2%",
+              "On a year ago: From Sept 2027",
+              "Listings: 78",
+              "Small sample"
+            ],
+            [
+              "Rivers",
+              "₦203.8M",
+              "Typical ₦116.6M–₦362.1M",
+              "On last month: ▲ +3.7%",
+              "On a year ago: From Sept 2027",
+              "Listings: 879",
+              ""
+            ],
+            [
+              "Enugu",
+              "₦162.1M",
+              "Typical ₦113.2M–₦245M",
+              "On last month: ▲ +3.5%",
+              "On a year ago: From Sept 2027",
+              "Listings: 392",
+              ""
+            ],
+            [
+              "Oyo",
+              "₦150.6M",
+              "Typical ₦71.8M–₦264.7M",
+              "On last month: ▼ −0.9%",
+              "On a year ago: From Sept 2027",
+              "Listings: 1,234",
+              ""
+            ],
+            [
+              "Anambra",
+              "₦140.7M",
+              "Typical ₦86.7M–₦266.3M",
+              "On last month: ▼ −18.8%",
+              "On a year ago: From Sept 2027",
+              "Listings: 35",
+              "Small sample"
+            ],
+            [
+              "Imo",
+              "₦131.7M",
+              "Typical ₦97.9M–₦207.9M",
+              "On last month: ▼ −8.5%",
+              "On a year ago: From Sept 2027",
+              "Listings: 37",
+              "Small sample"
+            ],
+            [
+              "Edo",
+              "₦92.9M",
+              "Typical ₦49M–₦168M",
+              "On last month: ▼ −26.6%",
+              "On a year ago: From Sept 2027",
+              "Listings: 112",
+              ""
+            ],
+            [
+              "Ondo",
+              "₦86.5M",
+              "Typical ₦48.9M–₦118.8M",
+              "On last month: ▲ +8.4%",
+              "On a year ago: From Sept 2027",
+              "Listings: 45",
+              "Small sample"
+            ],
+            [
+              "Ogun",
+              "₦74.5M",
+              "Typical ₦48.5M–₦138.8M",
+              "On last month: ▲ +2.1%",
+              "On a year ago: From Sept 2027",
+              "Listings: 827",
+              ""
+            ],
+            [
+              "Akwa Ibom",
+              "₦68.4M",
+              "Typical ₦43.8M–₦163.4M",
+              "On last month: ▲ +4.4%",
+              "On a year ago: From Sept 2027",
+              "Listings: 93",
+              "Small sample"
+            ],
+            [
+              "Nasarawa",
+              "₦49.7M",
+              "Typical ₦32.2M–₦69.8M",
+              "On last month: ▲ +11.2%",
+              "On a year ago: From Sept 2027",
+              "Listings: 24",
+              "Small sample"
+            ],
+            [
+              "Osun",
+              "₦46.4M",
+              "Typical ₦28.3M–₦91.5M",
+              "On last month: ▼ −4.6%",
+              "On a year ago: From Sept 2027",
+              "Listings: 52",
+              "Small sample"
+            ],
+            [
+              "Kwara",
+              "₦25.7M",
+              "Typical ₦16.8M–₦81.8M",
+              "On last month: ▲ +7.0%",
+              "On a year ago: From Sept 2027",
+              "Listings: 26",
+              "Small sample"
+            ],
+            [
+              "Abia",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Adamawa",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Bayelsa",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Benue",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Cross River",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Ebonyi",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Ekiti",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Kano",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Kogi",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Niger",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Plateau",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Taraba",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ]
+          ]
+        },
+        {
+          "caption": "Short-let by state, October 2026",
+          "headers": [
+            "State",
+            "Figure",
+            "Typical range",
+            "On last month",
+            "On a year ago",
+            "Listings",
+            "Labels"
+          ],
+          "rows": [
+            [
+              "Lagos",
+              "₦162.5K",
+              "Typical ₦111.8K–₦237.4K",
+              "On last month: ▲ +1.9%",
+              "On a year ago: From Sept 2027",
+              "Listings: 11,081",
+              ""
+            ],
+            [
+              "Edo",
+              "₦153.7K",
+              "Typical ₦102.2K–₦193.4K",
+              "On last month: ▲ +3.3%",
+              "On a year ago: From Sept 2027",
+              "Listings: 20",
+              "Small sample"
+            ],
+            [
+              "Enugu",
+              "₦150.4K",
+              "Typical ₦105.9K–₦229.9K",
+              "On last month: ▼ −9.3%",
+              "On a year ago: From Sept 2027",
+              "Listings: 27",
+              "Small sample"
+            ],
+            [
+              "Oyo",
+              "₦148.6K",
+              "Typical ₦102.6K–₦208.6K",
+              "On last month: ▲ +5.1%",
+              "On a year ago: From Sept 2027",
+              "Listings: 165",
+              ""
+            ],
+            [
+              "Rivers",
+              "₦148.2K",
+              "Typical ₦105.3K–₦192.4K",
+              "On last month: ▲ +1.2%",
+              "On a year ago: From Sept 2027",
+              "Listings: 102",
+              ""
+            ],
+            [
+              "Abuja",
+              "₦143.9K",
+              "Typical ₦96.8K–₦199K",
+              "On last month: ▲ +0.6%",
+              "On a year ago: From Sept 2027",
+              "Listings: 1,779",
+              ""
+            ],
+            [
+              "Ogun",
+              "₦100.7K",
+              "Typical ₦69K–₦161.5K",
+              "On last month: ▲ +21.6%",
+              "On a year ago: From Sept 2027",
+              "Listings: 46",
+              "Small sample"
+            ],
+            [
+              "Abia",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Akwa Ibom",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Anambra",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Bayelsa",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Borno",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Cross River",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Delta",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Ekiti",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Imo",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Kaduna",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Kano",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Kwara",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Ondo",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Osun",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ],
+            [
+              "Plateau",
+              "—",
+              "Typical —",
+              "On last month: Not available",
+              "On a year ago: Not available",
+              "Listings: —",
+              "Not enough listings for October 2026"
+            ]
+          ]
+        },
+        {
+          "caption": "Rental yield, October 2026 — Flats, all sizes",
+          "headers": [
+            "Area",
+            "Gross yield",
+            "Typical rent",
+            "Typical price",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Abuja State",
+              "5.8%",
+              "Rent ₦8.2M a year · Price ₦142.8M",
+              "₦142.8M",
+              "See listings"
+            ],
+            [
+              "Life Camp Abuja",
+              "5.7%",
+              "Rent ₦5.6M a year · Price ₦98.5M",
+              "₦98.5M",
+              "See listings"
+            ],
+            [
+              "Katampe Abuja",
+              "5.6%",
+              "Rent ₦8.6M a year · Price ₦154.4M",
+              "₦154.4M",
+              "See listings"
+            ],
+            [
+              "Mabushi Abuja",
+              "5.4%",
+              "Rent ₦8.7M a year · Price ₦161.6M",
+              "₦161.6M",
+              "See listings"
+            ],
+            [
+              "Jahi Abuja",
+              "5.3%",
+              "Rent ₦10.4M a year · Price ₦195M",
+              "₦195M",
+              "See listings"
+            ],
+            [
+              "Wuye Abuja",
+              "5.2%",
+              "Rent ₦8.4M a year · Price ₦162.1M",
+              "₦162.1M",
+              "See listings"
+            ],
+            [
+              "Victoria Island (VI) Lagos",
+              "4.5%",
+              "Rent ₦23.6M a year · Price ₦521.3M",
+              "₦521.3M",
+              "See listings"
+            ],
+            [
+              "Lekki Lagos",
+              "4.4%",
+              "Rent ₦9.6M a year · Price ₦220.2M",
+              "₦220.2M",
+              "See listings"
+            ],
+            [
+              "Ikoyi Lagos",
+              "4.3%",
+              "Rent ₦41.6M a year · Price ₦959.5M",
+              "₦959.5M",
+              "See listings"
+            ],
+            [
+              "Surulere Lagos",
+              "4.0%",
+              "Rent ₦4.8M a year · Price ₦119.3M",
+              "₦119.3M",
+              "See listings"
+            ],
+            [
+              "Lagos State",
+              "3.8%",
+              "Rent ₦9.8M a year · Price ₦254.3M",
+              "₦254.3M",
+              "See listings"
+            ],
+            [
+              "Ajah Lagos",
+              "3.6%",
+              "Rent ₦3.2M a year · Price ₦88.1M",
+              "₦88.1M",
+              "See listings"
+            ],
+            [
+              "Ikeja Lagos",
+              "3.5%",
+              "Rent ₦9M a year · Price ₦254.6M",
+              "₦254.6M",
+              "See listings"
+            ],
+            [
+              "Maryland Lagos",
+              "3.5%",
+              "Rent ₦9M a year · Price ₦256.6M",
+              "₦256.6M",
+              "See listings"
+            ],
+            [
+              "Gbagada Lagos",
+              "3.3%",
+              "Rent ₦5.1M a year · Price ₦156.3M",
+              "₦156.3M",
+              "See listings"
+            ],
+            [
+              "Yaba Lagos",
+              "2.8%",
+              "Rent ₦4.1M a year · Price ₦148M",
+              "₦148M",
+              "See listings"
+            ],
+            [
+              "Magodo Lagos",
+              "2.5%",
+              "Rent ₦6M a year · Price ₦238.8M",
+              "₦238.8M",
+              "See listings"
+            ],
+            [
+              "Ibeju Lekki Lagos",
+              "2.2%",
+              "Rent ₦1.9M a year · Price ₦87M",
+              "₦87M",
+              "See listings"
+            ]
+          ]
+        },
+        {
+          "caption": "Rental yield, October 2026 — Flats, 1 bed",
+          "headers": [
+            "Area",
+            "Gross yield",
+            "Typical rent",
+            "Typical price",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Abuja State",
+              "4.8%",
+              "Rent ₦3.9M a year · Price ₦82.6M",
+              "₦82.6M",
+              "See listings"
+            ],
+            [
+              "Ajah Lagos",
+              "4.2%",
+              "Rent ₦2M a year · Price ₦48M",
+              "₦48M",
+              "See listings"
+            ],
+            [
+              "Lekki Lagos",
+              "3.8%",
+              "Rent ₦4.8M a year · Price ₦126.8M",
+              "₦126.8M",
+              "See listings"
+            ],
+            [
+              "Victoria Island (VI) Lagos",
+              "3.7%",
+              "Rent ₦9.1M a year · Price ₦245.9M",
+              "₦245.9M",
+              "See listings"
+            ],
+            [
+              "Lagos State",
+              "3.4%",
+              "Rent ₦3.6M a year · Price ₦107.9M",
+              "₦107.9M",
+              "See listings"
+            ]
+          ]
+        },
+        {
+          "caption": "Rental yield, October 2026 — Flats, 2 beds",
+          "headers": [
+            "Area",
+            "Gross yield",
+            "Typical rent",
+            "Typical price",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Abuja State",
+              "6.8%",
+              "Rent ₦7.3M a year · Price ₦108.4M",
+              "₦108.4M",
+              "See listings"
+            ],
+            [
+              "Ikoyi Lagos",
+              "5.8%",
+              "Rent ₦30.3M a year · Price ₦527M",
+              "₦527M",
+              "See listings"
+            ],
+            [
+              "Lekki Lagos",
+              "5.2%",
+              "Rent ₦10.9M a year · Price ₦209M",
+              "₦209M",
+              "See listings"
+            ],
+            [
+              "Lagos State",
+              "4.5%",
+              "Rent ₦9.3M a year · Price ₦208.4M",
+              "₦208.4M",
+              "See listings"
+            ],
+            [
+              "Victoria Island (VI) Lagos",
+              "4.4%",
+              "Rent ₦20.9M a year · Price ₦475.1M",
+              "₦475.1M",
+              "See listings"
+            ],
+            [
+              "Surulere Lagos",
+              "4.2%",
+              "Rent ₦5M a year · Price ₦118.1M",
+              "₦118.1M",
+              "See listings"
+            ],
+            [
+              "Ikeja Lagos",
+              "4.1%",
+              "Rent ₦6.5M a year · Price ₦159.9M",
+              "₦159.9M",
+              "See listings"
+            ],
+            [
+              "Ajah Lagos",
+              "3.9%",
+              "Rent ₦3.6M a year · Price ₦90.9M",
+              "₦90.9M",
+              "See listings"
+            ]
+          ]
+        },
+        {
+          "caption": "Rental yield, October 2026 — Flats, 3 beds",
+          "headers": [
+            "Area",
+            "Gross yield",
+            "Typical rent",
+            "Typical price",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Abuja State",
+              "6.5%",
+              "Rent ₦10.7M a year · Price ₦163.7M",
+              "₦163.7M",
+              "See listings"
+            ],
+            [
+              "Jahi Abuja",
+              "5.9%",
+              "Rent ₦12M a year · Price ₦204.5M",
+              "₦204.5M",
+              "See listings"
+            ],
+            [
+              "Katampe Abuja",
+              "5.9%",
+              "Rent ₦10.1M a year · Price ₦170.9M",
+              "₦170.9M",
+              "See listings"
+            ],
+            [
+              "Ikoyi Lagos",
+              "5.0%",
+              "Rent ₦42.8M a year · Price ₦861.1M",
+              "₦861.1M",
+              "See listings"
+            ],
+            [
+              "Lagos State",
+              "5.0%",
+              "Rent ₦18.1M a year · Price ₦360M",
+              "₦360M",
+              "See listings"
+            ],
+            [
+              "Ajah Lagos",
+              "4.8%",
+              "Rent ₦5M a year · Price ₦104M",
+              "₦104M",
+              "See listings"
+            ],
+            [
+              "Gbagada Lagos",
+              "4.6%",
+              "Rent ₦7.6M a year · Price ₦165.2M",
+              "₦165.2M",
+              "See listings"
+            ],
+            [
+              "Lekki Lagos",
+              "4.4%",
+              "Rent ₦13.9M a year · Price ₦313.6M",
+              "₦313.6M",
+              "See listings"
+            ],
+            [
+              "Victoria Island (VI) Lagos",
+              "4.3%",
+              "Rent ₦27.7M a year · Price ₦643.4M",
+              "₦643.4M",
+              "See listings"
+            ],
+            [
+              "Ikeja Lagos",
+              "4.0%",
+              "Rent ₦13M a year · Price ₦326.7M",
+              "₦326.7M",
+              "See listings"
+            ]
+          ]
+        },
+        {
+          "caption": "Rental yield, October 2026 — Flats, 4 beds",
+          "headers": [
+            "Area",
+            "Gross yield",
+            "Typical rent",
+            "Typical price",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Lekki Lagos",
+              "5.4%",
+              "Rent ₦21.1M a year · Price ₦392.9M",
+              "₦392.9M",
+              "See listings"
+            ],
+            [
+              "Victoria Island (VI) Lagos",
+              "4.1%",
+              "Rent ₦50.3M a year · Price ₦1,242M",
+              "₦1,242M",
+              "See listings"
+            ],
+            [
+              "Lagos State",
+              "4.0%",
+              "Rent ₦49.5M a year · Price ₦1,241.9M",
+              "₦1,241.9M",
+              "See listings"
+            ],
+            [
+              "Ikoyi Lagos",
+              "3.6%",
+              "Rent ₦62.6M a year · Price ₦1,742.7M",
+              "₦1,742.7M",
+              "See listings"
+            ]
+          ]
+        },
+        {
+          "caption": "Rental yield, October 2026 — Houses, all sizes",
+          "headers": [
+            "Area",
+            "Gross yield",
+            "Typical rent",
+            "Typical price",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Maryland Lagos",
+              "7.5%",
+              "Rent ₦25.5M a year · Price ₦342.5M",
+              "₦342.5M",
+              "See listings"
+            ],
+            [
+              "Ibeju Lekki Lagos",
+              "6.2%",
+              "Rent ₦5.8M a year · Price ₦93.9M",
+              "₦93.9M",
+              "See listings"
+            ],
+            [
+              "Ikeja Lagos",
+              "5.7%",
+              "Rent ₦26.4M a year · Price ₦467M",
+              "₦467M",
+              "See listings"
+            ],
+            [
+              "Abuja State",
+              "5.2%",
+              "Rent ₦18.5M a year · Price ₦352.4M",
+              "₦352.4M",
+              "See listings"
+            ],
+            [
+              "Lagos State",
+              "5.1%",
+              "Rent ₦18.1M a year · Price ₦353.1M",
+              "₦353.1M",
+              "See listings"
+            ],
+            [
+              "Mabushi Abuja",
+              "5.1%",
+              "Rent ₦19.7M a year · Price ₦388M",
+              "₦388M",
+              "See listings"
+            ],
+            [
+              "Victoria Island (VI) Lagos",
+              "4.8%",
+              "Rent ₦38M a year · Price ₦787.9M",
+              "₦787.9M",
+              "See listings"
+            ],
+            [
+              "Oyo State",
+              "4.7%",
+              "Rent ₦7.3M a year · Price ₦156.1M",
+              "₦156.1M",
+              "See listings"
+            ],
+            [
+              "Ibadan Oyo",
+              "4.6%",
+              "Rent ₦7.3M a year · Price ₦158.9M",
+              "₦158.9M",
+              "See listings"
+            ],
+            [
+              "Life Camp Abuja",
+              "4.6%",
+              "Rent ₦11.4M a year · Price ₦250.3M",
+              "₦250.3M",
+              "See listings"
+            ],
+            [
+              "Ajah Lagos",
+              "4.4%",
+              "Rent ₦7.8M a year · Price ₦177.4M",
+              "₦177.4M",
+              "See listings"
+            ],
+            [
+              "Jabi Abuja",
+              "4.4%",
+              "Rent ₦19.3M a year · Price ₦437.1M",
+              "₦437.1M",
+              "See listings"
+            ],
+            [
+              "Jahi Abuja",
+              "4.3%",
+              "Rent ₦18.1M a year · Price ₦416.9M",
+              "₦416.9M",
+              "See listings"
+            ],
+            [
+              "Gbagada Lagos",
+              "4.2%",
+              "Rent ₦14M a year · Price ₦335.4M",
+              "₦335.4M",
+              "See listings"
+            ],
+            [
+              "Guzape District Abuja",
+              "4.0%",
+              "Rent ₦23.4M a year · Price ₦591.2M",
+              "₦591.2M",
+              "See listings"
+            ],
+            [
+              "Wuye Abuja",
+              "4.0%",
+              "Rent ₦20.5M a year · Price ₦513.2M",
+              "₦513.2M",
+              "See listings"
+            ],
+            [
+              "Lekki Lagos",
+              "3.9%",
+              "Rent ₦15.2M a year · Price ₦386.8M",
+              "₦386.8M",
+              "See listings"
+            ],
+            [
+              "Ogudu Lagos",
+              "3.9%",
+              "Rent ₦17.5M a year · Price ₦446M",
+              "₦446M",
+              "See listings"
+            ],
+            [
+              "Maitama District Abuja",
+              "3.8%",
+              "Rent ₦52.2M a year · Price ₦1,373.3M",
+              "₦1,373.3M",
+              "See listings"
+            ],
+            [
+              "Gwarinpa Abuja",
+              "3.7%",
+              "Rent ₦10.7M a year · Price ₦293.1M",
+              "₦293.1M",
+              "See listings"
+            ],
+            [
+              "Katampe Abuja",
+              "3.7%",
+              "Rent ₦17.4M a year · Price ₦477.7M",
+              "₦477.7M",
+              "See listings"
+            ],
+            [
+              "Asokoro District Abuja",
+              "3.4%",
+              "Rent ₦30.3M a year · Price ₦894.9M",
+              "₦894.9M",
+              "See listings"
+            ],
+            [
+              "Magodo Lagos",
+              "3.4%",
+              "Rent ₦15.1M a year · Price ₦445.2M",
+              "₦445.2M",
+              "See listings"
+            ],
+            [
+              "Apo Abuja",
+              "3.3%",
+              "Rent ₦10.5M a year · Price ₦321.9M",
+              "₦321.9M",
+              "See listings"
+            ],
+            [
+              "Ikoyi Lagos",
+              "2.9%",
+              "Rent ₦67.3M a year · Price ₦2,328.7M",
+              "₦2,328.7M",
+              "See listings"
+            ]
+          ]
+        },
+        {
+          "caption": "Rental yield, October 2026 — Houses, 2 beds",
+          "headers": [
+            "Area",
+            "Gross yield",
+            "Typical rent",
+            "Typical price",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Abuja State",
+              "7.1%",
+              "Rent ₦6.5M a year · Price ₦92.8M",
+              "₦92.8M",
+              "See listings"
+            ],
+            [
+              "Lagos State",
+              "5.9%",
+              "Rent ₦8M a year · Price ₦136.3M",
+              "₦136.3M",
+              "See listings"
+            ],
+            [
+              "Lekki Lagos",
+              "5.8%",
+              "Rent ₦10.3M a year · Price ₦177M",
+              "₦177M",
+              "See listings"
+            ],
+            [
+              "Ajah Lagos",
+              "5.7%",
+              "Rent ₦5.3M a year · Price ₦93.6M",
+              "₦93.6M",
+              "See listings"
+            ]
+          ]
+        },
+        {
+          "caption": "Rental yield, October 2026 — Houses, 3 beds",
+          "headers": [
+            "Area",
+            "Gross yield",
+            "Typical rent",
+            "Typical price",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Abuja State",
+              "7.0%",
+              "Rent ₦10.6M a year · Price ₦152.3M",
+              "₦152.3M",
+              "See listings"
+            ],
+            [
+              "Lagos State",
+              "6.5%",
+              "Rent ₦10.2M a year · Price ₦156M",
+              "₦156M",
+              "See listings"
+            ],
+            [
+              "Lekki Lagos",
+              "6.4%",
+              "Rent ₦10.9M a year · Price ₦169.4M",
+              "₦169.4M",
+              "See listings"
+            ],
+            [
+              "Ajah Lagos",
+              "5.7%",
+              "Rent ₦6.9M a year · Price ₦121.3M",
+              "₦121.3M",
+              "See listings"
+            ],
+            [
+              "Ikeja Lagos",
+              "5.7%",
+              "Rent ₦15.4M a year · Price ₦271.6M",
+              "₦271.6M",
+              "See listings"
+            ],
+            [
+              "Ikoyi Lagos",
+              "5.6%",
+              "Rent ₦47.2M a year · Price ₦839M",
+              "₦839M",
+              "See listings"
+            ]
+          ]
+        },
+        {
+          "caption": "Rental yield, October 2026 — Houses, 4 beds",
+          "headers": [
+            "Area",
+            "Gross yield",
+            "Typical rent",
+            "Typical price",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Maryland Lagos",
+              "6.5%",
+              "Rent ₦22M a year · Price ₦338.1M",
+              "₦338.1M",
+              "See listings"
+            ],
+            [
+              "Ikeja Lagos",
+              "6.4%",
+              "Rent ₦26.3M a year · Price ₦408.7M",
+              "₦408.7M",
+              "See listings"
+            ],
+            [
+              "Lagos State",
+              "6.2%",
+              "Rent ₦17.5M a year · Price ₦285.1M",
+              "₦285.1M",
+              "See listings"
+            ],
+            [
+              "Abuja State",
+              "5.6%",
+              "Rent ₦17.9M a year · Price ₦321.8M",
+              "₦321.8M",
+              "See listings"
+            ],
+            [
+              "Lekki Lagos",
+              "5.4%",
+              "Rent ₦14M a year · Price ₦257.6M",
+              "₦257.6M",
+              "See listings"
+            ],
+            [
+              "Ajah Lagos",
+              "4.9%",
+              "Rent ₦8.3M a year · Price ₦171M",
+              "₦171M",
+              "See listings"
+            ],
+            [
+              "Maitama District Abuja",
+              "4.7%",
+              "Rent ₦44.2M a year · Price ₦938.7M",
+              "₦938.7M",
+              "See listings"
+            ],
+            [
+              "Victoria Island (VI) Lagos",
+              "4.7%",
+              "Rent ₦37.7M a year · Price ₦795.8M",
+              "₦795.8M",
+              "See listings"
+            ],
+            [
+              "Guzape District Abuja",
+              "4.6%",
+              "Rent ₦20.8M a year · Price ₦450.8M",
+              "₦450.8M",
+              "See listings"
+            ],
+            [
+              "Jahi Abuja",
+              "4.6%",
+              "Rent ₦18.2M a year · Price ₦398.1M",
+              "₦398.1M",
+              "See listings"
+            ],
+            [
+              "Katampe Abuja",
+              "4.5%",
+              "Rent ₦17.2M a year · Price ₦385.4M",
+              "₦385.4M",
+              "See listings"
+            ],
+            [
+              "Life Camp Abuja",
+              "4.5%",
+              "Rent ₦11.5M a year · Price ₦252.9M",
+              "₦252.9M",
+              "See listings"
+            ],
+            [
+              "Magodo Lagos",
+              "4.0%",
+              "Rent ₦15.6M a year · Price ₦393.1M",
+              "₦393.1M",
+              "See listings"
+            ],
+            [
+              "Ikoyi Lagos",
+              "3.9%",
+              "Rent ₦61.3M a year · Price ₦1,559.8M",
+              "₦1,559.8M",
+              "See listings"
+            ]
+          ]
+        },
+        {
+          "caption": "Rental yield, October 2026 — Houses, 5 beds",
+          "headers": [
+            "Area",
+            "Gross yield",
+            "Typical rent",
+            "Typical price",
+            "Listings"
+          ],
+          "rows": [
+            [
+              "Victoria Island (VI) Lagos",
+              "6.4%",
+              "Rent ₦61.8M a year · Price ₦966.2M",
+              "₦966.2M",
+              "See listings"
+            ],
+            [
+              "Lagos State",
+              "6.2%",
+              "Rent ₦39.6M a year · Price ₦637.5M",
+              "₦637.5M",
+              "See listings"
+            ],
+            [
+              "Abuja State",
+              "5.3%",
+              "Rent ₦32.2M a year · Price ₦614.1M",
+              "₦614.1M",
+              "See listings"
+            ],
+            [
+              "Ikeja Lagos",
+              "5.1%",
+              "Rent ₦36.7M a year · Price ₦715M",
+              "₦715M",
+              "See listings"
+            ],
+            [
+              "Lekki Lagos",
+              "4.2%",
+              "Rent ₦25.9M a year · Price ₦616.8M",
+              "₦616.8M",
+              "See listings"
+            ],
+            [
+              "Ajah Lagos",
+              "4.0%",
+              "Rent ₦12.2M a year · Price ₦306.8M",
+              "₦306.8M",
+              "See listings"
+            ],
+            [
+              "Guzape District Abuja",
+              "3.9%",
+              "Rent ₦30.5M a year · Price ₦786.2M",
+              "₦786.2M",
+              "See listings"
+            ],
+            [
+              "Maitama District Abuja",
+              "2.9%",
+              "Rent ₦62.2M a year · Price ₦2,122.7M",
+              "₦2,122.7M",
+              "See listings"
+            ],
+            [
+              "Ikoyi Lagos",
+              "2.1%",
+              "Rent ₦87.1M a year · Price ₦4,069.2M",
+              "₦4,069.2M",
+              "See listings"
+            ]
+          ]
+        }
+      ],
+      "chartSeries": [
+        {
+          "label": "Lagos",
+          "value": 13100000,
+          "unit": "NGN",
+          "category": "Rent by state, October 2026"
+        },
+        {
+          "label": "Abuja",
+          "value": 12500000,
+          "unit": "NGN",
+          "category": "Rent by state, October 2026"
+        },
+        {
+          "label": "Rivers",
+          "value": 5300000,
+          "unit": "NGN",
+          "category": "Rent by state, October 2026"
+        },
+        {
+          "label": "Oyo",
+          "value": 3800000,
+          "unit": "NGN",
+          "category": "Rent by state, October 2026"
+        },
+        {
+          "label": "Akwa Ibom",
+          "value": 3600000,
+          "unit": "NGN",
+          "category": "Rent by state, October 2026"
+        },
+        {
+          "label": "Enugu",
+          "value": 2100000,
+          "unit": "NGN",
+          "category": "Rent by state, October 2026"
+        },
+        {
+          "label": "Ogun",
+          "value": 1500000,
+          "unit": "NGN",
+          "category": "Rent by state, October 2026"
+        },
+        {
+          "label": "Edo",
+          "value": 1500000,
+          "unit": "NGN",
+          "category": "Rent by state, October 2026"
+        },
+        {
+          "label": "Delta",
+          "value": 1500000,
+          "unit": "NGN",
+          "category": "Rent by state, October 2026"
+        }
+      ]
+    },
+    {
+      "metricSlug": "demand-trends",
+      "title": "Where demand outruns supply in Nigeria.",
+      "periodLabel": "4 Nov to 3 Dec 2026",
+      "summaryParagraphs": [
+        "Searches on ChrisHomes measured against the listings live to meet them, 4 Nov to 3 Dec 2026: where people search and find little or nothing, what they asked for, and what they said they could pay.",
+        "The tables below are computed from the ChrisHomes catalog of captured listings. They are observed asking figures, not upstream market averages, and are clearly labelled as such."
+      ],
+      "tables": [
+        {
+          "caption": "Observed ChrisHomes catalog median asking prices by state & category",
+          "headers": [
+            "State",
+            "For Sale (median)",
+            "For Rent (median)",
+            "Short Let (median)"
+          ],
+          "rows": [
+            [
+              "Lagos",
+              "₦800,000,000",
+              "₦21,000,000",
+              "₦232,500"
+            ],
+            [
+              "Abuja",
+              "₦300,000,000",
+              "₦15,000,000",
+              "₦160,000"
+            ],
+            [
+              "Oyo",
+              "₦120,000,000",
+              "₦5,000,000",
+              "₦160,000"
+            ],
+            [
+              "Rivers",
+              "₦165,000,000",
+              "₦7,000,000",
+              "₦150,000"
+            ],
+            [
+              "Ogun",
+              "₦60,000,000",
+              "₦3,250,000",
+              "₦135,000"
+            ],
+            [
+              "Edo",
+              "₦82,500,000",
+              "₦1,800,000",
+              "₦200,000"
+            ],
+            [
+              "Enugu",
+              "₦190,000,000",
+              "₦4,250,000",
+              "₦252,500"
+            ],
+            [
+              "Kano",
+              "₦77,500,000",
+              "₦15,000,000",
+              "—"
+            ],
+            [
+              "Kaduna",
+              "₦220,000,000",
+              "₦650,000",
+              "₦133,000"
+            ],
+            [
+              "Delta",
+              "₦165,000,000",
+              "₦1,800,000",
+              "₦185,000"
+            ],
+            [
+              "Akwa Ibom",
+              "₦200,000,000",
+              "₦2,000,000",
+              "₦162,500"
+            ],
+            [
+              "Anambra",
+              "₦90,000,000",
+              "—",
+              "₦220,000"
+            ],
+            [
+              "Cross River",
+              "₦70,000,000",
+              "—",
+              "₦150,000"
+            ],
+            [
+              "Kwara",
+              "₦25,000,000",
+              "₦3,000,000",
+              "₦150,000"
+            ]
+          ]
+        },
+        {
+          "caption": "Observed ChrisHomes catalog sale asking prices by property type",
+          "headers": [
+            "Property type",
+            "Listings",
+            "Median asking price"
+          ],
+          "rows": [
+            [
+              "Flat / Apartment",
+              "114",
+              "₦120,000,000"
+            ],
+            [
+              "Detached Duplex",
+              "61",
+              "₦350,000,000"
+            ],
+            [
+              "Residential Land",
+              "54",
+              "₦30,000,000"
+            ],
+            [
+              "Detached Bungalow",
+              "34",
+              "₦77,500,000"
+            ],
+            [
+              "Mixed-use Land",
+              "24",
+              "₦6,000,000"
+            ],
+            [
+              "Block of Flats",
+              "23",
+              "₦110,000,000"
+            ],
+            [
+              "House",
+              "22",
+              "₦132,500,000"
+            ],
+            [
+              "Terraced Duplex",
+              "19",
+              "₦260,000,000"
+            ],
+            [
+              "Hotel / Guest House",
+              "17",
+              "₦800,000,000"
+            ],
+            [
+              "Plaza / Complex / Mall",
+              "15",
+              "₦500,000,000"
+            ]
+          ]
+        }
+      ],
+      "chartSeries": [
+        {
+          "label": "Lagos",
+          "value": 800000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Abuja",
+          "value": 300000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Oyo",
+          "value": 120000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Rivers",
+          "value": 165000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Ogun",
+          "value": 60000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Edo",
+          "value": 82500000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Enugu",
+          "value": 190000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Kano",
+          "value": 77500000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Kaduna",
+          "value": 220000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Delta",
+          "value": 165000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        }
+      ]
+    },
+    {
+      "metricSlug": "diaspora-demand",
+      "title": "Property enquiries from abroad, ChrisHomes Diaspora Demand Index",
+      "periodLabel": "Q3 2026 · July–September 2026",
+      "summaryParagraphs": [
+        "The share of enquiries on ChrisHomes that came from outside Nigeria each quarter, by state, property category and the country they came from.",
+        "The tables below are computed from the ChrisHomes catalog of captured listings. They are observed asking figures, not upstream market averages, and are clearly labelled as such."
+      ],
+      "tables": [
+        {
+          "caption": "Observed ChrisHomes catalog median asking prices by state & category",
+          "headers": [
+            "State",
+            "For Sale (median)",
+            "For Rent (median)",
+            "Short Let (median)"
+          ],
+          "rows": [
+            [
+              "Lagos",
+              "₦800,000,000",
+              "₦21,000,000",
+              "₦232,500"
+            ],
+            [
+              "Abuja",
+              "₦300,000,000",
+              "₦15,000,000",
+              "₦160,000"
+            ],
+            [
+              "Oyo",
+              "₦120,000,000",
+              "₦5,000,000",
+              "₦160,000"
+            ],
+            [
+              "Rivers",
+              "₦165,000,000",
+              "₦7,000,000",
+              "₦150,000"
+            ],
+            [
+              "Ogun",
+              "₦60,000,000",
+              "₦3,250,000",
+              "₦135,000"
+            ],
+            [
+              "Edo",
+              "₦82,500,000",
+              "₦1,800,000",
+              "₦200,000"
+            ],
+            [
+              "Enugu",
+              "₦190,000,000",
+              "₦4,250,000",
+              "₦252,500"
+            ],
+            [
+              "Kano",
+              "₦77,500,000",
+              "₦15,000,000",
+              "—"
+            ],
+            [
+              "Kaduna",
+              "₦220,000,000",
+              "₦650,000",
+              "₦133,000"
+            ],
+            [
+              "Delta",
+              "₦165,000,000",
+              "₦1,800,000",
+              "₦185,000"
+            ],
+            [
+              "Akwa Ibom",
+              "₦200,000,000",
+              "₦2,000,000",
+              "₦162,500"
+            ],
+            [
+              "Anambra",
+              "₦90,000,000",
+              "—",
+              "₦220,000"
+            ],
+            [
+              "Cross River",
+              "₦70,000,000",
+              "—",
+              "₦150,000"
+            ],
+            [
+              "Kwara",
+              "₦25,000,000",
+              "₦3,000,000",
+              "₦150,000"
+            ]
+          ]
+        },
+        {
+          "caption": "Observed ChrisHomes catalog sale asking prices by property type",
+          "headers": [
+            "Property type",
+            "Listings",
+            "Median asking price"
+          ],
+          "rows": [
+            [
+              "Flat / Apartment",
+              "114",
+              "₦120,000,000"
+            ],
+            [
+              "Detached Duplex",
+              "61",
+              "₦350,000,000"
+            ],
+            [
+              "Residential Land",
+              "54",
+              "₦30,000,000"
+            ],
+            [
+              "Detached Bungalow",
+              "34",
+              "₦77,500,000"
+            ],
+            [
+              "Mixed-use Land",
+              "24",
+              "₦6,000,000"
+            ],
+            [
+              "Block of Flats",
+              "23",
+              "₦110,000,000"
+            ],
+            [
+              "House",
+              "22",
+              "₦132,500,000"
+            ],
+            [
+              "Terraced Duplex",
+              "19",
+              "₦260,000,000"
+            ],
+            [
+              "Hotel / Guest House",
+              "17",
+              "₦800,000,000"
+            ],
+            [
+              "Plaza / Complex / Mall",
+              "15",
+              "₦500,000,000"
+            ]
+          ]
+        }
+      ],
+      "chartSeries": [
+        {
+          "label": "Lagos",
+          "value": 800000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Abuja",
+          "value": 300000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Oyo",
+          "value": 120000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Rivers",
+          "value": 165000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Ogun",
+          "value": 60000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Edo",
+          "value": 82500000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Enugu",
+          "value": 190000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Kano",
+          "value": 77500000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Kaduna",
+          "value": 220000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Delta",
+          "value": 165000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        }
+      ]
+    },
+    {
+      "metricSlug": "affordability-gap",
+      "title": "ChrisHomes Affordability Gap: What people can pay, against what's asked",
+      "periodLabel": "Q3 2026 · July–September 2026",
+      "summaryParagraphs": [
+        "How far budgets sit below asking prices for one home type and size in one place. Three groups, always named: people searching our site, people who asked agents to find them a home, and people who set an alert.",
+        "The tables below are computed from the ChrisHomes catalog of captured listings. They are observed asking figures, not upstream market averages, and are clearly labelled as such."
+      ],
+      "tables": [
+        {
+          "caption": "Observed ChrisHomes catalog median asking prices by state & category",
+          "headers": [
+            "State",
+            "For Sale (median)",
+            "For Rent (median)",
+            "Short Let (median)"
+          ],
+          "rows": [
+            [
+              "Lagos",
+              "₦800,000,000",
+              "₦21,000,000",
+              "₦232,500"
+            ],
+            [
+              "Abuja",
+              "₦300,000,000",
+              "₦15,000,000",
+              "₦160,000"
+            ],
+            [
+              "Oyo",
+              "₦120,000,000",
+              "₦5,000,000",
+              "₦160,000"
+            ],
+            [
+              "Rivers",
+              "₦165,000,000",
+              "₦7,000,000",
+              "₦150,000"
+            ],
+            [
+              "Ogun",
+              "₦60,000,000",
+              "₦3,250,000",
+              "₦135,000"
+            ],
+            [
+              "Edo",
+              "₦82,500,000",
+              "₦1,800,000",
+              "₦200,000"
+            ],
+            [
+              "Enugu",
+              "₦190,000,000",
+              "₦4,250,000",
+              "₦252,500"
+            ],
+            [
+              "Kano",
+              "₦77,500,000",
+              "₦15,000,000",
+              "—"
+            ],
+            [
+              "Kaduna",
+              "₦220,000,000",
+              "₦650,000",
+              "₦133,000"
+            ],
+            [
+              "Delta",
+              "₦165,000,000",
+              "₦1,800,000",
+              "₦185,000"
+            ],
+            [
+              "Akwa Ibom",
+              "₦200,000,000",
+              "₦2,000,000",
+              "₦162,500"
+            ],
+            [
+              "Anambra",
+              "₦90,000,000",
+              "—",
+              "₦220,000"
+            ],
+            [
+              "Cross River",
+              "₦70,000,000",
+              "—",
+              "₦150,000"
+            ],
+            [
+              "Kwara",
+              "₦25,000,000",
+              "₦3,000,000",
+              "₦150,000"
+            ]
+          ]
+        },
+        {
+          "caption": "Observed ChrisHomes catalog sale asking prices by property type",
+          "headers": [
+            "Property type",
+            "Listings",
+            "Median asking price"
+          ],
+          "rows": [
+            [
+              "Flat / Apartment",
+              "114",
+              "₦120,000,000"
+            ],
+            [
+              "Detached Duplex",
+              "61",
+              "₦350,000,000"
+            ],
+            [
+              "Residential Land",
+              "54",
+              "₦30,000,000"
+            ],
+            [
+              "Detached Bungalow",
+              "34",
+              "₦77,500,000"
+            ],
+            [
+              "Mixed-use Land",
+              "24",
+              "₦6,000,000"
+            ],
+            [
+              "Block of Flats",
+              "23",
+              "₦110,000,000"
+            ],
+            [
+              "House",
+              "22",
+              "₦132,500,000"
+            ],
+            [
+              "Terraced Duplex",
+              "19",
+              "₦260,000,000"
+            ],
+            [
+              "Hotel / Guest House",
+              "17",
+              "₦800,000,000"
+            ],
+            [
+              "Plaza / Complex / Mall",
+              "15",
+              "₦500,000,000"
+            ]
+          ]
+        }
+      ],
+      "chartSeries": [
+        {
+          "label": "Lagos",
+          "value": 800000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Abuja",
+          "value": 300000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Oyo",
+          "value": 120000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Rivers",
+          "value": 165000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Ogun",
+          "value": 60000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Edo",
+          "value": 82500000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Enugu",
+          "value": 190000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Kano",
+          "value": 77500000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Kaduna",
+          "value": 220000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Delta",
+          "value": 165000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        }
+      ]
+    },
+    {
+      "metricSlug": "time-to-let-and-sell",
+      "title": "How long homes take to rent and sell, ChrisHomes Time to Let and Sell Index",
+      "periodLabel": "Q3 2026 · July–September 2026",
+      "summaryParagraphs": [
+        "The median number of days homes took to let and to sell each quarter, from when the listing went up to when the advertiser marked it let or sold, by state, property type and size.",
+        "The tables below are computed from the ChrisHomes catalog of captured listings. They are observed asking figures, not upstream market averages, and are clearly labelled as such."
+      ],
+      "tables": [
+        {
+          "caption": "Observed ChrisHomes catalog median asking prices by state & category",
+          "headers": [
+            "State",
+            "For Sale (median)",
+            "For Rent (median)",
+            "Short Let (median)"
+          ],
+          "rows": [
+            [
+              "Lagos",
+              "₦800,000,000",
+              "₦21,000,000",
+              "₦232,500"
+            ],
+            [
+              "Abuja",
+              "₦300,000,000",
+              "₦15,000,000",
+              "₦160,000"
+            ],
+            [
+              "Oyo",
+              "₦120,000,000",
+              "₦5,000,000",
+              "₦160,000"
+            ],
+            [
+              "Rivers",
+              "₦165,000,000",
+              "₦7,000,000",
+              "₦150,000"
+            ],
+            [
+              "Ogun",
+              "₦60,000,000",
+              "₦3,250,000",
+              "₦135,000"
+            ],
+            [
+              "Edo",
+              "₦82,500,000",
+              "₦1,800,000",
+              "₦200,000"
+            ],
+            [
+              "Enugu",
+              "₦190,000,000",
+              "₦4,250,000",
+              "₦252,500"
+            ],
+            [
+              "Kano",
+              "₦77,500,000",
+              "₦15,000,000",
+              "—"
+            ],
+            [
+              "Kaduna",
+              "₦220,000,000",
+              "₦650,000",
+              "₦133,000"
+            ],
+            [
+              "Delta",
+              "₦165,000,000",
+              "₦1,800,000",
+              "₦185,000"
+            ],
+            [
+              "Akwa Ibom",
+              "₦200,000,000",
+              "₦2,000,000",
+              "₦162,500"
+            ],
+            [
+              "Anambra",
+              "₦90,000,000",
+              "—",
+              "₦220,000"
+            ],
+            [
+              "Cross River",
+              "₦70,000,000",
+              "—",
+              "₦150,000"
+            ],
+            [
+              "Kwara",
+              "₦25,000,000",
+              "₦3,000,000",
+              "₦150,000"
+            ]
+          ]
+        },
+        {
+          "caption": "Observed ChrisHomes catalog sale asking prices by property type",
+          "headers": [
+            "Property type",
+            "Listings",
+            "Median asking price"
+          ],
+          "rows": [
+            [
+              "Flat / Apartment",
+              "114",
+              "₦120,000,000"
+            ],
+            [
+              "Detached Duplex",
+              "61",
+              "₦350,000,000"
+            ],
+            [
+              "Residential Land",
+              "54",
+              "₦30,000,000"
+            ],
+            [
+              "Detached Bungalow",
+              "34",
+              "₦77,500,000"
+            ],
+            [
+              "Mixed-use Land",
+              "24",
+              "₦6,000,000"
+            ],
+            [
+              "Block of Flats",
+              "23",
+              "₦110,000,000"
+            ],
+            [
+              "House",
+              "22",
+              "₦132,500,000"
+            ],
+            [
+              "Terraced Duplex",
+              "19",
+              "₦260,000,000"
+            ],
+            [
+              "Hotel / Guest House",
+              "17",
+              "₦800,000,000"
+            ],
+            [
+              "Plaza / Complex / Mall",
+              "15",
+              "₦500,000,000"
+            ]
+          ]
+        }
+      ],
+      "chartSeries": [
+        {
+          "label": "Lagos",
+          "value": 800000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Abuja",
+          "value": 300000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Oyo",
+          "value": 120000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Rivers",
+          "value": 165000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Ogun",
+          "value": 60000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Edo",
+          "value": 82500000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Enugu",
+          "value": 190000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Kano",
+          "value": 77500000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Kaduna",
+          "value": 220000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        },
+        {
+          "label": "Delta",
+          "value": 165000000,
+          "unit": "NGN",
+          "category": "Observed ChrisHomes catalog median asking prices by state & category"
+        }
+      ]
+    }
+  ]
+}

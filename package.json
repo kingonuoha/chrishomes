@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "catalog:build": "tsx --tsconfig tsconfig.json scripts/build-catalog.mjs"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
@@ -29,6 +30,7 @@
     "eslint-config-next": "16.4.6",
     "jsdom": "^29.1.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }

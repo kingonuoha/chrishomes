@@ -124,7 +124,12 @@ export default async function HomePage() {
       ? data.featuredListings
       : data.latestListings
     : [];
-  const agents = data?.featuredAgents.slice(0, 6) ?? [];
+  /* Featured and latest lists are disjoint in the catalog; keep the fallback duplicate-free. */
+  const featuredIds = new Set(listings.map((property) => property.id));
+  const latest = data
+    ? data.latestListings.filter((property) => !featuredIds.has(property.id))
+    : [];
+  const agents = data?.featuredAgents ?? [];
 
   return (
     <div>
@@ -238,6 +243,31 @@ export default async function HomePage() {
             </section>
           ) : null}
 
+          {latest.length > 0 ? (
+            <section className="border-y border-border bg-muted">
+              <div className="container-page py-12 lg:py-20">
+                <SectionHeading
+                  eyebrow="Latest listings"
+                  title="Just added to ChrisHomes"
+                  description="The newest houses, flats, land and commercial spaces published by agents and developers."
+                  action={
+                    <div className="hidden sm:block">
+                      <Link href="/for-sale" className={buttonStyles({ variant: "outline" })}>
+                        Browse all properties
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  }
+                />
+                <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {latest.slice(0, 9).map((property) => (
+                    <PropertyCard key={property.id} property={property} />
+                  ))}
+                </div>
+              </div>
+            </section>
+          ) : null}
+
           {data.popularStates.length > 0 ? (
             <section className="bg-background">
               <div className="container-page py-12 lg:py-20">
@@ -317,7 +347,7 @@ export default async function HomePage() {
                 </div>
               }
             />
-            <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {agents.map((agent) => (
                 <AgentTeaserCard key={`${agent.role}:${agent.slug}`} agent={agent} />
               ))}

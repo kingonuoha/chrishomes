@@ -7,7 +7,7 @@ export const ListingCategorySchema = z.enum(["for-sale", "for-rent", "short-let"
 export type ListingCategory = z.infer<typeof ListingCategorySchema>;
 
 export const UpstreamMetaSchema = z.object({
-  source: z.literal("live"),
+  source: z.enum(["live", "catalog"]),
   fetchedAt: z
     .string()
     .refine((value) => !Number.isNaN(Date.parse(value)), "Expected ISO-8601 timestamp"),

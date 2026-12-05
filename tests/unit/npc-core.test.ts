@@ -253,6 +253,31 @@ describe("sanitizer", () => {
     ).toBe("https://nigeriapropertycentre.com/for-sale/lagos?bedrooms=3");
   });
 
+  it("scrubs both -re and -er brand spellings and their artifacts", () => {
+    expect(scrubBrandText("Nigerian Property Center")).toBe("ChrisHomes");
+    expect(scrubBrandText("Nigeria Property Center")).toBe("ChrisHomes");
+    expect(scrubBrandText("Nigerian Property Centre")).toBe("ChrisHomes");
+    expect(scrubBrandText("Nigeria Property Centre")).toBe("ChrisHomes");
+    expect(scrubBrandText("(NPC)")).toBe("ChrisHomes");
+    expect(scrubBrandText("NPC")).toBe("ChrisHomes");
+    expect(scrubBrandText("www.nigeriapropertycenter.com")).toBe("ChrisHomes");
+    expect(scrubBrandText("https://www.nigeriapropertycentre.com/for-sale")).toBe(
+      "ChrisHomes/for-sale",
+    );
+
+    /* Already-partially-scrubbed artifacts must still collapse to one brand. */
+    expect(scrubBrandText("Nigerian Property Center (ChrisHomes)")).toBe("ChrisHomes");
+    expect(scrubBrandText("Nigeria Property Center (NPC)")).toBe("ChrisHomes");
+    expect(scrubBrandText("ChrisHomes ChrisHomes")).toBe("ChrisHomes");
+    expect(scrubBrandText("ChrisHomes (NPC)")).toBe("ChrisHomes");
+
+    /* Never touch ordinary words that merely contain "center". */
+    expect(scrubBrandText("business center")).toBe("business center");
+    expect(scrubBrandText("Lekki business center and mall")).toBe(
+      "Lekki business center and mall",
+    );
+  });
+
   it("scrubs NPC branding and rewrites NPC links to ChrisHomes paths", () => {
     expect(sanitizeText("<p>Nigeria Property Centre (NPC) in nigeriapropertycentre.com</p>")).toBe(
       "ChrisHomes in ChrisHomes",

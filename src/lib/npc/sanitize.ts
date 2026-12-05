@@ -124,9 +124,12 @@ function parseUrl(value: string): URL | null {
 }
 
 function isUpstreamHost(parsed: URL): boolean {
+  const host = parsed.hostname.toLowerCase();
   return (
-    parsed.hostname === "nigeriapropertycentre.com" ||
-    parsed.hostname === "www.nigeriapropertycentre.com"
+    host === "nigeriapropertycentre.com" ||
+    host === "www.nigeriapropertycentre.com" ||
+    host === "nigeriapropertycenter.com" ||
+    host === "www.nigeriapropertycenter.com"
   );
 }
 
@@ -156,11 +159,29 @@ export function rewriteUpstreamUrl(url: string): string {
   return toChrisHomesPath(parsed);
 }
 
+/**
+ * Brand scrubber. Upstream uses both `-re` and `-er` spellings (`Nigeria
+ * Property Centre` / `Nigerian Property Center`), sometimes with an `(NPC)` or
+ * already-partially-scrubbed `(ChrisHomes)` suffix, and occasionally repeats
+ * itself. Every variant collapses to a single `ChrisHomes`.
+ */
+const BRAND_NAME_PATTERN =
+  /\b(?:Nigerian|Nigeria)\s+Property\s+Cent(?:er|re)\b(?:\s*\((?:NPC|ChrisHomes)\))?/gi;
+const BRAND_DOMAIN_PATTERN =
+  /(?:https?:\/\/)?(?:www\.)?nigeriapropertycent(?:er|re)\.com/gi;
+const NPC_PATTERN = /\bNPC\b/gi;
+const NPC_PAREN_PATTERN = /\(\s*NPC\s*\)/gi;
+const BRAND_PAREN_ARTIFACT = /\bChrisHomes\s*\(\s*(?:NPC|ChrisHomes)\s*\)/gi;
+const BRAND_REPEAT_ARTIFACT = /\bChrisHomes(?:\s+ChrisHomes\b)+/gi;
+
 export function scrubBrandText(text: string): string {
   return text
-    .replace(/\bNigeria Property Centre(?:\s*\(NPC\))?/gi, "ChrisHomes")
-    .replace(/(?:www\.)?nigeriapropertycentre\.com/gi, "ChrisHomes")
-    .replace(/\bNPC\b/gi, "ChrisHomes");
+    .replace(BRAND_NAME_PATTERN, "ChrisHomes")
+    .replace(BRAND_DOMAIN_PATTERN, "ChrisHomes")
+    .replace(NPC_PAREN_PATTERN, "ChrisHomes")
+    .replace(NPC_PATTERN, "ChrisHomes")
+    .replace(BRAND_PAREN_ARTIFACT, "ChrisHomes")
+    .replace(BRAND_REPEAT_ARTIFACT, "ChrisHomes");
 }
 
 export function sanitizeText(value: string): string {

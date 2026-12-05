@@ -35,12 +35,15 @@ export interface SearchResultsViewProps {
   category: ListingCategory;
   params: ListingSearchParams;
   result: ListingSearchResponse;
+  /** Upstream envelope source; catalog mode must not claim "live" data. */
+  source?: "live" | "catalog";
 }
 
 const CHIP =
   "inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium leading-none transition-colors";
 
-export function SearchResultsView({ category, params, result }: SearchResultsViewProps) {
+export function SearchResultsView({ category, params, result, source = "live" }: SearchResultsViewProps) {
+  const isCatalog = source === "catalog";
   const suffix = categorySuffix(category);
   const stateName = params.state ? (findState(params.state)?.name ?? humanizeSlug(params.state)) : null;
   const localityName = params.state && params.locality
@@ -103,7 +106,7 @@ export function SearchResultsView({ category, params, result }: SearchResultsVie
                 {total !== null ? (
                   <>
                     <span className="tnum">{formatCount(total)}</span>{" "}
-                    {`live ${total === 1 ? "listing matches" : "listings match"} this search`}
+                    {`${isCatalog ? "" : "live "}${total === 1 ? "listing matches" : "listings match"} this search`}
                     {averagePriceDisplay ? (
                       <>
                         {", with an average price of "}
@@ -118,14 +121,14 @@ export function SearchResultsView({ category, params, result }: SearchResultsVie
                   </>
                 ) : averagePriceDisplay ? (
                   <>
-                    {"Live listings matching this search, with an average price of "}
+                    {`${isCatalog ? "Listings" : "Live listings"} matching this search, with an average price of `}
                     <span className="tnum font-semibold text-foreground">
                       {averagePriceDisplay}
                     </span>
                     {"."}
                   </>
                 ) : (
-                  "Live listings matching this search."
+                  `${isCatalog ? "Listings" : "Live listings"} matching this search.`
                 )}{" "}
                 Every listing is posted by an estate agent or developer you can contact directly —
                 adjust the filters to narrow by price, property type and area.
@@ -231,7 +234,7 @@ export function SearchResultsView({ category, params, result }: SearchResultsVie
                   description="Try widening the price range, removing a filter, or browsing a nearby area."
                   action={
                     <Link href={clearHref} className={buttonStyles({ variant: "primary" })}>
-                      Clear filters
+                      Reset filters
                     </Link>
                   }
                 />
@@ -265,9 +268,9 @@ export function SearchResultsView({ category, params, result }: SearchResultsVie
                 {localityName}
                 {stateName ? ` is listed under ${stateName}` : ""} in the ChrisHomes property
                 directory alongside {breadcrumbLabels.join(", ")}. Listings on this page are
-                refreshed from live agent inventory, so prices, photos and availability change as
-                new homes are published. Use the property type and area chips above to move between
-                categories, or{" "}
+                refreshed from {isCatalog ? "the ChrisHomes catalog" : "live agent inventory"}, so
+                prices, photos and availability change as new homes are published. Use the property
+                type and area chips above to move between categories, or{" "}
                 <Link href="/area-guides" className="font-semibold text-primary hover:underline">
                   browse the area guides
                 </Link>{" "}

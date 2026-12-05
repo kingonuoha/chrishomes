@@ -7,7 +7,17 @@ import type {
   AreaGuideSummary,
 } from "@/types/property";
 import { AreaGuideDetailSchema, AreaGuideSummarySchema } from "@/types/property";
-import { fetchUpstream, REVALIDATE_SECONDS } from "@/lib/npc/client";
+import {
+  fetchUpstream,
+  getDataMode,
+  isUpstreamCoolingDown,
+  REVALIDATE_SECONDS,
+  shouldFallBackToCatalog,
+} from "@/lib/npc/client";
+import {
+  getCatalogAreaGuideDetail,
+  getCatalogAreaGuidesIndex,
+} from "@/lib/npc/catalog";
 import { findState, isStateSlug } from "@/lib/npc/locations";
 import { resolveMediaUrl } from "@/lib/npc/media";
 import {
@@ -318,13 +328,23 @@ function parseAreaGuideDetail($: CheerioAPI, segments: string[]): AreaGuideDetai
 }
 
 export async function getAreaGuidesIndex(): Promise<ApiResult<AreaGuideSummary[]>> {
+  const mode = getDataMode();
+  if (mode === "catalog") {
+    return getCatalogAreaGuidesIndex();
+  }
+  if (mode === "auto" && isUpstreamCoolingDown()) {
+    return getCatalogAreaGuidesIndex();
+  }
+
   const upstreamPath = "/area-guides";
   const response = await fetchUpstream(upstreamPath, {
     revalidate: REVALIDATE_SECONDS.areaGuides,
     tags: ["area-guides"],
   });
   if (!response.ok) {
-    return response;
+    return mode === "auto" && shouldFallBackToCatalog(response.error.code)
+      ? getCatalogAreaGuidesIndex()
+      : response;
   }
 
   let guides: AreaGuideSummary[];
@@ -332,12 +352,16 @@ export async function getAreaGuidesIndex(): Promise<ApiResult<AreaGuideSummary[]
     const $ = loadSanitizedDocument(response.data);
     guides = parseAreaGuideIndex($);
   } catch {
-    return parseFailure("Area guide index markup could not be parsed.");
+    return mode === "auto"
+      ? getCatalogAreaGuidesIndex()
+      : parseFailure("Area guide index markup could not be parsed.");
   }
 
   const parsed = AreaGuideSummarySchema.array().safeParse(guides);
   if (!parsed.success) {
-    return parseFailure("Area guide data did not match the ChrisHomes contract.");
+    return mode === "auto"
+      ? getCatalogAreaGuidesIndex()
+      : parseFailure("Area guide data did not match the ChrisHomes contract.");
   }
 
   return { ok: true, data: parsed.data, meta: response.meta };
@@ -352,12 +376,23 @@ export async function getAreaGuideDetail(
   }
 
   const segments = slugParts.map((part) => part.trim());
+
+  const mode = getDataMode();
+  if (mode === "catalog") {
+    return getCatalogAreaGuideDetail(segments);
+  }
+  if (mode === "auto" && isUpstreamCoolingDown()) {
+    return getCatalogAreaGuideDetail(segments);
+  }
+
   const response = await fetchUpstream(resolved.data, {
     revalidate: REVALIDATE_SECONDS.areaGuides,
     tags: ["area-guides", segments[0]],
   });
   if (!response.ok) {
-    return response;
+    return mode === "auto" && shouldFallBackToCatalog(response.error.code)
+      ? getCatalogAreaGuideDetail(segments)
+      : response;
   }
 
   const identityFailure = validateAreaGuideResponse(resolved.data, response.meta);
@@ -374,12 +409,16 @@ export async function getAreaGuideDetail(
     }
     detail = parseAreaGuideDetail($, segments);
   } catch {
-    return parseFailure("Area guide markup could not be parsed.");
+    return mode === "auto"
+      ? getCatalogAreaGuideDetail(segments)
+      : parseFailure("Area guide markup could not be parsed.");
   }
 
   const parsed = AreaGuideDetailSchema.safeParse(detail);
   if (!parsed.success) {
-    return parseFailure("Area guide data did not match the ChrisHomes contract.");
+    return mode === "auto"
+      ? getCatalogAreaGuideDetail(segments)
+      : parseFailure("Area guide data did not match the ChrisHomes contract.");
   }
 
   return { ok: true, data: parsed.data, meta: response.meta };

@@ -105,7 +105,7 @@ async function handleDirectoryProfile(
   const primary = await probeOutcome(request, `/api${prefix}/${segment.raw}`);
 
   /* A live primary profile wins; transient/parse failures keep the page. */
-  if (primary !== "missing") return NextResponse.next();
+  if (primary === "ok" || primary === "error") return NextResponse.next();
 
   const alternate: DirectoryPrefix = prefix === "/agents" ? "/developers" : "/agents";
   const alternateOutcome = await probeOutcome(request, `/api${alternate}/${segment.raw}`);
@@ -120,7 +120,7 @@ async function handleDirectoryProfile(
     return NextResponse.redirect(target, 308);
   }
 
-  return alternateOutcome === "missing"
+  return alternateOutcome === "missing" || alternateOutcome === "invalid"
     ? notFoundRewrite(request)
     : NextResponse.next();
 }

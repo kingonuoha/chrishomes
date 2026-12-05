@@ -3,6 +3,54 @@ import type { ApiErrorCode, ApiFailure, ApiResult, UpstreamMeta } from "@/types/
 export const UPSTREAM_ORIGIN = "https://nigeriapropertycentre.com";
 export const UPSTREAM_TIMEOUT_MS = 6000;
 
+/** Data-source switch (`D-002` revised). Unknown values safely resolve to `auto`. */
+export type DataMode = "auto" | "live" | "catalog";
+
+const DATA_MODES: ReadonlySet<string> = new Set(["auto", "live", "catalog"]);
+
+/**
+ * Reads `CHRIS_DATA_MODE` at call time so deployments can flip source selection
+ * without a rebuild. Defaults to `auto` (live first, catalog fallback).
+ */
+export function getDataMode(): DataMode {
+  const raw = process.env.CHRIS_DATA_MODE?.trim().toLowerCase() ?? "";
+  return DATA_MODES.has(raw) ? (raw as DataMode) : "auto";
+}
+
+/**
+ * Cloud/Vercel deployments are rejected by the upstream edge (403/503), so a
+ * short cooldown after the first failure keeps parallel loaders from each paying
+ * the full 6s timeout. Only `auto` mode records and honours the cooldown.
+ */
+export const UPSTREAM_COOLDOWN_MS = 60_000;
+
+let upstreamCooldownUntil = 0;
+
+/** Records an upstream failure. A no-op outside `auto` mode. */
+export function markUpstreamFailure(): void {
+  if (getDataMode() !== "auto") {
+    return;
+  }
+  upstreamCooldownUntil = Date.now() + UPSTREAM_COOLDOWN_MS;
+}
+
+export function isUpstreamCoolingDown(): boolean {
+  return getDataMode() === "auto" && Date.now() < upstreamCooldownUntil;
+}
+
+/** Clears the cooldown (capture scripts and unit tests). */
+export function resetUpstreamCooldown(): void {
+  upstreamCooldownUntil = 0;
+}
+
+/**
+ * Only transient upstream failures may be answered from the local catalog.
+ * A live `404` and a malformed query must surface exactly as returned.
+ */
+export function shouldFallBackToCatalog(code: ApiErrorCode): boolean {
+  return code !== "NOT_FOUND" && code !== "INVALID_QUERY";
+}
+
 export const REVALIDATE_SECONDS = {
   homepage: 300,
   listings: 300,
@@ -134,16 +182,19 @@ export async function fetchUpstream(
 
       if (REDIRECT_STATUSES.has(response.status)) {
         if (hop >= MAX_REDIRECTS) {
+          markUpstreamFailure();
           return failure("UPSTREAM_UNAVAILABLE", "Upstream redirect limit exceeded.", false);
         }
 
         const location = response.headers.get("location");
         if (!location) {
+          markUpstreamFailure();
           return failure("UPSTREAM_UNAVAILABLE", "Upstream redirect is missing a target.", false);
         }
 
         const nextUrl = resolveRedirectUrl(location);
         if (!nextUrl) {
+          markUpstreamFailure();
           return failure(
             "UPSTREAM_UNAVAILABLE",
             "Upstream redirect left the allowlisted origin.",
@@ -159,6 +210,7 @@ export async function fetchUpstream(
         return failure("NOT_FOUND", "Requested content was not found.", false);
       }
       if (!response.ok) {
+        markUpstreamFailure();
         return failure("UPSTREAM_UNAVAILABLE", "Upstream data is currently unavailable.", true);
       }
 
@@ -172,6 +224,7 @@ export async function fetchUpstream(
       return { ok: true, data: html, meta };
     }
   } catch (error) {
+    markUpstreamFailure();
     if (timedOut || isAbortError(error)) {
       return failure("UPSTREAM_TIMEOUT", "Upstream request timed out.", true);
     }

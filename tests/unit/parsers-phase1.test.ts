@@ -31,6 +31,12 @@ import { UPSTREAM_TIMEOUT_MS } from "@/lib/npc/client";
 import { getHomepageData } from "@/lib/npc/parsers/homepage";
 import { getPropertyDetail, validateDetailResponse } from "@/lib/npc/parsers/detail";
 
+/*
+ * Phase 1 asserts strict live upstream semantics. Automatic catalog fallback
+ * (D-002 revised) is covered by `catalog-fallback.test.ts`, so pin live mode.
+ */
+process.env.CHRIS_DATA_MODE = "live";
+
 const fixture = (name: string): string =>
   readFileSync(new URL(`../fixtures/${name}`, import.meta.url), "utf8");
 
@@ -60,6 +66,34 @@ function htmlResponse(body: string, status = 200): Response {
     status,
     headers: { "content-type": "text/html; charset=utf-8" },
   });
+}
+
+/** Minimal detail page with a controllable JSON-LD offer currency and price spans. */
+function pricedDetailHtml(options: {
+  path: string;
+  offersPrice: string;
+  priceCurrency: string;
+  headerSpans: string;
+}): string {
+  const listing = JSON.stringify({
+    "@type": "RealEstateListing",
+    url: `https://nigeriapropertycentre.com/${options.path}`,
+    name: "Currency Test Listing",
+    offers: {
+      "@type": "Offer",
+      price: options.offersPrice,
+      priceCurrency: options.priceCurrency,
+      availability: "https://schema.org/InStock",
+    },
+  });
+
+  return `<!doctype html><html><head><script type="application/ld+json">${listing}</script></head><body>
+<section>
+<h1>Currency Test Listing</h1>
+${options.headerSpans}
+<div><svg><use href="#i-map-pin"/></svg><span>Banana Island, Ikoyi, Lagos</span></div>
+</section>
+</body></html>`;
 }
 
 afterEach(() => {
@@ -949,8 +983,129 @@ describe("property detail parser", () => {
     assertRelativeHrefs(detail);
   });
 
-  it("omits memberSince when the marketed-by block has no member date", async () => {
-    stubFetch(() => htmlResponse(detailFixture.replace(/Member since[^<]*/i, "")));
+  it("uses the visible NGN amount when JSON-LD offers are priced in USD", async () => {
+    const path = "for-sale/houses/lagos/ikoyi/banana-island/3795758-currency-test";
+    stubFetch(() =>
+      htmlResponse(
+        pricedDetailHtml({
+          path,
+          offersPrice: "4200000.00",
+          priceCurrency: "USD",
+          headerSpans:
+            '<span class="lg:text-3xl">$4,200,000</span><span>₦5,709,562,887</span>',
+        }),
+      ),
+    );
+
+    const result = await getPropertyDetail(path.split("/"));
+
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.data.priceDisplay).toBe("₦5,709,562,887");
+      expect(result.data.priceNgn).toBe(5_709_562_887);
+    }
+  });
+
+  it("scrubs contact details from descriptions and specification values", async () => {
+    const path = "for-sale/land/lagos/lekki/3806288-contact-test";
+    const listing = JSON.stringify({
+      "@type": "RealEstateListing",
+      url: `https://nigeriapropertycentre.com/${path}`,
+      name: "Contact Test Listing",
+      offers: {
+        "@type": "Offer",
+        price: "50000000",
+        priceCurrency: "NGN",
+        availability: "https://schema.org/InStock",
+      },
+    });
+
+    stubFetch(() =>
+      htmlResponse(`<!doctype html><html><head><script type="application/ld+json">${listing}</script></head><body>
+<section>
+<h1>Contact Test Listing</h1>
+<span>₦50,000,000</span>
+<div><svg><use href="#i-map-pin"/></svg><span>Lekki, Lagos</span></div>
+</section>
+<section>
+<h2>About this property</h2>
+<p>Inspection: call 08177766119 or WhatsApp wa.me/2348177766119 before Friday.</p>
+</section>
+<section>
+<h2>Property details</h2>
+<div><span>Reference ID</span><span>#380-112-6</span></div>
+<div><span>Contact</span><span>08076995756</span></div>
+<div><span>Email</span><span>sales@example.com</span></div>
+</section>
+</body></html>`),
+    );
+
+    const result = await getPropertyDetail(path.split("/"));
+
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      const serialized = JSON.stringify(result.data);
+      expect(serialized).not.toMatch(
+        /(?<![\w])(?:\+?234|0)[\s.\-]?[789]\d{2}[\s.\-]?\d{3}[\s.\-]?\d{4}(?!\d)/,
+      );
+      expect(serialized).not.toContain("sales@example.com");
+      expect(serialized).not.toContain("wa.me");
+      expect(result.data.fullDescription.join(" ")).toContain("[contact hidden]");
+      expect(result.data.specifications).toContainEqual({
+        label: "Reference ID",
+        value: "#380-112-6",
+      });
+      expect(result.data.specifications).toContainEqual({
+        label: "Contact",
+        value: "[contact hidden]",
+      });
+    }
+  });
+
+  it("never stores a foreign-currency offer as NGN when no NGN price is shown", async () => {    const path = "for-sale/houses/lagos/ikoyi/banana-island/3795758-currency-test";
+    stubFetch(() =>
+      htmlResponse(
+        pricedDetailHtml({
+          path,
+          offersPrice: "4200000.00",
+          priceCurrency: "USD",
+          headerSpans: "<span>$4,200,000</span>",
+        }),
+      ),
+    );
+
+    const result = await getPropertyDetail(path.split("/"));
+
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.data.priceDisplay).toBe("$4,200,000");
+      expect(result.data.priceNgn).toBeNull();
+    }
+  });
+
+  it("keeps JSON-LD NGN offers authoritative over the DOM price", async () => {
+    const path = "for-sale/houses/lagos/ikoyi/banana-island/3795758-currency-test";
+    stubFetch(() =>
+      htmlResponse(
+        pricedDetailHtml({
+          path,
+          offersPrice: "300000000.00",
+          priceCurrency: "NGN",
+          headerSpans: "<span>₦300,000,000</span>",
+        }),
+      ),
+    );
+
+    const result = await getPropertyDetail(path.split("/"));
+
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.data.priceNgn).toBe(300_000_000);
+      expect(result.data.priceDisplay).toBe("₦300,000,000");
+    }
+  });
+
+  it("omits memberSince when the marketed-by block has no member date", async () => {    stubFetch(() => htmlResponse(detailFixture.replace(/Member since[^<]*/i, "")));
 
     const result = await getPropertyDetail([
       "for-sale",

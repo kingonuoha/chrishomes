@@ -92,12 +92,24 @@ function clampDescription(value: string, max: number): string {
   return clampWords(text, max);
 }
 
+/**
+ * Upstream copy occasionally spells the source brand "Nigerian Property
+ * Center" / "Nigeria Property Center", which `scrubBrandText` does not cover.
+ * Scrub it here too so no profile title, description or JSON-LD value can carry
+ * a third-party brand (D-010).
+ */
+const UPSTREAM_BRAND_VARIANT =
+  /\bnigerian?\s+property\s+cent(?:re|er)(?:\s*\([^)]*\))?/gi;
+
 /** Upstream copy can only ship after brand + contact scrubbing (D-006, D-010). */
 function cleanText(value: string | null | undefined): string {
   if (typeof value !== "string") {
     return "";
   }
-  return scrubBrandText(stripContactDetails(value)).replace(/\s+/g, " ").trim();
+  return scrubBrandText(stripContactDetails(value))
+    .replace(UPSTREAM_BRAND_VARIANT, "ChrisHomes")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function stateLabel(slug: string | undefined): string | null {

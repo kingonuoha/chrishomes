@@ -10,7 +10,14 @@ import {
   ListingSearchParamsSchema,
   ListingSearchResponseSchema,
 } from "@/types/property";
-import { fetchUpstream, REVALIDATE_SECONDS } from "@/lib/npc/client";
+import {
+  fetchUpstream,
+  getDataMode,
+  isUpstreamCoolingDown,
+  REVALIDATE_SECONDS,
+  shouldFallBackToCatalog,
+} from "@/lib/npc/client";
+import { searchCatalogListings } from "@/lib/npc/catalog";
 import {
   findLocality,
   isLocalitySlug,
@@ -25,45 +32,15 @@ import {
   parseListingCards,
 } from "@/lib/npc/parsers/shared";
 
-export type PropertyTypeSlug =
-  | "houses"
-  | "flats-apartments"
-  | "land"
-  | "commercial-property"
-  | "office-space";
+import {
+  normalizePropertyType,
+  PROPERTY_SUBTYPES,
+  PROPERTY_TYPES_BY_CATEGORY,
+  type PropertyTypeSlug,
+} from "@/lib/npc/taxonomy";
 
-/**
- * Canonical public type slugs per ChrisHomes category. Web/seo consumers build
- * nav and filter links from this map instead of hard-coding brand slugs.
- *
- * Upstream route segments differ per category (and sometimes use a deeper path),
- * so the mapping is kept separate from this public contract.
- */
-export const PROPERTY_TYPES_BY_CATEGORY: Readonly<
-  Record<ListingCategory, readonly PropertyTypeSlug[]>
-> = {
-  "for-sale": ["houses", "flats-apartments", "land", "commercial-property"],
-  "for-rent": [
-    "houses",
-    "flats-apartments",
-    "land",
-    "commercial-property",
-    "office-space",
-  ],
-  "short-let": [],
-};
-
-const PROPERTY_TYPE_ALIASES: Readonly<Record<string, PropertyTypeSlug>> = {
-  commercial: "commercial-property",
-};
-
-const ALL_PROPERTY_TYPES: ReadonlySet<string> = new Set([
-  "houses",
-  "flats-apartments",
-  "land",
-  "commercial-property",
-  "office-space",
-]);
+export type { PropertyTypeSlug } from "@/lib/npc/taxonomy";
+export { PROPERTY_TYPES_BY_CATEGORY, normalizePropertyType } from "@/lib/npc/taxonomy";
 
 /**
  * Public type → upstream route segments, verified live on 2026-12-02:
@@ -92,31 +69,6 @@ const UPSTREAM_TYPE_SEGMENTS_BY_CATEGORY: Readonly<
   },
   "short-let": {},
 };
-
-/** Normalizes legacy input (`commercial`) to the canonical public slug. */
-export function normalizePropertyType(value: string): PropertyTypeSlug | null {
-  const canonical = PROPERTY_TYPE_ALIASES[value] ?? value;
-  return ALL_PROPERTY_TYPES.has(canonical) ? (canonical as PropertyTypeSlug) : null;
-}
-
-const PROPERTY_SUBTYPES: ReadonlySet<string> = new Set([
-  "detached-duplexes",
-  "semi-detached-duplexes",
-  "terraced-duplexes",
-  "duplexes",
-  "bungalows",
-  "maisonettes",
-  "penthouses",
-  "block-of-flats",
-  "mini-flats",
-  "self-contain",
-  "flats",
-  "shops",
-  "warehouses",
-  "office-spaces",
-  "residential-land",
-  "commercial-land",
-]);
 
 const SORT_QUERY_VALUES: Record<NonNullable<ListingSearchParams["sort"]>, string | null> = {
   newest: null,
@@ -376,6 +328,14 @@ export async function searchListings(
     return pathResult;
   }
 
+  const mode = getDataMode();
+  if (mode === "catalog") {
+    return searchCatalogListings(params);
+  }
+  if (mode === "auto" && isUpstreamCoolingDown()) {
+    return searchCatalogListings(params);
+  }
+
   const upstreamPath = pathResult.data;
   const tags = [
     "listings",
@@ -389,8 +349,15 @@ export async function searchListings(
     tags,
   });
   if (!response.ok) {
-    return response;
+    return mode === "auto" && shouldFallBackToCatalog(response.error.code)
+      ? searchCatalogListings(params)
+      : response;
   }
+
+  const fallback = (): ApiResult<ListingSearchResponse> =>
+    mode === "auto"
+      ? searchCatalogListings(params)
+      : parseFailure("Listing markup could not be parsed.");
 
   try {
     const $ = loadSanitizedDocument(response.data);
@@ -429,11 +396,13 @@ export async function searchListings(
 
     const parsed = ListingSearchResponseSchema.safeParse(data);
     if (!parsed.success) {
-      return parseFailure("Listing data did not match the ChrisHomes contract.");
+      return mode === "auto"
+        ? searchCatalogListings(params)
+        : parseFailure("Listing data did not match the ChrisHomes contract.");
     }
 
     return { ok: true, data: parsed.data, meta: response.meta };
   } catch {
-    return parseFailure("Listing markup could not be parsed.");
+    return fallback();
   }
 }

@@ -12,7 +12,10 @@ import { GET as getDeveloperProfileRoute } from "@/app/api/developers/[slug]/rou
 import { UPSTREAM_TIMEOUT_MS } from "@/lib/npc/client";
 import { STATE_TAXONOMY } from "@/lib/npc/locations";
 import { mediaProxyPath } from "@/lib/npc/media";
-import { loadSanitizedDocument } from "@/lib/npc/parsers/shared";
+import {
+  loadSanitizedDocument,
+  scrubContactDetails,
+} from "@/lib/npc/parsers/shared";
 import {
   buildUpstreamDirectoryPath,
   getAgentProfile,
@@ -23,6 +26,12 @@ import {
   stripContactDetails,
   validateProfileResponse,
 } from "@/lib/npc/parsers/agents";
+
+/*
+ * Phase 2 asserts strict live upstream semantics. Automatic catalog fallback
+ * (D-002 revised) is covered by `catalog-fallback.test.ts`, so pin live mode.
+ */
+process.env.CHRIS_DATA_MODE = "live";
 
 const fixture = (name: string): string =>
   readFileSync(new URL(`../fixtures/${name}`, import.meta.url), "utf8");
@@ -415,7 +424,7 @@ describe("getAgentProfile", () => {
     expect(result.data.about).toHaveLength(2);
     expect(result.data.about[0]).toContain("Property Administration");
     expect(result.data.about[1]).toContain("Speak to our team on");
-    expect(result.data.about[1]).toContain("Email for a brochure");
+    expect(result.data.about[1]).toContain("Email [contact hidden] for a brochure");
 
     const aboutText = result.data.about.join(" ");
     expect(aboutText).not.toContain("09137785096");
@@ -724,7 +733,62 @@ describe("stripContactDetails", () => {
     const cleaned = stripContactDetails(
       "Call 09137785096 or 08169222741, WhatsApp https://wa.me/2349137785096, email sales@example.com",
     );
-    expect(cleaned).toBe("Call or , WhatsApp email");
+    expect(cleaned).toBe(
+      "Call [contact hidden] or [contact hidden], WhatsApp [contact hidden] email [contact hidden]",
+    );
     expect(cleaned).not.toMatch(/\d{7,}/);
   });
+});
+
+describe("scrubContactDetails", () => {
+  it.each([
+    "08031234567",
+    "0803 123 4567",
+    "0803.123.4567",
+    "0803-123-4567",
+    "+2348031234567",
+    "+234 803 123 4567",
+    "2348031234567",
+    "07065266133",
+    "09137785096",
+  ])("hides the Nigerian mobile number %s", (phone) => {
+    expect(scrubContactDetails(`Call ${phone} now`)).toBe(
+      "Call [contact hidden] now",
+    );
+  });
+
+  it("hides tel, WhatsApp, Telegram, and email contact channels", () => {
+    expect(scrubContactDetails("tel:+2348031234567")).toBe("[contact hidden]");
+    expect(scrubContactDetails("https://wa.me/2348031234567")).toBe(
+      "[contact hidden]",
+    );
+    expect(scrubContactDetails("api.whatsapp.com/send?phone=2348031234567")).toBe(
+      "[contact hidden]",
+    );
+    expect(scrubContactDetails("t.me/someagent")).toBe("[contact hidden]");
+    expect(scrubContactDetails("sales@example.com")).toBe("[contact hidden]");
+    expect(scrubContactDetails("www.someagent.com")).toBe("[contact hidden]");
+    expect(scrubContactDetails("hotel: 08031234567")).toBe(
+      "hotel: [contact hidden]",
+    );
+  });
+
+  it("collapses repeated hidden tokens", () => {
+    expect(scrubContactDetails("08031234567 08031234567")).toBe(
+      "[contact hidden]",
+    );
+    expect(scrubContactDetails("tel:08031234567, wa.me/2348031234567")).toBe(
+      "[contact hidden]",
+    );
+    expect(scrubContactDetails("[contact hidden][contact hidden]")).toBe(
+      "[contact hidden]",
+    );
+  });
+
+  it.each(["₦1,200,000", "2026-12-04", "Ref #380-112-6", "Listing 3795758"])(
+    "never mangles %s",
+    (value) => {
+      expect(scrubContactDetails(value)).toBe(value);
+    },
+  );
 });

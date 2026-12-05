@@ -13,6 +13,11 @@ export const LISTING_CATEGORY_SET: ReadonlySet<string> = new Set([
   "short-let",
 ]);
 
+/** Narrows a path segment to the closed listing-category union. */
+export function isListingCategory(value: string): value is ListingCategory {
+  return LISTING_CATEGORY_SET.has(value);
+}
+
 export const DETAIL_SEGMENT_PATTERN = /^(\d{6,})-/;
 const SAFE_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const NAIRA_PATTERN = /₦\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*([KMB])?/i;
@@ -79,8 +84,37 @@ export interface CardLink {
   category: ListingCategory;
 }
 
+export const CONTACT_HIDDEN = "[contact hidden]";
+
+/**
+ * Contact-detail scrubber shared by every parser through `cleanText`.
+ * Removes Nigerian mobile numbers (`0[789]…` / `+234[789]…`), `tel:` and
+ * WhatsApp/Telegram URIs, emails, and external links. Patterns use lookarounds
+ * so prices (`₦1,200,000`), dates (`2026-12-04`), ref codes and ids survive.
+ */
+const CONTACT_PATTERNS: readonly RegExp[] = [
+  /\btel:[^\s"'<>]+/gi,
+  /* Full URLs first so `https://wa.me/…` is replaced as one token. */
+  /(?:https?:\/\/|www\.)\S+/gi,
+  /\b(?:wa\.me|api\.whatsapp\.com|t\.me|telegram\.me)\/\S*/gi,
+  /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,
+  /(?<![\w])(?:\+?234|0)[\s.\-]?[789]\d{2}[\s.\-]?\d{3}[\s.\-]?\d{4}(?!\d)/g,
+];
+const CONTACT_REPEAT_PATTERN = /(?:\[contact hidden\][\s,;:/.-]*){2,}/gi;
+
+export function scrubContactDetails(value: string): string {
+  let cleaned = value;
+  for (const pattern of CONTACT_PATTERNS) {
+    cleaned = cleaned.replace(pattern, CONTACT_HIDDEN);
+  }
+  return cleaned
+    .replace(CONTACT_REPEAT_PATTERN, CONTACT_HIDDEN)
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function cleanText(value: string): string {
-  return scrubBrandText(value).replace(/\s+/g, " ").trim();
+  return scrubContactDetails(scrubBrandText(value));
 }
 
 export function loadSanitizedDocument(html: string): CheerioAPI {
@@ -181,9 +215,14 @@ export function parseCardLink(rawHref: string): CardLink | null {
   }
 
   const category = segments[0];
-  if (!LISTING_CATEGORY_SET.has(category)) {
+  if (!isListingCategory(category)) {
     return null;
   }
+
+  /* Short-let listings live under `/for-rent/short-let/...` upstream. The slug
+     must stay intact for fetching, but the public category is `short-let`. */
+  const resolvedCategory: ListingCategory =
+    category === "for-rent" && segments[1] === "short-let" ? "short-let" : category;
 
   const last = segments[segments.length - 1];
   const idMatch = DETAIL_SEGMENT_PATTERN.exec(last);
@@ -196,7 +235,7 @@ export function parseCardLink(rawHref: string): CardLink | null {
     id: idMatch[1],
     slug,
     href: `/property/${slug}`,
-    category: category as ListingCategory,
+    category: resolvedCategory,
   };
 }
 
@@ -393,6 +432,20 @@ interface ItemListEntry {
   summary: PropertySummary;
 }
 
+const FOREIGN_PRICE_SYMBOLS: Readonly<Record<string, string>> = {
+  USD: "$",
+  GBP: "£",
+  EUR: "€",
+  CAD: "CA$",
+};
+
+/** Formats a foreign offer without ever prefixing it with `₦`. */
+function foreignPriceDisplay(amount: number, currency: string | null): string {
+  const formatted = amount.toLocaleString("en-NG");
+  const symbol = currency ? FOREIGN_PRICE_SYMBOLS[currency] : undefined;
+  return symbol ? `${symbol}${formatted}` : `${currency ?? ""} ${formatted}`.trim();
+}
+
 function itemListEntries($: CheerioAPI): ItemListEntry[] {
   const list = findJsonLd($, "ItemList");
   if (!list) {
@@ -414,6 +467,8 @@ function itemListEntries($: CheerioAPI): ItemListEntry[] {
     }
     const offers = asRecord(item.offers);
     const amount = offers ? asNumber(offers.price) : null;
+    const currency = offers ? asString(offers.priceCurrency)?.toUpperCase() ?? null : null;
+    const offerIsNgn = currency === null || currency === "NGN";
 
     entries.push({
       position: asNumber(item.position) ?? index,
@@ -424,8 +479,13 @@ function itemListEntries($: CheerioAPI): ItemListEntry[] {
         title: cleanText(title),
         category: link.category,
         locationText: "",
-        priceNgn: amount,
-        priceDisplay: amount === null ? "" : `₦${amount.toLocaleString("en-NG")}`,
+        priceNgn: offerIsNgn ? amount : null,
+        priceDisplay:
+          amount === null
+            ? ""
+            : offerIsNgn
+              ? `₦${amount.toLocaleString("en-NG")}`
+              : foreignPriceDisplay(amount, currency),
         thumbnailUrl: resolveMediaUrl(asString(item.image)),
         badges: [],
       },

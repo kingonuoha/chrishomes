@@ -14,9 +14,22 @@ import {
   AgentDirectoryResponseSchema,
   DirectoryQuerySchema,
 } from "@/types/property";
-import { fetchUpstream, REVALIDATE_SECONDS } from "@/lib/npc/client";
+import {
+  fetchUpstream,
+  getDataMode,
+  isUpstreamCoolingDown,
+  REVALIDATE_SECONDS,
+  shouldFallBackToCatalog,
+} from "@/lib/npc/client";
+import {
+  getCatalogAgentProfile,
+  getCatalogAgentsDirectory,
+  getCatalogDeveloperProfile,
+  getCatalogDevelopersDirectory,
+} from "@/lib/npc/catalog";
 import { isStateSlug, STATE_TAXONOMY } from "@/lib/npc/locations";
 import { resolveMediaUrl } from "@/lib/npc/media";
+import { scrubBrandText } from "@/lib/npc/sanitize";
 import {
   asRecord,
   asString,
@@ -26,6 +39,7 @@ import {
   loadSanitizedDocument,
   parseBreadcrumbs,
   parseListingCards,
+  scrubContactDetails,
   type QueryScope,
 } from "@/lib/npc/parsers/shared";
 
@@ -97,15 +111,7 @@ function rolePrefix(role: DirectoryRole): "/agents" | "/developers" {
  * emails, WhatsApp/share URLs and any external link text target.
  */
 export function stripContactDetails(value: string): string {
-  return value
-    .replace(/(?:https?:\/\/|www\.)\S+/gi, " ")
-    .replace(/\b(?:wa\.me|api\.whatsapp\.com|t\.me|telegram\.me)\/\S*/gi, " ")
-    .replace(/\btel:\S+/gi, " ")
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, " ")
-    .replace(/(?:\+?234|0)[\s.-]?\d{2,4}[\s.-]?\d{3}[\s.-]?\d{3,4}\b/g, " ")
-    .replace(/\b\d{10,}\b/g, " ")
-    .replace(/\s{2,}/g, " ")
-    .trim();
+  return scrubContactDetails(scrubBrandText(value));
 }
 
 function normalizePath(value: string): string {
@@ -747,12 +753,27 @@ async function loadDirectory(
     return pathResult;
   }
 
+  const catalog = (): ApiResult<AgentDirectoryResponse> =>
+    role === "developer"
+      ? getCatalogDevelopersDirectory(params)
+      : getCatalogAgentsDirectory(params);
+
+  const mode = getDataMode();
+  if (mode === "catalog") {
+    return catalog();
+  }
+  if (mode === "auto" && isUpstreamCoolingDown()) {
+    return catalog();
+  }
+
   const response = await fetchUpstream(pathResult.data, {
     revalidate: ROLE_CONFIG[role].revalidate,
     tags: ROLE_CONFIG[role].tags,
   });
   if (!response.ok) {
-    return response;
+    return mode === "auto" && shouldFallBackToCatalog(response.error.code)
+      ? catalog()
+      : response;
   }
 
   let directory: AgentDirectoryResponse;
@@ -760,12 +781,16 @@ async function loadDirectory(
     const $ = loadSanitizedDocument(response.data);
     directory = parseDirectory($, role);
   } catch {
-    return parseFailure("Directory markup could not be parsed.");
+    return mode === "auto"
+      ? catalog()
+      : parseFailure("Directory markup could not be parsed.");
   }
 
   const parsed = AgentDirectoryResponseSchema.safeParse(directory);
   if (!parsed.success) {
-    return parseFailure("Directory data did not match the ChrisHomes contract.");
+    return mode === "auto"
+      ? catalog()
+      : parseFailure("Directory data did not match the ChrisHomes contract.");
   }
 
   return { ok: true, data: parsed.data, meta: response.meta };
@@ -776,14 +801,31 @@ async function loadProfile(role: DirectoryRole, slug: string): Promise<ApiResult
   if (!resolution.slug) {
     return resolution.failure ?? invalid("Profile slug is invalid.");
   }
+  /* Bind once so the closure below keeps the narrowed `string` type. */
+  const profileSlug = resolution.slug;
 
-  const upstreamPath = `${rolePrefix(role)}/${resolution.slug}`;
+  const catalog = (): ApiResult<AgentDetail> =>
+    role === "developer"
+      ? getCatalogDeveloperProfile(profileSlug)
+      : getCatalogAgentProfile(profileSlug);
+
+  const mode = getDataMode();
+  if (mode === "catalog") {
+    return catalog();
+  }
+  if (mode === "auto" && isUpstreamCoolingDown()) {
+    return catalog();
+  }
+
+  const upstreamPath = `${rolePrefix(role)}/${profileSlug}`;
   const response = await fetchUpstream(upstreamPath, {
     revalidate: ROLE_CONFIG[role].revalidate,
     tags: ROLE_CONFIG[role].tags,
   });
   if (!response.ok) {
-    return response;
+    return mode === "auto" && shouldFallBackToCatalog(response.error.code)
+      ? catalog()
+      : response;
   }
 
   let detail: AgentDetail;
@@ -794,14 +836,18 @@ async function loadProfile(role: DirectoryRole, slug: string): Promise<ApiResult
     if (identityFailure) {
       return identityFailure;
     }
-    detail = parseProfile($, role, resolution.slug, records);
+    detail = parseProfile($, role, profileSlug, records);
   } catch {
-    return parseFailure("Profile markup could not be parsed.");
+    return mode === "auto"
+      ? catalog()
+      : parseFailure("Profile markup could not be parsed.");
   }
 
   const parsed = AgentDetailSchema.safeParse(detail);
   if (!parsed.success) {
-    return parseFailure("Profile data did not match the ChrisHomes contract.");
+    return mode === "auto"
+      ? catalog()
+      : parseFailure("Profile data did not match the ChrisHomes contract.");
   }
 
   return { ok: true, data: parsed.data, meta: response.meta };

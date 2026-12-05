@@ -218,7 +218,7 @@ export function areaGuidesJsonLd(
   return schema;
 }
 
-/** Home → Area Guides → State (no route) → [parent area] → area. */
+/** Home → Area Guides → State → [parent area] → area. */
 function guideCrumbs(slug: readonly string[], detail: AreaGuideDetail): BreadcrumbInput[] {
   const trail: BreadcrumbInput[] = [
     { label: "Home", href: "/" },
@@ -231,9 +231,13 @@ function guideCrumbs(slug: readonly string[], detail: AreaGuideDetail): Breadcru
   }
 
   if (slug.length > 2) {
+    /*
+     * The intermediate area is label-only: most parents (for example
+     * `/area-guides/lagos/ojodu`) have no guide route of their own, and a dead
+     * breadcrumb `item` is worse than none.
+     */
     trail.push({
       label: clampWords(humanizeSlug(slug[1]), MAX_BREADCRUMB_LABEL_LENGTH),
-      href: `${AREA_GUIDES_PATH}/${slug[0]}/${slug[1]}`,
     });
   }
 

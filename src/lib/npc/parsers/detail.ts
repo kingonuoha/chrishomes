@@ -7,7 +7,14 @@ import type {
   PropertySummary,
 } from "@/types/property";
 import { PropertyDetailSchema } from "@/types/property";
-import { fetchUpstream, REVALIDATE_SECONDS } from "@/lib/npc/client";
+import {
+  fetchUpstream,
+  getDataMode,
+  isUpstreamCoolingDown,
+  REVALIDATE_SECONDS,
+  shouldFallBackToCatalog,
+} from "@/lib/npc/client";
+import { getCatalogPropertyDetail } from "@/lib/npc/catalog";
 import { resolveMediaUrl } from "@/lib/npc/media";
 import {
   asNumber,
@@ -25,6 +32,13 @@ import {
 } from "@/lib/npc/parsers/shared";
 
 const GALLERY_PATTERN = /propertyGallery\(JSON\.parse\('((?:[^'\\]|\\.)*)'/;
+
+/** `/property/<id>` / `/api/listings/<id>` — a bare numeric listing id. */
+const BARE_LISTING_ID_PATTERN = /^\d{6,}$/;
+
+/** Primary price spans on a detail page: `$4,200,000`, `£1.2M`, `1,500,000 USD`. */
+const FOREIGN_PRICE_PATTERN =
+  /^(?:[$£€]\s?\d|\d[\d,.]*\s?(?:USD|GBP|EUR|CAD)\b)/i;
 
 function invalid(message: string): ApiFailure {
   return {
@@ -409,18 +423,38 @@ function parseDetail(
     return type === "RealEstateListing" || (Array.isArray(type) && type.includes("RealEstateListing"));
   });
   const offers = listing ? asRecord(listing.offers) : null;
+  /* Some listings are priced in a foreign currency in JSON-LD; the page still
+     renders the NGN equivalent, so never copy a foreign number as NGN. */
+  const offerCurrency = offers ? asString(offers.priceCurrency)?.toUpperCase() ?? null : null;
+  const offerAmount = offers ? asNumber(offers.price) : null;
+  const offerIsNgn = offerCurrency === null || offerCurrency === "NGN";
 
   const h1 = $("h1").first();
   const headerSection = h1.closest("section");
   const title = cleanText(asString(listing?.name) ?? h1.text());
 
-  const priceSpan = headerSection
+  const headerSpans = headerSection
     .find("span")
     .toArray()
     .map((node) => $(node))
-    .find((node) => /₦/.test(node.text()) && node.children().length === 0);
-  const priceDisplay = priceSpan ? cleanText(priceSpan.text()) : "";
-  const parsedPrice = priceDisplay ? parseNairaPrice(priceDisplay) : null;
+    .filter((node) => node.children().length === 0);
+
+  const ngnSpan = headerSpans.find((node) => node.text().includes("₦"));
+  const ngnDisplay = ngnSpan ? cleanText(ngnSpan.text()) : "";
+  const parsedNgn = ngnDisplay ? parseNairaPrice(ngnDisplay) : null;
+
+  const foreignSpan = headerSpans.find((node) =>
+    FOREIGN_PRICE_PATTERN.test(cleanText(node.text())),
+  );
+  const foreignDisplay = foreignSpan ? cleanText(foreignSpan.text()) : "";
+
+  /* Keep `priceDisplay` consistent with `priceNgn`: an NGN offer always renders
+     with ₦, and a foreign offer never does. */
+  const ngnOfferDisplay =
+    offerIsNgn && !ngnDisplay && offerAmount !== null
+      ? `₦${offerAmount.toLocaleString("en-NG")}`
+      : "";
+  const priceDisplay = ngnDisplay || ngnOfferDisplay || (offerIsNgn ? "" : foreignDisplay);
 
   const pricePeriod = headerSection
     .find("span")
@@ -500,17 +534,24 @@ function parseDetail(
   const availabilityRaw = offers ? asString(offers.availability) : null;
   const availability = availabilityRaw ? availabilityRaw.split("/").pop() ?? undefined : undefined;
 
+  const category: PropertyDetail["category"] =
+    slugParts[0] === "for-rent" && slugParts[1] === "short-let"
+      ? "short-let"
+      : (slugParts[0] as PropertyDetail["category"]);
+
   return {
     id: slugParts[slugParts.length - 1].replace(/^(\d+)-.*$/, "$1"),
     slug: slugParts.join("/"),
     href: `/property/${slugParts.join("/")}`,
     title,
-    category: slugParts[0] as PropertyDetail["category"],
+    category,
     propertyType,
     locationText,
     state,
     locality,
-    priceNgn: offers ? asNumber(offers.price) : (parsedPrice?.amount ?? null),
+    priceNgn: offerIsNgn
+      ? (offerAmount ?? parsedNgn?.amount ?? null)
+      : (parsedNgn?.amount ?? null),
     priceDisplay,
     pricePeriod,
     bedrooms:
@@ -560,6 +601,18 @@ export async function getPropertyDetail(
 ): Promise<ApiResult<PropertyDetail>> {
   const normalized = slugParts[0] === "property" ? slugParts.slice(1) : slugParts;
 
+  /*
+   * Bare listing ids (`/property/3795758`) have no upstream HTML route, so they
+   * resolve from the local catalog. `live` mode never reads the catalog, and an
+   * unknown id is a genuine NOT_FOUND (never masked).
+   */
+  if (normalized.length === 1 && BARE_LISTING_ID_PATTERN.test(normalized[0])) {
+    if (getDataMode() === "live") {
+      return notFound();
+    }
+    return getCatalogPropertyDetail([normalized[0]]);
+  }
+
   if (normalized.length < 2) {
     return invalid("A property slug is required.");
   }
@@ -576,13 +629,23 @@ export async function getPropertyDetail(
   }
   const listingId = last.replace(/^(\d+)-.*$/, "$1");
 
+  const mode = getDataMode();
+  if (mode === "catalog") {
+    return getCatalogPropertyDetail(normalized);
+  }
+  if (mode === "auto" && isUpstreamCoolingDown()) {
+    return getCatalogPropertyDetail(normalized);
+  }
+
   const upstreamPath = `/${normalized.join("/")}`;
   const response = await fetchUpstream(upstreamPath, {
     revalidate: REVALIDATE_SECONDS.detail,
     tags: ["property", `property:${listingId}`],
   });
   if (!response.ok) {
-    return response;
+    return mode === "auto" && shouldFallBackToCatalog(response.error.code)
+      ? getCatalogPropertyDetail(normalized)
+      : response;
   }
 
   let detail: PropertyDetail;
@@ -600,12 +663,16 @@ export async function getPropertyDetail(
     }
     detail = parseDetail($, records, normalized);
   } catch {
-    return parseFailure("Property markup could not be parsed.");
+    return mode === "auto"
+      ? getCatalogPropertyDetail(normalized)
+      : parseFailure("Property markup could not be parsed.");
   }
 
   const parsed = PropertyDetailSchema.safeParse(detail);
   if (!parsed.success) {
-    return parseFailure("Property data did not match the ChrisHomes contract.");
+    return mode === "auto"
+      ? getCatalogPropertyDetail(normalized)
+      : parseFailure("Property data did not match the ChrisHomes contract.");
   }
 
   return { ok: true, data: parsed.data, meta: response.meta };

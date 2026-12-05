@@ -65,7 +65,12 @@ export async function CategorySearchView({ category, slug, searchParams }: Categ
   return (
     <>
       <JsonLd data={searchPageJsonLd({ params, result: result.data })} />
-      <SearchResultsView category={category} params={params} result={result.data} />
+      <SearchResultsView
+        category={category}
+        params={params}
+        result={result.data}
+        source={result.meta.source}
+      />
     </>
   );
 }
