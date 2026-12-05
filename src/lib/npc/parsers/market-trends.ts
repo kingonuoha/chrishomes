@@ -7,7 +7,14 @@ import type {
   MarketTrendData,
 } from "@/types/property";
 import { MarketReportSummarySchema, MarketTrendDataSchema } from "@/types/property";
-import { fetchUpstream, REVALIDATE_SECONDS } from "@/lib/npc/client";
+import {
+  fetchUpstream,
+  getDataMode,
+  isUpstreamCoolingDown,
+  REVALIDATE_SECONDS,
+  shouldFallBackToCatalog,
+} from "@/lib/npc/client";
+import { getCatalogMarketReports, getCatalogMarketTrends } from "@/lib/npc/catalog";
 import {
   asString,
   cleanText,
@@ -15,21 +22,19 @@ import {
   loadSanitizedDocument,
 } from "@/lib/npc/parsers/shared";
 
-export const MARKET_TREND_METRIC_PATHS = {
-  "average-prices": "/market-trends/average-prices",
-  "demand-trends": "/market-trends/demand-trends/all-property",
-  "diaspora-demand": "/market-trends/diaspora-demand",
-  "affordability-gap": "/market-trends/affordability-gap",
-  "time-to-let-and-sell": "/market-trends/time-to-let-and-sell",
-} as const;
+import {
+  DEFAULT_MARKET_TREND_METRIC,
+  resolveMarketTrendMetric,
+  type MarketTrendMetric,
+} from "@/lib/npc/market-metrics";
 
-export type MarketTrendMetric = keyof typeof MARKET_TREND_METRIC_PATHS;
-
-export const MARKET_TREND_METRICS = Object.keys(
+export {
+  DEFAULT_MARKET_TREND_METRIC,
   MARKET_TREND_METRIC_PATHS,
-) as MarketTrendMetric[];
-
-export const DEFAULT_MARKET_TREND_METRIC: MarketTrendMetric = "average-prices";
+  MARKET_TREND_METRICS,
+  resolveMarketTrendMetric,
+} from "@/lib/npc/market-metrics";
+export type { MarketTrendMetric } from "@/lib/npc/market-metrics";
 
 const MAX_SUMMARY_PARAGRAPHS = 8;
 const MAX_CHART_POINTS = 60;
@@ -53,41 +58,10 @@ const CURRENCY_VALUE =
   /^(?:₦|NGN\s?)\s*([+\-\u2212\u2013]?\s*\d[\d,]*(?:\.\d+)?)\s*([KMB])?$/i;
 const BARE_VALUE = /^([+\-\u2212\u2013]?\s*\d[\d,]*(?:\.\d+)?)$/;
 
-function invalid(message: string): ApiFailure {
-  return {
-    ok: false,
-    error: { code: "INVALID_QUERY", message, retryable: false },
-  };
-}
-
 function parseFailure(message: string): ApiFailure {
   return {
     ok: false,
     error: { code: "PARSE_ERROR", message, retryable: true },
-  };
-}
-
-/** Resolves the documented metric slug to its verified upstream route. */
-export function resolveMarketTrendMetric(metric?: string): ApiResult<string> {
-  const raw = typeof metric === "string" ? metric.trim().toLowerCase() : "";
-  const slug = raw === "" ? DEFAULT_MARKET_TREND_METRIC : raw;
-
-  if (!Object.prototype.hasOwnProperty.call(MARKET_TREND_METRIC_PATHS, slug)) {
-    return invalid(
-      `Unknown market trend metric. Expected one of: ${MARKET_TREND_METRICS.join(", ")}.`,
-    );
-  }
-
-  const resolved = slug as MarketTrendMetric;
-  return {
-    ok: true,
-    data: MARKET_TREND_METRIC_PATHS[resolved],
-    meta: {
-      source: "live",
-      fetchedAt: new Date().toISOString(),
-      revalidateSeconds: REVALIDATE_SECONDS.marketTrends,
-      upstreamPath: MARKET_TREND_METRIC_PATHS[resolved],
-    },
   };
 }
 
@@ -428,6 +402,14 @@ export async function getMarketTrends(
     return resolved;
   }
 
+  const mode = getDataMode();
+  if (mode === "catalog") {
+    return getCatalogMarketTrends(metric);
+  }
+  if (mode === "auto" && isUpstreamCoolingDown()) {
+    return getCatalogMarketTrends(metric);
+  }
+
   const metricSlug = (
     metric?.trim().toLowerCase() || DEFAULT_MARKET_TREND_METRIC
   ) as MarketTrendMetric;
@@ -436,7 +418,9 @@ export async function getMarketTrends(
     tags: ["market-trends", metricSlug],
   });
   if (!response.ok) {
-    return response;
+    return mode === "auto" && shouldFallBackToCatalog(response.error.code)
+      ? getCatalogMarketTrends(metric)
+      : response;
   }
 
   let data: MarketTrendData;
@@ -444,12 +428,16 @@ export async function getMarketTrends(
     const $ = loadSanitizedDocument(response.data);
     data = parseMarketTrend($, metricSlug);
   } catch {
-    return parseFailure("Market trends markup could not be parsed.");
+    return mode === "auto"
+      ? getCatalogMarketTrends(metric)
+      : parseFailure("Market trends markup could not be parsed.");
   }
 
   const parsed = MarketTrendDataSchema.safeParse(data);
   if (!parsed.success) {
-    return parseFailure("Market trend data did not match the ChrisHomes contract.");
+    return mode === "auto"
+      ? getCatalogMarketTrends(metric)
+      : parseFailure("Market trend data did not match the ChrisHomes contract.");
   }
 
   return { ok: true, data: parsed.data, meta: response.meta };
@@ -539,13 +527,23 @@ export function parseMarketReports($: CheerioAPI): MarketReportSummary[] {
 }
 
 export async function getMarketReports(): Promise<ApiResult<MarketReportSummary[]>> {
+  const mode = getDataMode();
+  if (mode === "catalog") {
+    return getCatalogMarketReports();
+  }
+  if (mode === "auto" && isUpstreamCoolingDown()) {
+    return getCatalogMarketReports();
+  }
+
   const upstreamPath = "/market-reports";
   const response = await fetchUpstream(upstreamPath, {
     revalidate: REVALIDATE_SECONDS.marketTrends,
     tags: ["market-reports"],
   });
   if (!response.ok) {
-    return response;
+    return mode === "auto" && shouldFallBackToCatalog(response.error.code)
+      ? getCatalogMarketReports()
+      : response;
   }
 
   let reports: MarketReportSummary[];
@@ -553,12 +551,16 @@ export async function getMarketReports(): Promise<ApiResult<MarketReportSummary[
     const $ = loadSanitizedDocument(response.data);
     reports = parseMarketReports($);
   } catch {
-    return parseFailure("Market reports markup could not be parsed.");
+    return mode === "auto"
+      ? getCatalogMarketReports()
+      : parseFailure("Market reports markup could not be parsed.");
   }
 
   const parsed = MarketReportSummarySchema.array().safeParse(reports);
   if (!parsed.success) {
-    return parseFailure("Market report data did not match the ChrisHomes contract.");
+    return mode === "auto"
+      ? getCatalogMarketReports()
+      : parseFailure("Market report data did not match the ChrisHomes contract.");
   }
 
   return { ok: true, data: parsed.data, meta: response.meta };

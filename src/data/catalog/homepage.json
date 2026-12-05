@@ -1,0 +1,883 @@
+{
+  "categoryCounts": [
+    {
+      "label": "Houses",
+      "href": "/for-sale/houses",
+      "countLabel": "61,200+ listings",
+      "iconKey": "house"
+    },
+    {
+      "label": "Flats & Apartments",
+      "href": "/for-rent/flats-apartments",
+      "countLabel": "24,700+ listings",
+      "iconKey": "flats"
+    },
+    {
+      "label": "Land & Plots",
+      "href": "/for-sale/land",
+      "countLabel": "20,750+ listings",
+      "iconKey": "land"
+    },
+    {
+      "label": "Commercial",
+      "href": "/for-rent/commercial-property",
+      "countLabel": "4,550+ listings",
+      "iconKey": "complex"
+    },
+    {
+      "label": "Shortlets",
+      "href": "/short-let",
+      "countLabel": "17,550+ listings",
+      "iconKey": "calendar"
+    },
+    {
+      "label": "Office Spaces",
+      "href": "/for-rent/office-space",
+      "countLabel": "2,150+ listings",
+      "iconKey": "office-space"
+    }
+  ],
+  "featuredListings": [
+    {
+      "id": "3795758",
+      "slug": "for-sale/houses/detached-duplexes/lagos/ikoyi/banana-island/3795758-6-bedroom-fully-detached-houses-3-units",
+      "href": "/property/for-sale/houses/detached-duplexes/lagos/ikoyi/banana-island/3795758-6-bedroom-fully-detached-houses-3-units",
+      "title": "6 Bedroom Fully Detached Houses (3 Units)",
+      "category": "for-sale",
+      "propertyType": "Detached Duplex",
+      "locationText": "Banana Island, Ikoyi, Lagos",
+      "state": "Lagos",
+      "locality": "Ikoyi",
+      "priceNgn": 5709562887,
+      "priceDisplay": "₦5,709,562,887",
+      "bedrooms": 6,
+      "bathrooms": 6,
+      "toilets": 8,
+      "parkingSpaces": 5,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3795758/06b099f412c2f7-6-bedroom-fully-detached-houses-3-units-detached-duplexes-for-sale-banana-island-ikoyi-lagos.webp",
+      "photoCount": 25,
+      "badges": [
+        "Premium Plus"
+      ],
+      "agentName": "Bera Deals",
+      "agentSlug": "bera-deals-47063",
+      "shortDescription": "Direct brief/We have direct instructions from the owner to sell. For sale 3 Nos. of 6-Bedroom Fully Detached Houses. Location: Banana Island, Ikoyi. Price Per Unit: $4.2 Million (USD) Or the equivalent sum in Naira at the prevailing exchange rate. Each Unit Features:"
+    },
+    {
+      "id": "3645394",
+      "slug": "for-sale/houses/terraced-duplexes/lagos/ikoyi/3645394-4-bedroom-terraced-duplex",
+      "href": "/property/for-sale/houses/terraced-duplexes/lagos/ikoyi/3645394-4-bedroom-terraced-duplex",
+      "title": "4-Bedroom Terraced Duplex",
+      "category": "for-sale",
+      "propertyType": "Terraced Duplex",
+      "locationText": "Keffi, Ikoyi, Lagos",
+      "state": "Lagos",
+      "locality": "Ikoyi",
+      "priceNgn": 900000000,
+      "priceDisplay": "₦900,000,000",
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "toilets": 5,
+      "parkingSpaces": 3,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3645394/06a912ac218b56-4-bedroom-terraced-duplex-terraced-duplexes-for-sale-ikoyi-lagos.webp",
+      "photoCount": 21,
+      "badges": [
+        "Premium Plus",
+        "Verified Agent"
+      ],
+      "agentName": "Property Clique",
+      "agentSlug": "property-clique-26191",
+      "shortDescription": "Discover the epitome of modern living in this exquisite 4-bedroom terrace home. This contemporary residence offers a perfect blend of style, comfort, and convenience, making it the ideal choice for families or individuals seeking an upscale living experience. A well secured estate manned with human and secured technologies to protect lives and properties situates in a prime area of Ikoyi. A close touch to businesses and other life experiences. 4-Bedroom Terraces Featuring:"
+    },
+    {
+      "id": "3446808",
+      "slug": "for-sale/houses/semi-detached-duplexes/lagos/ipaja/boys-town/3446808-luxurious-4-bedroom-duplex",
+      "href": "/property/for-sale/houses/semi-detached-duplexes/lagos/ipaja/boys-town/3446808-luxurious-4-bedroom-duplex",
+      "title": "Luxurious 4 Bedroom Duplex",
+      "category": "for-sale",
+      "propertyType": "Semi-detached Duplex",
+      "locationText": "Vip Estate, P&T, Boys Town, Ipaja, Lagos",
+      "state": "Lagos",
+      "locality": "Ipaja",
+      "priceNgn": 150000000,
+      "priceDisplay": "₦150,000,000",
+      "bedrooms": 4,
+      "bathrooms": 5,
+      "toilets": 5,
+      "parkingSpaces": 4,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3446808/06a98c24e392e6-luxury-4-bedroom-duplex-with-a-store-semi-detached-duplexes-for-sale-boys-town-ipaja-lagos.webp",
+      "photoCount": 21,
+      "badges": [
+        "Premium Plus"
+      ],
+      "agentName": "Redolent Realty",
+      "agentSlug": "redolent-realty-68833",
+      "shortDescription": "Luxurious 4-Bedroom Duplex -- vip Estate, P&T, Boystown, Ipaja Step into comfort and elegance with this stunning 4-bedroom duplex, where every room is en suite, comes with built-in wardrobes. The modern spacious kitchen features sleek cabinets and a store, perfect for family living. Located in the serene and secure vip Estate, P&T, Boystown, this home combines privacy, luxury, and convenience---ideal for families seeking space and sophistication. Key Features: 4 spacious bedrooms (all en suite) Built-in wardrobes in every room Modern kitchen with cabinets and store Serene and secure estate environment Ample parking space Constant power supply Flash sale / price slash! Now: ₦150,000,000 Move in and experience Redolence living at its finest! DM or call now to schedule a viewing:"
+    },
+    {
+      "id": "3709986",
+      "slug": "for-sale/houses/detached-duplexes/lagos/lekki/3709986-5-bedroom-detached-duplex-with-pool",
+      "href": "/property/for-sale/houses/detached-duplexes/lagos/lekki/3709986-5-bedroom-detached-duplex-with-pool",
+      "title": "5 Bedroom Detached Duplex with Pool",
+      "category": "for-sale",
+      "propertyType": "Detached Duplex",
+      "locationText": "Northern Foreshore Estate, Lekki, Lagos",
+      "state": "Lagos",
+      "locality": "Lekki",
+      "priceNgn": 850000000,
+      "priceDisplay": "₦850,000,000",
+      "bedrooms": 5,
+      "bathrooms": 5,
+      "toilets": 7,
+      "parkingSpaces": 6,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3709986/06ac2ce4d9f34f-5-bedroom-detached-duplex-with-pool-detached-duplexes-for-sale-lekki-lagos.webp",
+      "photoCount": 12,
+      "badges": [
+        "Premium Plus",
+        "Verified Agent"
+      ],
+      "agentName": "Property Clique",
+      "agentSlug": "property-clique-26191",
+      "shortDescription": "Brand-new, exquisitely crafted 5-bed duplex comprising 2 luxurious floors on 700sqm prime land in prestigious Northern Foreshore, Chevron. The property features:"
+    },
+    {
+      "id": "3783567",
+      "slug": "for-sale/houses/kano/kano/3783567-3-bedroom-house",
+      "href": "/property/for-sale/houses/kano/kano/3783567-3-bedroom-house",
+      "title": "3 Bedroom House",
+      "category": "for-sale",
+      "propertyType": "House",
+      "locationText": "Lawan Street, Kata Quarters, Kano, Kano",
+      "state": "Kano",
+      "locality": "Kano",
+      "priceNgn": 27000000,
+      "priceDisplay": "₦27,000,000",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "toilets": 3,
+      "parkingSpaces": 1,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3783567/06aff211b3fe80-3-bedroom-house-for-sale-kano-kano.webp",
+      "photoCount": 9,
+      "badges": [
+        "Premium",
+        "Verified Agent"
+      ],
+      "agentName": "Star - Rich Global Services",
+      "agentSlug": "star-rich-global-services-22944",
+      "shortDescription": "Distress sales!!! Type: --3_Bedroom House --3_Toilets --1_Parlour --1_Car Park Asking price: #30million Location: Behind Dutse Royal Hotel, Lawan Street,Kata Quarters Opposite Danladi Nasidi Housing Estate, Mariri Kano State, Nigeria. Note; √-the owner needs money urgently √-the house has good finishing √-location is secured √-road network accessible ~Good and ready to park in ~Good for investment and rental cashflow ~Rapidly Developing Area Direct to the owner Contact: Usman StarRich Dependable Realible Verified Property Investment"
+    },
+    {
+      "id": "3171403",
+      "slug": "for-sale/houses/detached-duplexes/lagos/lekki/osapa/3171403-luxury-5-bedroom-smart-house-3",
+      "href": "/property/for-sale/houses/detached-duplexes/lagos/lekki/osapa/3171403-luxury-5-bedroom-smart-house-3",
+      "title": "Luxury 5 Bedroom Smart House 3",
+      "category": "for-sale",
+      "propertyType": "Detached Duplex",
+      "locationText": "Osapa, Lekki, Lagos",
+      "state": "Lagos",
+      "locality": "Lekki",
+      "priceNgn": 1500000000,
+      "priceDisplay": "₦1,500,000,000",
+      "bedrooms": 5,
+      "bathrooms": 5,
+      "toilets": 6,
+      "parkingSpaces": null,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3171403/068ff828805377-luxury-5-bedroom-smart-house-3-detached-duplexes-for-sale-osapa-lekki-lagos.jpg",
+      "photoCount": 25,
+      "badges": [
+        "Premium"
+      ],
+      "agentName": "Bera Deals",
+      "agentSlug": "bera-deals-47063",
+      "shortDescription": "Direct brief/ WE have instruction from the owner to sell. For sale Newly Built Contemporary Five (5) Bedroom House With An Elevator, Study, Cinema Room, Family Lounges etc. Located in a beautiful estate in Osapa, Lekki. Features include:"
+    },
+    {
+      "id": "3505949",
+      "slug": "for-sale/houses/terraced-duplexes/lagos/ajah/3505949-newly-built-3-bedroom-terrace-home",
+      "href": "/property/for-sale/houses/terraced-duplexes/lagos/ajah/3505949-newly-built-3-bedroom-terrace-home",
+      "title": "Newly Built 3-Bedroom Terrace Home",
+      "category": "for-sale",
+      "propertyType": "Terraced Duplex",
+      "locationText": "General Paint, Ajah, Lagos",
+      "state": "Lagos",
+      "locality": "Ajah",
+      "priceNgn": 120000000,
+      "priceDisplay": "₦120,000,000",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "toilets": 4,
+      "parkingSpaces": null,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3505949/06ab2852c89da7-newly-built-3-bedroom-terrace-home-terraced-duplexes-for-sale-ajah-lagos.webp",
+      "photoCount": 13,
+      "badges": [
+        "Premium",
+        "Verified Agent"
+      ],
+      "agentName": "Juniville Realty LTD",
+      "agentSlug": "juniville-realty-ltd-130379",
+      "shortDescription": "A beautifully finished 3-bedroom terrace duplex located within a secure and well-maintained estate. Designed for comfortable living, the home features spacious rooms, a functional layout, and a peaceful environment with easy access to key amenities. Whether you're looking for a place to call home or a solid investment, this property is one worth considering. Title document is governor's consent. Contact us today to schedule a viewing."
+    },
+    {
+      "id": "3748915",
+      "slug": "for-sale/houses/semi-detached-duplexes/lagos/lekki/ikate/3748915-newly-built-5-semi-detached-house",
+      "href": "/property/for-sale/houses/semi-detached-duplexes/lagos/lekki/ikate/3748915-newly-built-5-semi-detached-house",
+      "title": "Newly Built 5 Semi-Detached House",
+      "category": "for-sale",
+      "propertyType": "Semi-detached Duplex",
+      "locationText": "Cowrie Creek Estate, Ikate, Lekki, Lagos",
+      "state": "Lagos",
+      "locality": "Lekki",
+      "priceNgn": 1200000000,
+      "priceDisplay": "₦1,200,000,000",
+      "bedrooms": 5,
+      "bathrooms": 5,
+      "toilets": 6,
+      "parkingSpaces": null,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3748915/06ae1fadfdf2cc-newly-built-5-semi-detached-house-semi-detached-duplexes-for-sale-ikate-lekki-lagos.webp",
+      "photoCount": 24,
+      "badges": [
+        "Premium"
+      ],
+      "agentName": "Bera Deals",
+      "agentSlug": "bera-deals-47063",
+      "shortDescription": "Direct Brief/We have direct instructions from the owner to sell. For Sale Luxury 5 bedroom semi - detached house with 2-BQs, swimming pool and massive open rooftop terraces"
+    },
+    {
+      "id": "3799400",
+      "slug": "for-sale/houses/lagos/lekki/lekki-phase-1/3799400-4-bedroom-house-with-pool-cinema-bq",
+      "href": "/property/for-sale/houses/lagos/lekki/lekki-phase-1/3799400-4-bedroom-house-with-pool-cinema-bq",
+      "title": "4 Bedroom House with Pool Cinema BQ",
+      "category": "for-sale",
+      "propertyType": "House",
+      "locationText": "Pinnacle, Lekki Phase 1, Lekki, Lagos",
+      "state": "Lagos",
+      "locality": "Lekki",
+      "priceNgn": 750000000,
+      "priceDisplay": "₦750,000,000",
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "toilets": 6,
+      "parkingSpaces": 4,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3799400/06b0d85861e2a5-4-bedroom-house-for-sale-lekki-phase-1-lekki-lagos.webp",
+      "photoCount": 1,
+      "badges": [
+        "Premium",
+        "Verified Agent"
+      ],
+      "agentName": "Joe Etoniru and Associates",
+      "agentSlug": "joe-etoniru-and-associates-18982",
+      "shortDescription": "Well maintained 4 bedroom house with swimming pool and BQ. Lekki Phase 1 (Pinnacle) 750m asking Governors Consent Features"
+    }
+  ],
+  "latestListings": [
+    {
+      "id": "3806893",
+      "slug": "for-rent/houses/detached-duplexes/lagos/lekki/3806893-spacious-4-bedroom-semi-detached-duplex-duplex-bq-available-10months",
+      "href": "/property/for-rent/houses/detached-duplexes/lagos/lekki/3806893-spacious-4-bedroom-semi-detached-duplex-duplex-bq-available-10months",
+      "title": "Spacious 4-Bedroom Semi Detached Duplex Duplex +BQ Available 10months",
+      "category": "for-rent",
+      "propertyType": "Detached Duplex",
+      "locationText": "Orchid Road, Lekki, Lagos",
+      "state": "Lagos",
+      "locality": "Lekki",
+      "priceNgn": 10000000,
+      "priceDisplay": "₦10,000,000",
+      "pricePeriod": "per annum",
+      "bedrooms": 4,
+      "bathrooms": 4,
+      "toilets": 5,
+      "parkingSpaces": 3,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3806893/06b12ee678967d-spacious-4-bedroom-semi-detached-duplex-duplex-bq-available-10months-detached-duplexes-for-rent-lekki-lagos.webp",
+      "photoCount": 12,
+      "badges": [
+        "Premium"
+      ],
+      "agentName": "Williams Properties LTD",
+      "agentSlug": "williams-properties-ltd-117187",
+      "shortDescription": "This spacious 4-bedroom semi detached duplex duplex +Bq is currently available For Rent Only for 10 months. @10M Naira The. House is currently for 12.5M per annum Call for more information"
+    },
+    {
+      "id": "3806889",
+      "slug": "for-rent/houses/lagos/lekki-ibeju/awoyaya/3806889-brand-new-1-bedroom-duplex",
+      "href": "/property/for-rent/houses/lagos/lekki-ibeju/awoyaya/3806889-brand-new-1-bedroom-duplex",
+      "title": "Brand New 1 Bedroom Duplex",
+      "category": "for-rent",
+      "propertyType": "House",
+      "locationText": "Behind Uba, Awoyaya, Ibeju Lekki, Lagos",
+      "state": "Lagos",
+      "locality": "Ibeju Lekki",
+      "priceNgn": 2000000,
+      "priceDisplay": "₦2,000,000",
+      "pricePeriod": "per annum",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "toilets": 2,
+      "parkingSpaces": null,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3806889/06b12ee4840b6b-brand-new-1-bedroom-duplex-for-rent-awoyaya-lekki-ibeju-lagos.webp",
+      "photoCount": 6,
+      "badges": [
+        "Premium",
+        "Verified Agent"
+      ],
+      "agentName": "Tedson Nigeria Limited",
+      "agentSlug": "tedson-nigeria-limited-67539",
+      "shortDescription": "Brand new 1 bedroom duplex Rent: 2,000,000 Agency: 10% Legal: 10% Caution fee: 10% Behind uba, Awoyaya"
+    },
+    {
+      "id": "3806884",
+      "slug": "for-rent/houses/terraced-duplexes/lagos/lekki/3806884-spacious-3-bedroom-terraced-duplex-available-6m",
+      "href": "/property/for-rent/houses/terraced-duplexes/lagos/lekki/3806884-spacious-3-bedroom-terraced-duplex-available-6m",
+      "title": "Spacious 3-Bedroom Terraced Duplex Available 6M",
+      "category": "for-rent",
+      "propertyType": "Terraced Duplex",
+      "locationText": "Orchid Road, Lekki, Lagos",
+      "state": "Lagos",
+      "locality": "Lekki",
+      "priceNgn": 6000000,
+      "priceDisplay": "₦6,000,000",
+      "pricePeriod": "per annum",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "toilets": 4,
+      "parkingSpaces": 2,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3806884/06b12ed2179f1a-spacious-3-bedroom-terraced-duplex-available-6m-terraced-duplexes-for-rent-lekki-lagos.webp",
+      "photoCount": 19,
+      "badges": [
+        "Premium"
+      ],
+      "agentName": "Williams Properties LTD",
+      "agentSlug": "williams-properties-ltd-117187",
+      "shortDescription": "3bedroom terrace duplex Available For sale Rent 6M per annum Agency and legal 10% Caution fee 10% Service charhev650k"
+    },
+    {
+      "id": "3806880",
+      "slug": "for-rent/flats-apartments/mini-flats/lagos/lekki/3806880-1bed-flat-upstairs-in-lekki-phase-1",
+      "href": "/property/for-rent/flats-apartments/mini-flats/lagos/lekki/3806880-1bed-flat-upstairs-in-lekki-phase-1",
+      "title": "1 Bed Flat Upstairs in Lekki Phase 1",
+      "category": "for-rent",
+      "propertyType": "Mini Flat (Room and Parlour)",
+      "locationText": "Off Admiralty Way Lekki Phase 1, Lekki, Lagos",
+      "state": "Lagos",
+      "locality": "Lekki",
+      "priceNgn": 7000000,
+      "priceDisplay": "₦7,000,000",
+      "pricePeriod": "per annum",
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "toilets": 1,
+      "parkingSpaces": null,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3806880/06b12ec8bb23c5-1bed-flat-upstairs-in-lekki-phase-1-mini-flats-for-rent-lekki-lagos.webp",
+      "photoCount": 7,
+      "badges": [
+        "Premium"
+      ],
+      "agentName": "Milebrook Investment Limited",
+      "agentSlug": "milebrook-investment-limited-31698",
+      "shortDescription": "For Rent: 1bedroom Apartment Upstairs Location: Off Admiralty way, lekki phase 1 Rent: 7m SC: 1m Caution: 10% Legal: 10% Agency: 10%"
+    },
+    {
+      "id": "3806874",
+      "slug": "for-rent/flats-apartments/lagos/victoria-island/oniru/3806874-furnished-serviced-3-bedroom-flat-with-bq",
+      "href": "/property/for-rent/flats-apartments/lagos/victoria-island/oniru/3806874-furnished-serviced-3-bedroom-flat-with-bq",
+      "title": "Furnished & Serviced 3 Bedroom Flat with BQ",
+      "category": "for-rent",
+      "propertyType": "Flat / Apartment",
+      "locationText": "Oniru, Victoria Island (VI), Lagos",
+      "state": "Lagos",
+      "locality": "Victoria Island (VI)",
+      "priceNgn": 25000000,
+      "priceDisplay": "₦25,000,000",
+      "pricePeriod": "per annum",
+      "bedrooms": 3,
+      "bathrooms": 3,
+      "toilets": 4,
+      "parkingSpaces": 3,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3806874/06b12ec3c0a450-furnished-serviced-3-bedroom-flat-with-bq-for-rent-oniru-victoria-island-lagos.webp",
+      "photoCount": 11,
+      "badges": [
+        "Premium",
+        "Verified Agent"
+      ],
+      "agentName": "360 DEGREE PROPERTIES LTD",
+      "agentSlug": "360-degree-properties-ltd-101848",
+      "shortDescription": "To let Standard spacious fully furnished serviced 3 bedroom apartment with bq in a mini estate off Chief Yusuf Abiodun Oniru VI. Rent 25m Sc 3m Diesel deposit 2.5m Agency 10% Legal 10% Caution 10% The flat is on 2nd floor."
+    },
+    {
+      "id": "3806867",
+      "slug": "for-rent/houses/detached-duplexes/lagos/lekki/3806867-4-bedroom-fully-detached-duplex-bq",
+      "href": "/property/for-rent/houses/detached-duplexes/lagos/lekki/3806867-4-bedroom-fully-detached-duplex-bq",
+      "title": "4 Bedroom Fully Detached Duplex + BQ",
+      "category": "for-rent",
+      "propertyType": "Detached Duplex",
+      "locationText": "Orchid Road, Lekki, Lagos",
+      "state": "Lagos",
+      "locality": "Lekki",
+      "priceNgn": 17000000,
+      "priceDisplay": "₦17,000,000",
+      "pricePeriod": "per annum",
+      "bedrooms": 4,
+      "bathrooms": 5,
+      "toilets": 5,
+      "parkingSpaces": 4,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3806867/06b12ea456d437-4-bedroom-fully-detached-duplex-bq-detached-duplexes-for-rent-lekki-lagos.webp",
+      "photoCount": 8,
+      "badges": [
+        "Premium"
+      ],
+      "agentName": "Williams Properties LTD",
+      "agentSlug": "williams-properties-ltd-117187",
+      "shortDescription": "Direct brief 4 bedroom fully detached duplex + BQ and self compound Orchid road before the roundabout Rent : 18M Agency 10% Legal 10% Caution 10% Service Charge TBD..... Available for inspection"
+    },
+    {
+      "id": "3806859",
+      "slug": "for-rent/short-let/flats-apartments/lagos/lekki/lekki-phase-1/3806859-new-3-bedroom-apartment-with-beautiful-aesthetics-ps5-soccer-table-a",
+      "href": "/property/for-rent/short-let/flats-apartments/lagos/lekki/lekki-phase-1/3806859-new-3-bedroom-apartment-with-beautiful-aesthetics-ps5-soccer-table-a",
+      "title": "New 3 Bedroom Apartment with Beautiful Aesthetics, PS5, Soccer Table a",
+      "category": "short-let",
+      "propertyType": "Flat / Apartment",
+      "locationText": "Lekki Phase 1, Lekki, Lagos",
+      "state": "Lagos",
+      "locality": "Lekki",
+      "priceNgn": 300000,
+      "priceDisplay": "₦300,000",
+      "pricePeriod": "per day",
+      "bedrooms": 3,
+      "bathrooms": 4,
+      "toilets": 4,
+      "parkingSpaces": 3,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/noimage-border.jpg",
+      "photoCount": 2,
+      "badges": [
+        "Premium"
+      ],
+      "agentName": "Swift's Properties",
+      "agentSlug": "swifts-properties-179257",
+      "shortDescription": "A tasteful furnished apartment with all important amenities and 24 hours power supply. There is access to Internet, Netflix, DSTv for your matches and movies, Super cool Air conditioning, water heater and washing machine amongst all other electronics. Our kitchens are built to taste and fitted with all necessary electronics including:"
+    },
+    {
+      "id": "3806855",
+      "slug": "for-rent/flats-apartments/lagos/lekki/3806855-spacious-2bedroom-flat",
+      "href": "/property/for-rent/flats-apartments/lagos/lekki/3806855-spacious-2bedroom-flat",
+      "title": "Spacious 2 Bedroom Flat",
+      "category": "for-rent",
+      "propertyType": "Flat / Apartment",
+      "locationText": "Ikate Salem, Lekki, Lagos",
+      "state": "Lagos",
+      "locality": "Lekki",
+      "priceNgn": 8000000,
+      "priceDisplay": "₦8,000,000",
+      "pricePeriod": "per annum",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "toilets": 3,
+      "parkingSpaces": 2,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3806855/06b12e7faa51f9-spacious-2bedroom-flat-for-rent-lekki-lagos.webp",
+      "photoCount": 12,
+      "badges": [
+        "Premium"
+      ],
+      "agentName": "Fortune Realtor",
+      "agentSlug": "fortune-realtor-40749",
+      "shortDescription": "Quick Letting Luxury 2bedroom Apartment in a flood free location in Salem. You can access through Jakande Roaf, just 2minutes drive to the Coastal Road. All room En-suite. Palour + Dinning Area. Pop finishing. Spacious Kitchen. Rent : 8m Agency 10% Legal 500k Caution 10%"
+    },
+    {
+      "id": "3806838",
+      "slug": "for-sale/flats-apartments/lagos/ikoyi/old-ikoyi/3806838-3-bedroom-flats-with-bq",
+      "href": "/property/for-sale/flats-apartments/lagos/ikoyi/old-ikoyi/3806838-3-bedroom-flats-with-bq",
+      "title": "3-Bedroom Flats with BQ",
+      "category": "for-sale",
+      "propertyType": "Flat / Apartment",
+      "locationText": "Gerrald Road, Old Ikoyi, Ikoyi, Lagos",
+      "state": "Lagos",
+      "locality": "Ikoyi",
+      "priceNgn": 850000000,
+      "priceDisplay": "₦850,000,000",
+      "bedrooms": 3,
+      "bathrooms": 4,
+      "toilets": 4,
+      "parkingSpaces": 3,
+      "areaSqm": null,
+      "thumbnailUrl": "/media/properties/images/3806838/06b12e4657702c-flats-availablon-gerard-road-ikoyi-3-bedroom-flats-with-bq-in-ik-for-sale-ikoyi-lagos.webp",
+      "photoCount": 6,
+      "badges": [
+        "Premium"
+      ],
+      "agentName": "Williams Properties LTD",
+      "agentSlug": "williams-properties-ltd-117187",
+      "shortDescription": "Flats for sale on Gerard Road, Ikoyi. 3-bedroom flats with BQ in Ikoyi, Gerard Road is available for sale. The property has: 1 BQ Garage parking Tennis court Gym Swimming pool Squash court Location: Gerrard Road, Old Ikoyi Price: 850M"
+    }
+  ],
+  "popularStates": [
+    {
+      "name": "Lagos",
+      "slug": "lagos",
+      "href": "/for-sale/lagos",
+      "countLabel": "187 properties",
+      "localities": [
+        {
+          "name": "Lekki",
+          "href": "/for-sale/lagos/lekki"
+        },
+        {
+          "name": "Ikoyi",
+          "href": "/for-sale/lagos/ikoyi"
+        },
+        {
+          "name": "Victoria Island (VI)",
+          "href": "/for-sale/lagos/victoria-island-vi"
+        },
+        {
+          "name": "Ikeja",
+          "href": "/for-sale/lagos/ikeja"
+        },
+        {
+          "name": "Ajah",
+          "href": "/for-sale/lagos/ajah"
+        },
+        {
+          "name": "Ibeju Lekki",
+          "href": "/for-sale/lagos/ibeju-lekki"
+        }
+      ]
+    },
+    {
+      "name": "Abuja",
+      "slug": "abuja",
+      "href": "/for-sale/abuja",
+      "countLabel": "130 properties",
+      "localities": [
+        {
+          "name": "Gwarinpa",
+          "href": "/for-sale/abuja/gwarinpa"
+        },
+        {
+          "name": "Katampe",
+          "href": "/for-sale/abuja/katampe"
+        },
+        {
+          "name": "Wuse 2",
+          "href": "/for-sale/abuja/wuse-2"
+        },
+        {
+          "name": "Jabi",
+          "href": "/for-sale/abuja/jabi"
+        },
+        {
+          "name": "Mabushi",
+          "href": "/for-sale/abuja/mabushi"
+        },
+        {
+          "name": "Maitama District",
+          "href": "/for-sale/abuja/maitama-district"
+        }
+      ]
+    },
+    {
+      "name": "Oyo",
+      "slug": "oyo",
+      "href": "/for-sale/oyo",
+      "countLabel": "93 properties",
+      "localities": [
+        {
+          "name": "Ibadan",
+          "href": "/for-sale/oyo/ibadan"
+        },
+        {
+          "name": "Ibadan North",
+          "href": "/for-sale/oyo/ibadan-north"
+        },
+        {
+          "name": "Oluyole",
+          "href": "/for-sale/oyo/oluyole"
+        },
+        {
+          "name": "Ibadan South-West",
+          "href": "/for-sale/oyo/ibadan-south-west"
+        },
+        {
+          "name": "Ibadan North-West",
+          "href": "/for-sale/oyo/ibadan-north-west"
+        },
+        {
+          "name": "Ido",
+          "href": "/for-sale/oyo/ido"
+        }
+      ]
+    },
+    {
+      "name": "Rivers",
+      "slug": "rivers",
+      "href": "/for-sale/rivers",
+      "countLabel": "84 properties",
+      "localities": [
+        {
+          "name": "Port Harcourt",
+          "href": "/for-sale/rivers/port-harcourt"
+        },
+        {
+          "name": "Obio-Akpor",
+          "href": "/for-sale/rivers/obio-akpor"
+        }
+      ]
+    },
+    {
+      "name": "Ogun",
+      "slug": "ogun",
+      "href": "/for-sale/ogun",
+      "countLabel": "77 properties",
+      "localities": [
+        {
+          "name": "Mowe Ofada",
+          "href": "/for-sale/ogun/mowe-ofada"
+        },
+        {
+          "name": "Arepo",
+          "href": "/for-sale/ogun/arepo"
+        },
+        {
+          "name": "Ado-Odo/Ota",
+          "href": "/for-sale/ogun/ado-odo-ota"
+        },
+        {
+          "name": "Magboro",
+          "href": "/for-sale/ogun/magboro"
+        },
+        {
+          "name": "Sango Ota",
+          "href": "/for-sale/ogun/sango-ota"
+        },
+        {
+          "name": "KM 46",
+          "href": "/for-sale/ogun/km-46"
+        }
+      ]
+    },
+    {
+      "name": "Edo",
+      "slug": "edo",
+      "href": "/for-sale/edo",
+      "countLabel": "73 properties",
+      "localities": [
+        {
+          "name": "Oredo",
+          "href": "/for-sale/edo/oredo"
+        },
+        {
+          "name": "Etsako West",
+          "href": "/for-sale/edo/etsako-west"
+        },
+        {
+          "name": "Esan North-East",
+          "href": "/for-sale/edo/esan-north-east"
+        },
+        {
+          "name": "Ikpoba Okha",
+          "href": "/for-sale/edo/ikpoba-okha"
+        },
+        {
+          "name": "Ovia North-East",
+          "href": "/for-sale/edo/ovia-north-east"
+        }
+      ]
+    },
+    {
+      "name": "Enugu",
+      "slug": "enugu",
+      "href": "/for-sale/enugu",
+      "countLabel": "71 properties",
+      "localities": [
+        {
+          "name": "Enugu",
+          "href": "/for-sale/enugu/enugu"
+        },
+        {
+          "name": "Uzo Uwani",
+          "href": "/for-sale/enugu/uzo-uwani"
+        },
+        {
+          "name": "Nsukka",
+          "href": "/for-sale/enugu/nsukka"
+        }
+      ]
+    },
+    {
+      "name": "Kano",
+      "slug": "kano",
+      "href": "/for-sale/kano",
+      "countLabel": "42 properties",
+      "localities": [
+        {
+          "name": "Kano",
+          "href": "/for-sale/kano/kano"
+        },
+        {
+          "name": "Ungogo",
+          "href": "/for-sale/kano/ungogo"
+        },
+        {
+          "name": "Nassarawa",
+          "href": "/for-sale/kano/nassarawa"
+        },
+        {
+          "name": "Kano Municipal",
+          "href": "/for-sale/kano/kano-municipal"
+        },
+        {
+          "name": "Gwale",
+          "href": "/for-sale/kano/gwale"
+        },
+        {
+          "name": "Tarauni",
+          "href": "/for-sale/kano/tarauni"
+        }
+      ]
+    }
+  ],
+  "featuredAgents": [
+    {
+      "id": "136478",
+      "slug": "polyproperty-136478",
+      "role": "agent",
+      "name": "Polyproperty",
+      "logoUrl": "/media/properties/profiles/136478-1776282514.jpg",
+      "location": "16, Islamic Shopping Mall, Block D (Upstairs), Bashorun, Ibadan, Akobo, Ibadan, Nigeria",
+      "verified": false,
+      "listingCountText": "24 listings",
+      "summary": "5 yrs on ChrisHomes · 2 areas across Oyo · Active in Ibadan, Oluyole"
+    },
+    {
+      "id": "43577",
+      "slug": "jide-taiwo-and-co-estate-surveyors-and-valuers-43577",
+      "role": "agent",
+      "name": "Jide Taiwo and Co. Estate Surveyors and Valuers",
+      "logoUrl": "/media/properties/profiles/43577-1791541192.webp",
+      "location": "Plot 136 Sinari Daranijo Street, Off Ligali Ayorinde Street, Victoria Island, Lagos, Nigeria",
+      "verified": true,
+      "listingCountText": "24 listings",
+      "summary": "8 yrs on ChrisHomes · 65 areas across Kano, Lagos & Oyo · Active in Kano, Lekki, Ibadan, Ikorodu, Central Business District, Victoria Island (VI), Ajah, Kano Municipal"
+    },
+    {
+      "id": "36544",
+      "slug": "buydwell-properties-36544",
+      "role": "agent",
+      "name": "ƁÙŸ&ĎẄËĹĹ PŘÔPĔŘŤÎÈŚ",
+      "logoUrl": "/media/properties/profiles/36544-1783899932.webp",
+      "location": "14 Aruogba Community, Off Airport Road, Benin City, Edo State, Nigeria",
+      "verified": false,
+      "listingCountText": "24 listings",
+      "summary": "9 yrs on ChrisHomes · 9 areas across Edo, Lagos & Abuja · Active in Oredo, Eko Atlantic City, Ikoyi, Lekki, Ajah, Victoria Island (VI), Idu Industrial, Kuje"
+    },
+    {
+      "id": "256556",
+      "slug": "bsp-real-estate-ltd-256556",
+      "role": "agent",
+      "name": "BSP Real Estate LTD",
+      "logoUrl": "/media/properties/profiles/256556-1794816777.webp",
+      "location": "No 91, Ademola Adetokunbo Crescent, Wuse 2, Abuja, Nigeria",
+      "verified": true,
+      "listingCountText": "21 listings",
+      "summary": "32 areas across Abuja, Kaduna & Lagos · Active in Maitama District, Katampe, Jabi, Wuse 2, Jahi, Asokoro District, Life Camp, Wuye"
+    },
+    {
+      "id": "101848",
+      "slug": "360-degree-properties-ltd-101848",
+      "role": "agent",
+      "name": "360 Degree Properties LTD",
+      "logoUrl": "/media/properties/profiles/101848-1624347859.jpeg",
+      "location": "Plot 36, Udeco Medical Road, Chevron, Lekki, Lagos, Nigeria",
+      "verified": true,
+      "listingCountText": "21 listings",
+      "summary": "6 yrs on ChrisHomes · 105 areas across Lagos, Ogun & Oyo · Active in Lekki, Ikoyi, Victoria Island (VI), Ajah, Ibeju Lekki, Eko Atlantic City, Ikeja, Badagry"
+    },
+    {
+      "id": "156473",
+      "slug": "fj-klasyk-properties-ltd-156473",
+      "role": "agent",
+      "name": "F.J Klasyk Properties LTD",
+      "logoUrl": "/media/properties/profiles/156473-1792707397.webp",
+      "location": "25 Isiuwa Street, Benin City, Edo State, Nigeria",
+      "verified": true,
+      "listingCountText": "20 listings",
+      "summary": "4 yrs on ChrisHomes · 7 areas across Edo & Delta · Active in Oredo, Ikpoba Okha, Ovia North-East, Egor, Asaba, Oshimili North, Ovia South-West"
+    },
+    {
+      "id": "105982",
+      "slug": "bluehedge-realtors-105982",
+      "role": "agent",
+      "name": "Bluehedge Realtors",
+      "logoUrl": "/media/properties/profiles/105982-1600255154.jpg",
+      "location": "Plot 77B, Woji Road, GRA Phase 2, Port Harcourt, Rivers State, Nigeria",
+      "verified": true,
+      "listingCountText": "18 listings",
+      "summary": "6 yrs on ChrisHomes · 4 areas across Rivers · Active in Port Harcourt, Oyigbo, Eleme, Obio-Akpor"
+    },
+    {
+      "id": "28840",
+      "slug": "oak-properties-28840",
+      "role": "agent",
+      "name": "Oak Properties",
+      "logoUrl": "/media/properties/profiles/28840-1789593531.webp",
+      "location": "Old GRA, Portharcourt, Rivers, Nigeria",
+      "verified": false,
+      "listingCountText": "17 listings",
+      "summary": "10 yrs on ChrisHomes · 9 areas across Rivers, Abuja & Lagos · Active in Port Harcourt, Wuse 2, Wuse, Eleme, Galadimawa, Jahi, Lokogoma District, Maitama District"
+    },
+    {
+      "id": "188439",
+      "slug": "bluehedge-realtors-188439",
+      "role": "agent",
+      "name": "Bluehedge Realtors",
+      "logoUrl": "/media/properties/profiles/188439-1707931306.jpg",
+      "location": "No. 148, Oron Road, Oron Road, Uyo, Akwa Ibom State, Uyo, Akwa Ibom State, Nigeria",
+      "verified": false,
+      "listingCountText": "16 listings",
+      "summary": "2 yrs on ChrisHomes · 2 areas across Akwa Ibom · Active in Uyo, Ikot Ekpene"
+    },
+    {
+      "id": "192030",
+      "slug": "abs-triplex-properties-services-192030",
+      "role": "agent",
+      "name": "Abs Triplex Properties Services",
+      "logoUrl": "/media/properties/profiles/192030-1791194266.webp",
+      "location": "Central Business District, Abuja, FCT, Abuja, Nigeria",
+      "verified": false,
+      "listingCountText": "13 listings",
+      "summary": "2 yrs on ChrisHomes · 31 areas across Abuja & Kano · Active in Guzape District, Gwarinpa, Katampe, Asokoro District, Jahi, Karsana, Jabi, Apo"
+    }
+  ],
+  "stats": [
+    {
+      "label": "Active listings",
+      "value": "160,000+"
+    },
+    {
+      "label": "Active agents",
+      "value": "19,000+"
+    },
+    {
+      "label": "Areas covered",
+      "value": "320+"
+    },
+    {
+      "label": "States covered",
+      "value": "30"
+    }
+  ]
+}

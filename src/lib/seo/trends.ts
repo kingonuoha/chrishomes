@@ -107,9 +107,17 @@ function clean(value: string | null | undefined): string {
   return scrubBrandText(value).replace(/\s+/g, " ").trim();
 }
 
-/** Removes a leading brand word so the layout template never doubles it. */
-function withoutBrandPrefix(value: string): string {
-  return value.replace(/^ChrisHomes\b[^A-Za-z0-9]*/i, "").trim();
+/**
+ * Removes an embedded ChrisHomes brand token so the layout template never
+ * doubles it (e.g. "Property enquiries from abroad, ChrisHomes").
+ */
+function withoutBrand(value: string): string {
+  return value
+    .replace(/\bChrisHomes\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s,;:!?–—-]+/, "")
+    .replace(/[\s,;:!?–—-]+$/, "")
+    .trim();
 }
 
 function pickDescription(candidates: readonly string[], fallback: string): string {
@@ -138,7 +146,7 @@ function trendsTitle(data: MarketTrendData, metric?: string): string {
   }
 
   const raw = clampWords(
-    withoutBrandPrefix(clean(data.title)).replace(/[\s.,;:!?]+$/, ""),
+    withoutBrand(clean(data.title)).replace(/[\s.,;:!?]+$/, ""),
     MAX_RAW_TITLE_LENGTH,
   );
   return raw || fallbackTrendsTitle(metric);
@@ -147,7 +155,7 @@ function trendsTitle(data: MarketTrendData, metric?: string): string {
 /** `DataCatalog` name: the page's data-derived H1, independent of `<title>`. */
 function catalogName(data: MarketTrendData): string {
   return (
-    clampWords(withoutBrandPrefix(clean(data.title)), MAX_RAW_TITLE_LENGTH) ||
+    clampWords(withoutBrand(clean(data.title)), MAX_RAW_TITLE_LENGTH) ||
     MARKET_TRENDS_TITLE
   );
 }
@@ -272,12 +280,15 @@ export function marketTrendsJsonLd(
   ];
 
   for (const dataset of datasets) {
+    const captionAlreadyNamesPeriod =
+      periodLabel.length > 0 &&
+      dataset.caption.toLowerCase().includes(periodLabel.toLowerCase());
+    const periodSuffix = periodLabel && !captionAlreadyNamesPeriod ? ` — ${periodLabel}` : "";
+
     schema.push(
       datasetJsonLd({
         name: dataset.caption,
-        description: periodLabel
-          ? `${dataset.caption} — ${periodLabel}. Published by ChrisHomes from live listing data.`
-          : `${dataset.caption}. Published by ChrisHomes from live listing data.`,
+        description: `${dataset.caption}${periodSuffix}. Published by ChrisHomes from live listing data.`,
         path,
         index: dataset.index,
         periodLabel,
@@ -310,7 +321,7 @@ function findReport(
 
 function reportTitle(report: MarketReportSummary): string {
   const title = clampWords(
-    withoutBrandPrefix(clean(report.title)).replace(/[\s.,;:!?]+$/, ""),
+    withoutBrand(clean(report.title)).replace(/[\s.,;:!?]+$/, ""),
     MAX_REPORT_TITLE_LENGTH,
   );
   return title || "Market Report";

@@ -14,7 +14,7 @@ export function PopularStates({ states }: PopularStatesProps) {
 
   return (
     <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3">
-      {states.slice(0, 6).map((state) => {
+      {states.map((state) => {
         const card = state as StateCard;
         const region = findState(state.slug)?.region;
         return (

@@ -7,7 +7,14 @@ import type {
   HomepageStat,
 } from "@/types/property";
 import { HomepageDataSchema } from "@/types/property";
-import { fetchUpstream, REVALIDATE_SECONDS } from "@/lib/npc/client";
+import {
+  fetchUpstream,
+  getDataMode,
+  isUpstreamCoolingDown,
+  REVALIDATE_SECONDS,
+  shouldFallBackToCatalog,
+} from "@/lib/npc/client";
+import { getCatalogHomepageData } from "@/lib/npc/catalog";
 import { resolveMediaUrl } from "@/lib/npc/media";
 import { rewriteUpstreamUrl } from "@/lib/npc/sanitize";
 import {
@@ -248,19 +255,31 @@ function failure(message: string): ApiFailure {
 }
 
 export async function getHomepageData(): Promise<ApiResult<HomepageData>> {
+  const mode = getDataMode();
+  if (mode === "catalog") {
+    return getCatalogHomepageData();
+  }
+  if (mode === "auto" && isUpstreamCoolingDown()) {
+    return getCatalogHomepageData();
+  }
+
   const homepage = await fetchUpstream("/", {
     revalidate: REVALIDATE_SECONDS.homepage,
     tags: HOMEPAGE_TAGS,
   });
   if (!homepage.ok) {
-    return homepage;
+    return mode === "auto" && shouldFallBackToCatalog(homepage.error.code)
+      ? getCatalogHomepageData()
+      : homepage;
   }
 
   let data: HomepageData;
   try {
     data = parseHomepage(homepage.data);
   } catch {
-    return failure("Homepage markup could not be parsed.");
+    return mode === "auto"
+      ? getCatalogHomepageData()
+      : failure("Homepage markup could not be parsed.");
   }
 
   const latest = await fetchUpstream("/all-property", {
@@ -278,7 +297,9 @@ export async function getHomepageData(): Promise<ApiResult<HomepageData>> {
 
   const parsed = HomepageDataSchema.safeParse(data);
   if (!parsed.success) {
-    return failure("Homepage data did not match the ChrisHomes contract.");
+    return mode === "auto"
+      ? getCatalogHomepageData()
+      : failure("Homepage data did not match the ChrisHomes contract.");
   }
 
   return { ok: true, data: parsed.data, meta: homepage.meta };

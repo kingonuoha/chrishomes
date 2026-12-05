@@ -30,11 +30,42 @@ export function resolveMediaUrl(candidate: string | null | undefined): string | 
 }
 
 /**
+ * Validates an already-proxied same-origin media path (`/media/...`) and returns
+ * it unchanged. Catalog JSON stores these paths so no upstream host ever leaks.
+ */
+export function isMediaProxyPath(candidate: string): boolean {
+  if (!candidate.startsWith(`${MEDIA_PROXY_PREFIX}/`) || candidate.includes("..")) {
+    return false;
+  }
+  if (/[?#\\\s]/.test(candidate)) {
+    return false;
+  }
+
+  const segments = candidate.slice(MEDIA_PROXY_PREFIX.length + 1).split("/");
+  if (segments.length === 0 || segments.some((segment) => segment === "")) {
+    return false;
+  }
+  if (!segments.every((segment) => MEDIA_SEGMENT_PATTERN.test(segment))) {
+    return false;
+  }
+
+  return MEDIA_EXTENSION_PATTERN.test(segments[segments.length - 1]);
+}
+
+/**
  * Validates an upstream image URL and converts it to the same-origin proxy path.
  * Listing photos only (`images.` host); editorial `assets.` images are not proxied.
+ * Already-proxied `/media/...` paths pass through unchanged so catalog records and
+ * live records resolve through one helper.
  */
 export function mediaProxyPath(candidate: string | null | undefined): string | null {
-  if (!candidate || candidate.includes("..")) {
+  if (!candidate) {
+    return null;
+  }
+  if (candidate.startsWith(`${MEDIA_PROXY_PREFIX}/`)) {
+    return isMediaProxyPath(candidate) ? candidate : null;
+  }
+  if (candidate.includes("..")) {
     return null;
   }
 

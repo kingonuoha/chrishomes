@@ -32,6 +32,12 @@ import {
   resolveMarketTrendMetric,
 } from "@/lib/npc/parsers/market-trends";
 
+/*
+ * Phase 3 asserts strict live upstream semantics. Automatic catalog fallback
+ * (D-002 revised) is covered by `catalog-fallback.test.ts`, so pin live mode.
+ */
+process.env.CHRIS_DATA_MODE = "live";
+
 const fixture = (name: string): string =>
   readFileSync(new URL(`../fixtures/${name}`, import.meta.url), "utf8");
 
@@ -177,8 +183,35 @@ describe("market trend tables", () => {
     expect(tables[2].headers).toEqual(["Area", "Gross yield", "Typical rent", "Listings"]);
   });
 
-  it("derives chart points from the first meaningful table only", () => {
-    const $ = loadSanitizedDocument(averageTrendFixture);
+  it("copies upstream 'On a year ago' labels verbatim (no synthesized years)", () => {
+    /*
+     * Live upstream (and `.rea-tmp/npc-reference/market-trends-average-prices.html`)
+     * print "From Sept 2027" in the October 2026 report. That is an upstream data
+     * defect; the parser must pass it through untouched rather than rewrite years.
+     */
+    const $future = loadSanitizedDocument(`
+      <table>
+        <thead><tr><th>State</th><th>On a year ago</th></tr></thead>
+        <tbody>
+          <tr><td>Lagos</td><td><span>On a year ago: </span>From Sept 2027</td></tr>
+        </tbody>
+      </table>`);
+    const futureTables = parseMarketTrendTables($future);
+    expect(futureTables).toHaveLength(1);
+    expect(futureTables[0].rows[0][1]).toBe("On a year ago: From Sept 2027");
+
+    const $past = loadSanitizedDocument(`
+      <table>
+        <thead><tr><th>State</th><th>On a year ago</th></tr></thead>
+        <tbody>
+          <tr><td>Lagos</td><td><span>On a year ago: </span>From Sept 2025</td></tr>
+        </tbody>
+      </table>`);
+    const pastTables = parseMarketTrendTables($past);
+    expect(pastTables[0].rows[0][1]).toBe("On a year ago: From Sept 2025");
+  });
+
+  it("derives chart points from the first meaningful table only", () => {    const $ = loadSanitizedDocument(averageTrendFixture);
     const series = deriveChartSeries(parseMarketTrendTables($));
 
     expect(series).toHaveLength(3);
