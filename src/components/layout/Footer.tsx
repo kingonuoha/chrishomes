@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { ChevronUp } from "lucide-react";
-import { CONTACT_PLACEHOLDER, hasContactValue, siteConfig } from "@/config/site";
+import {
+  CONTACT_PLACEHOLDER,
+  contactHref,
+  hasAnyContactValue,
+  hasContactValue,
+  siteConfig,
+} from "@/config/site";
 import { SiteLogo } from "./SiteLogo";
 
 interface FooterLink {
@@ -54,18 +60,11 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
   },
 ];
 
-function contactHref(kind: "email" | "phone" | "whatsapp", value: string): string | null {
-  if (!hasContactValue(value)) return null;
-
-  if (kind === "email") return `mailto:${value}`;
-  if (kind === "phone") return `tel:${value.replace(/[^\d+]/g, "")}`;
-  return `https://wa.me/${value.replace(/\D/g, "")}`;
-}
-
 export function Footer() {
   const { contact } = siteConfig;
+  const anyPopulated = hasAnyContactValue();
 
-  const contactRows: readonly {
+  const allContactRows: readonly {
     label: string;
     value: string;
     href: string | null;
@@ -82,6 +81,10 @@ export function Footer() {
     { label: "Office", value: contact.address, href: null },
     { label: "Hours", value: contact.officeHours, href: null },
   ];
+
+  const contactRows = anyPopulated
+    ? allContactRows.filter((row) => hasContactValue(row.value))
+    : allContactRows;
 
   return (
     <footer className="border-t border-forest-foreground/10 bg-forest text-forest-foreground">

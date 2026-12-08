@@ -1,7 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, MessageSquareText } from "lucide-react";
-import { CONTACT_PLACEHOLDER, hasContactValue, siteConfig } from "@/config/site";
+import {
+  CONTACT_PLACEHOLDER,
+  contactHref,
+  hasAnyContactValue,
+  hasContactValue,
+  siteConfig,
+} from "@/config/site";
 import { FaqAccordion } from "@/components/info/FaqAccordion";
 import { FAQ_GROUPS, FAQ_ITEM_COUNT } from "@/components/info/faq-data";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -12,8 +18,13 @@ export const metadata: Metadata = faqMetadata;
 
 export default function FrequentlyAskedQuestionsPage() {
   const { contact } = siteConfig;
+  const anyPopulated = hasAnyContactValue();
   const email = hasContactValue(contact.email) ? contact.email : CONTACT_PLACEHOLDER;
   const phone = hasContactValue(contact.phone) ? contact.phone : CONTACT_PLACEHOLDER;
+  const emailHref = contactHref("email", contact.email);
+  const phoneHref = contactHref("phone", contact.phone);
+  const whatsappHref = contactHref("whatsapp", contact.whatsapp);
+  const hasHours = hasContactValue(contact.officeHours);
 
   return (
     <div className="bg-background">
@@ -74,22 +85,66 @@ export default function FrequentlyAskedQuestionsPage() {
                 Talk to a real person.
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-6 text-forest-muted">
-                If the answer is not here, the contact page explains how to reach us. Company
-                contact details are being finalised and appear as placeholders until supplied.
+                {anyPopulated
+                  ? "Reach us directly by phone, email, or WhatsApp during office hours, or visit the contact page."
+                  : "If the answer is not here, the contact page explains how to reach us. Company contact details are being finalised and appear as placeholders until supplied."}
               </p>
               <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-sm">
                 <div>
                   <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-forest-muted">
                     Email
                   </dt>
-                  <dd className="mt-0.5 font-medium text-forest-foreground">{email}</dd>
+                  <dd className="mt-0.5 font-medium text-forest-foreground">
+                    {emailHref ? (
+                      <a href={emailHref} className="underline-offset-4 hover:underline">
+                        {email}
+                      </a>
+                    ) : (
+                      email
+                    )}
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-forest-muted">
                     Phone
                   </dt>
-                  <dd className="mt-0.5 font-medium text-forest-foreground">{phone}</dd>
+                  <dd className="mt-0.5 font-medium text-forest-foreground">
+                    {phoneHref ? (
+                      <a href={phoneHref} className="tnum underline-offset-4 hover:underline">
+                        {phone}
+                      </a>
+                    ) : (
+                      phone
+                    )}
+                  </dd>
                 </div>
+                {whatsappHref ? (
+                  <div>
+                    <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-forest-muted">
+                      WhatsApp
+                    </dt>
+                    <dd className="mt-0.5 font-medium text-forest-foreground">
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline-offset-4 hover:underline"
+                      >
+                        Chat on WhatsApp
+                      </a>
+                    </dd>
+                  </div>
+                ) : null}
+                {hasHours ? (
+                  <div>
+                    <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-forest-muted">
+                      Office hours
+                    </dt>
+                    <dd className="mt-0.5 font-medium text-forest-foreground">
+                      {contact.officeHours}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
             </div>
             <Link

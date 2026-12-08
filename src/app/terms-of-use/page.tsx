@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/info/LegalPage";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { hasContactValue, siteConfig } from "@/config/site";
 import { termsOfUseJsonLd, termsOfUseMetadata } from "@/lib/seo/info";
 
 export const metadata: Metadata = termsOfUseMetadata;
 
 export default function TermsOfUsePage() {
+  const { contact } = siteConfig;
+  const contactChannels = [contact.email, contact.phone].filter(hasContactValue).join(" or ");
+  const contactParagraph = contactChannels
+    ? `For questions about these terms, reach ChrisHomes via ${contactChannels} or use the direct links on the contact page.`
+    : "Company contact details are being finalised and appear as “To be updated” placeholders until supplied. Use the contact page for the current channels.";
+
   return (
     <>
       <JsonLd data={termsOfUseJsonLd} />
@@ -46,7 +53,7 @@ export default function TermsOfUsePage() {
             heading: "Changes and contact",
             paragraphs: [
               "We may update these terms as the product changes. The date at the top of this page shows the latest revision.",
-              "Company contact details are being finalised and appear as “To be updated” placeholders until supplied. Use the contact page for the current channels.",
+              contactParagraph,
             ],
           },
         ]}

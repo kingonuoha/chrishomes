@@ -1,11 +1,19 @@
 import { Building2, Clock3, Mail, MessageCircle, Phone, type LucideIcon } from "lucide-react";
-import { CONTACT_PLACEHOLDER, hasContactValue, siteConfig } from "@/config/site";
+import {
+  CONTACT_PLACEHOLDER,
+  contactHref,
+  hasAnyContactValue,
+  hasContactValue,
+  siteConfig,
+} from "@/config/site";
 import { cn } from "@/lib/utils";
 
 interface ContactRow {
   label: string;
   value: string;
   icon: LucideIcon;
+  href: string | null;
+  external?: boolean;
 }
 
 export interface ContactDetailsProps {
@@ -16,13 +24,23 @@ export interface ContactDetailsProps {
 /** Blank-safe company details from `siteConfig` only — never invented (`D-005`). */
 export function ContactDetails({ className, title = "Company details" }: ContactDetailsProps) {
   const { contact } = siteConfig;
-  const rows: ContactRow[] = [
-    { label: "Email", value: contact.email, icon: Mail },
-    { label: "Phone", value: contact.phone, icon: Phone },
-    { label: "WhatsApp", value: contact.whatsapp, icon: MessageCircle },
-    { label: "Office", value: contact.address, icon: Building2 },
-    { label: "Office hours", value: contact.officeHours, icon: Clock3 },
+  const anyPopulated = hasAnyContactValue();
+
+  const allRows: ContactRow[] = [
+    { label: "Email", value: contact.email, icon: Mail, href: contactHref("email", contact.email) },
+    { label: "Phone", value: contact.phone, icon: Phone, href: contactHref("phone", contact.phone) },
+    {
+      label: "WhatsApp",
+      value: contact.whatsapp,
+      icon: MessageCircle,
+      href: contactHref("whatsapp", contact.whatsapp),
+      external: true,
+    },
+    { label: "Office", value: contact.address, icon: Building2, href: null },
+    { label: "Office hours", value: contact.officeHours, icon: Clock3, href: null },
   ];
+
+  const rows = anyPopulated ? allRows.filter((row) => hasContactValue(row.value)) : allRows;
 
   return (
     <div className={cn("rounded-xl border border-border bg-card p-5 shadow-sm", className)}>
@@ -47,17 +65,33 @@ export function ContactDetails({ className, title = "Company details" }: Contact
                     isSet ? "font-medium text-foreground" : "italic text-muted-foreground",
                   )}
                 >
-                  {isSet ? row.value : CONTACT_PLACEHOLDER}
+                  {isSet && row.href ? (
+                    <a
+                      href={row.href}
+                      className="text-primary underline-offset-4 hover:underline"
+                      {...(row.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                    >
+                      {row.value}
+                    </a>
+                  ) : isSet ? (
+                    row.value
+                  ) : (
+                    CONTACT_PLACEHOLDER
+                  )}
                 </dd>
               </div>
             </div>
           );
         })}
       </dl>
-      <p className="mt-4 border-t border-border pt-3 text-xs leading-5 text-muted-foreground">
-        Company contact details are still being finalised. Fields marked “{CONTACT_PLACEHOLDER}” are
-        placeholders and are not clickable links.
-      </p>
+      {!anyPopulated ? (
+        <p className="mt-4 border-t border-border pt-3 text-xs leading-5 text-muted-foreground">
+          Company contact details are still being finalised. Fields marked “{CONTACT_PLACEHOLDER}”
+          are placeholders and are not clickable links.
+        </p>
+      ) : null}
     </div>
   );
 }

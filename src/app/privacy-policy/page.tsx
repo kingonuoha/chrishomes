@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/info/LegalPage";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { hasContactValue, siteConfig } from "@/config/site";
 import { privacyPolicyJsonLd, privacyPolicyMetadata } from "@/lib/seo/info";
 
 export const metadata: Metadata = privacyPolicyMetadata;
 
 export default function PrivacyPolicyPage() {
+  const { contact } = siteConfig;
+  const contactChannels = [contact.email, contact.phone].filter(hasContactValue).join(" or ");
+  const contactSummary = contactChannels
+    ? `You can reach ChrisHomes via ${contactChannels}, or through the direct links on the contact page.`
+    : "Company contact details are still being finalised. Until they are supplied in the site configuration, the contact page shows “To be updated” placeholders rather than invented addresses or phone numbers.";
+
   return (
     <>
       <JsonLd data={privacyPolicyJsonLd} />
@@ -44,9 +51,7 @@ export default function PrivacyPolicyPage() {
           },
           {
             heading: "Contact",
-            paragraphs: [
-              "Company contact details are still being finalised. Until they are supplied in the site configuration, the contact page shows “To be updated” placeholders rather than invented addresses or phone numbers.",
-            ],
+            paragraphs: [contactSummary],
           },
         ]}
       />

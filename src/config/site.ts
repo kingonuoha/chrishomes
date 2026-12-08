@@ -1,9 +1,9 @@
 /**
- * Central ChrisHomes site configuration.
+ * Central ChrisHomes site configuration (`D-005`).
  *
- * Company contact details and social profiles are intentionally blank (`D-005`).
- * Kingsley populates these later — never invent phone numbers, emails, addresses,
- * or link to a placeholder social account.
+ * Primary contact details and office hours were supplied by Kingsley;
+ * unfilled fields (such as `address` and `social` profiles) remain blank
+ * until provided — never invent placeholder values.
  */
 export const siteConfig = {
   name: "ChrisHomes",
@@ -12,11 +12,11 @@ export const siteConfig = {
   description:
     "ChrisHomes is a Nigerian property marketplace for houses, flats, land, and commercial property for sale, for rent, and short let — with verified estate agents, property developers, market trends, and area guides.",
   contact: {
-    email: "",
-    phone: "",
-    whatsapp: "",
+    email: "chrishomes48@gmail.com",
+    phone: "+234 901 615 9413",
+    whatsapp: "+234 901 615 9413",
     address: "",
-    officeHours: "",
+    officeHours: "Mon – Sat, 8:00 AM – 5:00 PM",
   },
   social: {
     facebook: "",
@@ -36,4 +36,24 @@ export const CONTACT_PLACEHOLDER = "To be updated";
 /** Guard for blank-safe contact rendering (`D-005`). */
 export function hasContactValue(value: string | null | undefined): boolean {
   return typeof value === "string" && value.trim().length > 0;
+}
+
+/** True when at least one `siteConfig.contact` field is populated. */
+export function hasAnyContactValue(): boolean {
+  return Object.values(siteConfig.contact).some((value) => hasContactValue(value));
+}
+
+/** Builds a clickable `mailto:`, `tel:`, or normalized `wa.me` link. */
+export function contactHref(
+  kind: "email" | "phone" | "whatsapp",
+  value: string,
+): string | null {
+  if (!hasContactValue(value)) return null;
+
+  const trimmed = value.trim();
+  if (kind === "email") return `mailto:${trimmed}`;
+  if (kind === "phone") return `tel:${trimmed.replace(/[^\d+]/g, "")}`;
+
+  const digits = trimmed.replace(/\D/g, "").replace(/^0(\d{10})$/, "234$1");
+  return digits.length > 0 ? `https://wa.me/${digits}` : null;
 }
