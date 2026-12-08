@@ -4,6 +4,7 @@ import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Footer } from "@/components/layout/Footer";
+import { FloatingContactWidget } from "@/components/layout/FloatingContactWidget";
 import { Header } from "@/components/layout/Header";
 import { Providers } from "@/components/layout/Providers";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          <FloatingContactWidget />
         </Providers>
       </body>
     </html>

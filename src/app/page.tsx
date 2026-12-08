@@ -19,7 +19,9 @@ import type { HomepageData } from "@/types/property";
 import { getHomepageData } from "@/lib/npc/parsers/homepage";
 import { buttonStyles } from "@/components/ui/button";
 import { UpstreamErrorState } from "@/components/ui/upstream-error-state";
+import { ContactConciergeCard } from "@/components/layout/ContactConciergeCard";
 import { AgentTeaserCard } from "@/components/home/AgentTeaserCard";
+import { hasAnyContactValue } from "@/config/site";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { PopularSearches } from "@/components/home/PopularSearches";
 import { MarketReportStrip, PopularStates } from "@/components/home/PopularStates";
@@ -451,6 +453,10 @@ export default async function HomePage() {
               })}
             </div>
           </div>
+
+          {hasAnyContactValue() ? (
+            <ContactConciergeCard className="mx-auto mt-8 max-w-3xl" />
+          ) : null}
 
           <div className="mt-6 flex items-center justify-center gap-2 text-xs text-muted-foreground">
             <Building2 className="size-4" aria-hidden="true" />

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, HelpCircle } from "lucide-react";
 import { ContactForm } from "@/components/info/ContactForm";
-import { ContactDetails } from "@/components/info/ContactDetails";
+import { ContactConciergeCard } from "@/components/layout/ContactConciergeCard";
 import { FAQ_GROUPS } from "@/components/info/faq-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { contactUsJsonLd, contactUsMetadata } from "@/lib/seo/info";
@@ -42,6 +42,8 @@ export default function ContactPage() {
           </div>
 
           <aside className="space-y-4">
+            <ContactConciergeCard />
+
             <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
               <h2 className="flex items-center gap-2 font-display text-base font-bold text-foreground">
                 <HelpCircle className="size-4 text-primary" aria-hidden="true" />
@@ -68,8 +70,6 @@ export default function ContactPage() {
                 <ArrowRight className="size-3.5" aria-hidden="true" />
               </Link>
             </div>
-
-            <ContactDetails title="Company details" />
           </aside>
         </div>
       </div>
