@@ -1,3 +1,6 @@
+/* eslint-disable @next/next/no-img-element */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "ChrisHomes — Find Your Next Home Across Nigeria";
@@ -7,29 +10,39 @@ export const size = {
 };
 export const contentType = "image/png";
 
+const font500 = readFileSync(join(process.cwd(), "src/assets/fonts/plus-jakarta-sans-500.woff"));
+const font700 = readFileSync(join(process.cwd(), "src/assets/fonts/plus-jakarta-sans-700.woff"));
+const font800 = readFileSync(join(process.cwd(), "src/assets/fonts/plus-jakarta-sans-800.woff"));
+
+const housePhoto = `data:image/jpeg;base64,${readFileSync(
+  join(process.cwd(), "public/images/og-house.jpg"),
+).toString("base64")}`;
+
+const apartmentPhoto = `data:image/jpeg;base64,${readFileSync(
+  join(process.cwd(), "public/images/og-apartment.jpg"),
+).toString("base64")}`;
+
 function ListingPreviewCard({
   title,
   meta,
-  price,
+  photoSrc,
   tilt,
-  variant,
 }: {
   title: string;
   meta: string;
-  price: string;
+  photoSrc: string;
   tilt: string;
-  variant: "house" | "flat";
 }) {
   return (
     <div
       style={{
         display: "flex",
         flexDirection: "column",
-        width: 248,
+        width: 272,
         borderRadius: 20,
         background: "#FFFFFF",
         padding: 12,
-        boxShadow: "0 24px 48px rgba(2, 44, 34, 0.45)",
+        boxShadow: "0 26px 52px rgba(2, 44, 34, 0.48)",
         transform: tilt,
       }}
     >
@@ -37,14 +50,23 @@ function ListingPreviewCard({
         style={{
           display: "flex",
           position: "relative",
-          width: "100%",
-          height: 142,
+          width: 248,
+          height: 152,
           borderRadius: 14,
-          background: "linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)",
-          alignItems: "center",
-          justifyContent: "center",
+          overflow: "hidden",
         }}
       >
+        <img
+          src={photoSrc}
+          alt=""
+          width={248}
+          height={152}
+          style={{
+            width: 248,
+            height: 152,
+            objectFit: "cover",
+          }}
+        />
         <div
           style={{
             display: "flex",
@@ -52,51 +74,59 @@ function ListingPreviewCard({
             top: 10,
             left: 10,
             alignItems: "center",
-            gap: 5,
+            gap: 6,
             borderRadius: 999,
-            background: "#FFFFFF",
-            padding: "4px 10px",
+            background: "rgba(255, 255, 255, 0.96)",
+            border: "1px solid rgba(15, 23, 42, 0.1)",
+            padding: "4px 10px 4px 6px",
             fontSize: 12,
             fontWeight: 700,
             color: "#047857",
           }}
         >
-          Verified
+          <div
+            style={{
+              display: "flex",
+              width: 15,
+              height: 15,
+              borderRadius: 999,
+              background: "#059669",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <svg width="9" height="9" viewBox="0 0 12 12" fill="none">
+              <path
+                d="M2.2 6.2L4.8 8.8L9.8 3.4"
+                stroke="#FFFFFF"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          <span>Verified</span>
         </div>
-        {variant === "house" ? (
-          <svg width="86" height="86" viewBox="0 0 64 64" fill="none">
-            <path
-              d="M8 30 L32 10 L56 30 V54 H8 V30 Z"
-              fill="#059669"
-              fillOpacity="0.18"
-              stroke="#047857"
-              strokeWidth="3"
-              strokeLinejoin="round"
-            />
-            <rect x="25" y="36" width="14" height="18" rx="2" fill="#047857" />
-            <rect x="15" y="34" width="7" height="7" rx="1.5" fill="#10B981" />
-            <rect x="42" y="34" width="7" height="7" rx="1.5" fill="#10B981" />
+
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
+            top: 10,
+            right: 10,
+            width: 28,
+            height: 28,
+            borderRadius: 999,
+            background: "rgba(255, 255, 255, 0.96)",
+            border: "1px solid rgba(15, 23, 42, 0.1)",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" strokeWidth="2.2">
+            <path d="M12 20.5s-7-4.4-7-10a4.2 4.2 0 0 1 7-3.1 4.2 4.2 0 0 1 7 3.1c0 5.6-7 10-7 10Z" />
           </svg>
-        ) : (
-          <svg width="86" height="86" viewBox="0 0 64 64" fill="none">
-            <rect
-              x="14"
-              y="10"
-              width="36"
-              height="44"
-              rx="4"
-              fill="#059669"
-              fillOpacity="0.18"
-              stroke="#047857"
-              strokeWidth="3"
-            />
-            <rect x="21" y="18" width="8" height="8" rx="1.5" fill="#047857" />
-            <rect x="35" y="18" width="8" height="8" rx="1.5" fill="#047857" />
-            <rect x="21" y="30" width="8" height="8" rx="1.5" fill="#10B981" />
-            <rect x="35" y="30" width="8" height="8" rx="1.5" fill="#10B981" />
-            <rect x="27" y="42" width="10" height="12" rx="1.5" fill="#047857" />
-          </svg>
-        )}
+        </div>
       </div>
 
       <div
@@ -104,15 +134,16 @@ function ListingPreviewCard({
           display: "flex",
           flexDirection: "column",
           padding: "12px 4px 4px",
-          gap: 4,
+          gap: 5,
         }}
       >
         <div
           style={{
             display: "flex",
-            fontSize: 15,
+            fontSize: 16,
             fontWeight: 700,
             color: "#0F172A",
+            letterSpacing: "-0.01em",
           }}
         >
           {title}
@@ -120,15 +151,12 @@ function ListingPreviewCard({
         <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            fontSize: 12,
-            fontWeight: 600,
+            fontSize: 13,
+            fontWeight: 500,
             color: "#475569",
           }}
         >
-          <span>{meta}</span>
-          <span style={{ color: "#047857", fontWeight: 700 }}>{price}</span>
+          {meta}
         </div>
       </div>
     </div>
@@ -150,10 +178,10 @@ export default function OpenGraphImage() {
           alignItems: "center",
           justifyContent: "space-between",
           position: "relative",
-          padding: "44px 48px 34px",
+          padding: "38px 46px 28px",
           background: "linear-gradient(135deg, #022C22 0%, #064E3B 55%, #065F46 100%)",
           color: "#FFFFFF",
-          fontFamily: "sans-serif",
+          fontFamily: '"Plus Jakarta Sans"',
         }}
       >
         {/* Subtle emerald ambient glow */}
@@ -161,10 +189,10 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             position: "absolute",
-            top: -120,
+            top: -140,
             left: "50%",
-            width: 760,
-            height: 420,
+            width: 820,
+            height: 440,
             borderRadius: 999,
             background: "radial-gradient(circle, rgba(16,185,129,0.28) 0%, rgba(16,185,129,0) 70%)",
             transform: "translateX(-50%)",
@@ -179,7 +207,7 @@ export default function OpenGraphImage() {
             gap: 14,
           }}
         >
-          <svg width="46" height="46" viewBox="0 0 100 100" fill="#FFFFFF">
+          <svg width="48" height="48" viewBox="0 0 100 100" fill="#FFFFFF">
             <path d="M36 12 Q39 10 44 10 H62 L49 23 L38 34 V28 H33 V39 L23 49 L12 38 V36 Q12 33 15 30 Z" />
             <path d="M68 10 L86 28 C90 32 89 40 82 40 H67 L53 26 Z" />
             <path d="M12 44 L58 90 H41 Q37 90 34 87 L15 68 Q12 65 12 61 Z" />
@@ -192,9 +220,9 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 34,
+              fontSize: 38,
               fontWeight: 800,
-              letterSpacing: "-0.02em",
+              letterSpacing: "-0.025em",
             }}
           >
             <span style={{ color: "#FFFFFF" }}>Chris</span>
@@ -202,22 +230,21 @@ export default function OpenGraphImage() {
           </div>
         </div>
 
-        {/* Center triptych: left card, headline, right card */}
+        {/* Center triptych: left photo card, bold headline, right photo card */}
         <div
           style={{
             display: "flex",
             width: "100%",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: 24,
+            gap: 20,
           }}
         >
           <ListingPreviewCard
-            title="4-bed detached duplex"
-            meta="Lekki, Lagos"
-            price="For Sale"
+            title="5-bed detached duplex"
+            meta="Lekki · 5 bd · 5 ba"
+            photoSrc={housePhoto}
             tilt="rotate(-6deg)"
-            variant="house"
           />
 
           <div
@@ -226,7 +253,7 @@ export default function OpenGraphImage() {
               flexDirection: "column",
               alignItems: "center",
               textAlign: "center",
-              maxWidth: 500,
+              maxWidth: 520,
               gap: 14,
             }}
           >
@@ -235,9 +262,9 @@ export default function OpenGraphImage() {
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                fontSize: 58,
+                fontSize: 70,
                 fontWeight: 800,
-                lineHeight: 1.06,
+                lineHeight: 1.03,
                 letterSpacing: "-0.03em",
               }}
             >
@@ -250,7 +277,7 @@ export default function OpenGraphImage() {
                 fontSize: 22,
                 fontWeight: 500,
                 color: "#D1FAE5",
-                lineHeight: 1.35,
+                lineHeight: 1.3,
               }}
             >
               Homes, flats, land & short lets across Nigeria
@@ -258,21 +285,20 @@ export default function OpenGraphImage() {
           </div>
 
           <ListingPreviewCard
-            title="2-bed luxury apartment"
-            meta="Maitama, Abuja"
-            price="For Rent"
+            title="2-bedroom apartment"
+            meta="Port Harcourt · 2 bd · 2 ba"
+            photoSrc={apartmentPhoto}
             tilt="rotate(6deg)"
-            variant="flat"
           />
         </div>
 
-        {/* Bottom search bar + domain pill */}
+        {/* Bottom search bar + domain caption */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 12,
+            gap: 10,
           }}
         >
           <div
@@ -280,12 +306,12 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              width: 540,
-              height: 62,
+              width: 560,
+              height: 64,
               borderRadius: 999,
               background: "#FFFFFF",
               padding: "8px 8px 8px 24px",
-              boxShadow: "0 18px 36px rgba(2, 44, 34, 0.35)",
+              boxShadow: "0 20px 40px rgba(2, 44, 34, 0.4)",
             }}
           >
             <div
@@ -293,24 +319,25 @@ export default function OpenGraphImage() {
                 display: "flex",
                 alignItems: "center",
                 gap: 10,
-                fontSize: 18,
-                color: "#64748B",
+                fontSize: 19,
+                color: "#475569",
                 fontWeight: 500,
               }}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" strokeWidth="2.2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" strokeWidth="2.3">
                 <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z" />
                 <circle cx="12" cy="11" r="2.2" />
               </svg>
-              <span>Search Lagos, Abuja, Port Harcourt...</span>
+              <span>Search homes and land</span>
             </div>
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                height: 46,
-                padding: "0 26px",
+                gap: 8,
+                height: 48,
+                padding: "0 28px",
                 borderRadius: 999,
                 background: "#059669",
                 color: "#FFFFFF",
@@ -318,7 +345,11 @@ export default function OpenGraphImage() {
                 fontWeight: 700,
               }}
             >
-              Search
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.5">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+              </svg>
+              <span>Search</span>
             </div>
           </div>
 
@@ -326,7 +357,7 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               fontSize: 15,
-              fontWeight: 600,
+              fontWeight: 700,
               color: "#A7F3D0",
               letterSpacing: "0.04em",
             }}
@@ -338,6 +369,11 @@ export default function OpenGraphImage() {
     ),
     {
       ...size,
+      fonts: [
+        { name: "Plus Jakarta Sans", data: font500, weight: 500, style: "normal" },
+        { name: "Plus Jakarta Sans", data: font700, weight: 700, style: "normal" },
+        { name: "Plus Jakarta Sans", data: font800, weight: 800, style: "normal" },
+      ],
     },
   );
 }
