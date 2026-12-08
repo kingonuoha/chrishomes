@@ -9,8 +9,11 @@ import { siteConfig } from "@/config/site";
  * external origins are rejected and replaced with `/` (zero upstream leakage).
  */
 
-/** Canonical site origin, e.g. `https://chrishomes.example.com`. */
+/** Canonical site origin, e.g. `https://chrishomes.org`. */
 export const SITE_ORIGIN = new URL(siteConfig.url).origin;
+
+/** Default OpenGraph / Twitter social preview route generated at the root segment. */
+export const DEFAULT_OG_IMAGE_PATH = "/opengraph-image";
 
 const PROTOCOL_PATTERN = /^[a-z][a-z0-9+.-]*:/i;
 
@@ -127,8 +130,11 @@ export function buildMetadata({
   ogImage,
 }: BuildMetadataInput): Metadata {
   const canonical = canonicalFor(path);
-  const image = siteAssetUrl(ogImage);
-  const images = image ? [{ url: image, alt: title }] : undefined;
+  const customImage = siteAssetUrl(ogImage);
+  const ogImages = customImage
+    ? [{ url: customImage, alt: title }]
+    : [{ url: absoluteUrl(DEFAULT_OG_IMAGE_PATH), width: 1200, height: 630, alt: title }];
+  const twitterImages = customImage ? [customImage] : [absoluteUrl(DEFAULT_OG_IMAGE_PATH)];
   const sendIndex = noindex ? { index: false, follow } : { index: true, follow: true };
 
   return {
@@ -144,13 +150,13 @@ export function buildMetadata({
       title,
       description,
       url: canonical,
-      ...(images ? { images } : {}),
+      images: ogImages,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(images ? { images: images.map((entry) => entry.url) } : {}),
+      images: twitterImages,
     },
     robots: {
       ...sendIndex,
