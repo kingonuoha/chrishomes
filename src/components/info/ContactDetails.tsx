@@ -1,6 +1,7 @@
 import { Building2, Clock3, Mail, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 import {
   CONTACT_PLACEHOLDER,
+  contactEmails,
   contactHref,
   hasAnyContactValue,
   hasContactValue,
@@ -8,12 +9,16 @@ import {
 } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-interface ContactRow {
-  label: string;
-  value: string;
-  icon: LucideIcon;
+interface ContactEntry {
+  text: string;
   href: string | null;
   external?: boolean;
+}
+
+interface ContactRow {
+  label: string;
+  entries: readonly ContactEntry[];
+  icon: LucideIcon;
 }
 
 export interface ContactDetailsProps {
@@ -25,29 +30,47 @@ export interface ContactDetailsProps {
 export function ContactDetails({ className, title = "Company details" }: ContactDetailsProps) {
   const { contact } = siteConfig;
   const anyPopulated = hasAnyContactValue();
+  const emails = contactEmails();
 
   const allRows: ContactRow[] = [
-    { label: "Email", value: contact.email, icon: Mail, href: contactHref("email", contact.email) },
-    { label: "Phone", value: contact.phone, icon: Phone, href: contactHref("phone", contact.phone) },
+    {
+      label: "Email",
+      icon: Mail,
+      entries:
+        emails.length > 0
+          ? emails.map((email) => ({ text: email, href: contactHref("email", email) }))
+          : [{ text: "", href: null }],
+    },
+    {
+      label: "Phone",
+      icon: Phone,
+      entries: [{ text: contact.phone, href: contactHref("phone", contact.phone) }],
+    },
     {
       label: "WhatsApp",
-      value: contact.whatsapp,
       icon: MessageCircle,
-      href: contactHref("whatsapp", contact.whatsapp),
-      external: true,
+      entries: [
+        {
+          text: contact.whatsapp,
+          href: contactHref("whatsapp", contact.whatsapp),
+          external: true,
+        },
+      ],
     },
-    { label: "Office", value: contact.address, icon: Building2, href: null },
-    { label: "Office hours", value: contact.officeHours, icon: Clock3, href: null },
+    { label: "Office", icon: Building2, entries: [{ text: contact.address, href: null }] },
+    { label: "Office hours", icon: Clock3, entries: [{ text: contact.officeHours, href: null }] },
   ];
 
-  const rows = anyPopulated ? allRows.filter((row) => hasContactValue(row.value)) : allRows;
+  const rows = anyPopulated
+    ? allRows.filter((row) => row.entries.some((entry) => hasContactValue(entry.text)))
+    : allRows;
 
   return (
     <div className={cn("rounded-xl border border-border bg-card p-5 shadow-sm", className)}>
       <h2 className="font-display text-base font-bold text-foreground">{title}</h2>
       <dl className="mt-3 space-y-3">
         {rows.map((row) => {
-          const isSet = hasContactValue(row.value);
+          const isSet = row.entries.some((entry) => hasContactValue(entry.text));
           const Icon = row.icon;
 
           return (
@@ -61,22 +84,30 @@ export function ContactDetails({ className, title = "Company details" }: Contact
                 </dt>
                 <dd
                   className={cn(
-                    "mt-0.5 text-sm leading-6 break-words",
+                    "mt-0.5 space-y-0.5 text-sm leading-6 break-words",
                     isSet ? "font-medium text-foreground" : "italic text-muted-foreground",
                   )}
                 >
-                  {isSet && row.href ? (
-                    <a
-                      href={row.href}
-                      className="text-primary underline-offset-4 hover:underline"
-                      {...(row.external
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                    >
-                      {row.value}
-                    </a>
-                  ) : isSet ? (
-                    row.value
+                  {isSet ? (
+                    row.entries.map((entry) =>
+                      hasContactValue(entry.text) ? (
+                        <div key={entry.text}>
+                          {entry.href ? (
+                            <a
+                              href={entry.href}
+                              className="text-primary underline-offset-4 hover:underline"
+                              {...(entry.external
+                                ? { target: "_blank", rel: "noopener noreferrer" }
+                                : {})}
+                            >
+                              {entry.text}
+                            </a>
+                          ) : (
+                            entry.text
+                          )}
+                        </div>
+                      ) : null,
+                    )
                   ) : (
                     CONTACT_PLACEHOLDER
                   )}

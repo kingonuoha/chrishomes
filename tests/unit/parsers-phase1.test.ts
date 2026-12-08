@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ListingSearchParams } from "@/types/property";
+import { siteConfig } from "@/config/site";
 import { GET as getListingsRoute } from "@/app/api/listings/route";
 import { GET as getDetailRoute } from "@/app/api/listings/[...slug]/route";
 import { GET as getAutocompleteRoute } from "@/app/api/locations/autocomplete/route";
@@ -1261,8 +1262,8 @@ describe("media proxy helpers", () => {
     expect(mediaProxyPath(upstream)).toBe(
       "/media/properties/images/thumbs/3802791/photo.webp",
     );
-    expect(mediaProxyUrl(upstream)).toMatch(
-      /^https:\/\/chrishomes\.example\.com\/media\/properties\/images\/thumbs\/3802791\/photo\.webp$/,
+    expect(mediaProxyUrl(upstream)).toBe(
+      `${siteConfig.url.replace(/\/+$/, "")}/media/properties/images/thumbs/3802791/photo.webp`,
     );
   });
 

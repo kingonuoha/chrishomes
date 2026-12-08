@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Clock3, Mail, MessageCircle, Phone, X } from "lucide-react";
-import { contactHref, hasContactValue, siteConfig } from "@/config/site";
+import { contactEmails, contactHref, hasContactValue, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 export interface ContactConciergeCardProps {
@@ -23,7 +23,7 @@ export function ContactConciergeCard({
 }: ContactConciergeCardProps) {
   const { contact } = siteConfig;
   const phoneHref = contactHref("phone", contact.phone);
-  const emailHref = contactHref("email", contact.email);
+  const emails = contactEmails();
   const whatsappHref = contactHref("whatsapp", contact.whatsapp);
   const hasHours = hasContactValue(contact.officeHours);
 
@@ -62,14 +62,17 @@ export function ContactConciergeCard({
               </li>
             ) : null}
 
-            {emailHref ? (
-              <li>
-                <a href={emailHref} className={LINK_ROW_CLASS}>
-                  <Mail className="size-4 shrink-0 text-forest-muted" aria-hidden="true" />
-                  <span>{contact.email}</span>
-                </a>
-              </li>
-            ) : null}
+            {emails.map((email) => {
+              const href = contactHref("email", email);
+              return href ? (
+                <li key={email}>
+                  <a href={href} className={LINK_ROW_CLASS}>
+                    <Mail className="size-4 shrink-0 text-forest-muted" aria-hidden="true" />
+                    <span>{email}</span>
+                  </a>
+                </li>
+              ) : null;
+            })}
 
             {whatsappHref ? (
               <li>

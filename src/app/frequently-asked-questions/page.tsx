@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArrowRight, MessageSquareText } from "lucide-react";
 import {
   CONTACT_PLACEHOLDER,
+  contactEmails,
   contactHref,
   hasAnyContactValue,
   hasContactValue,
@@ -19,9 +20,8 @@ export const metadata: Metadata = faqMetadata;
 export default function FrequentlyAskedQuestionsPage() {
   const { contact } = siteConfig;
   const anyPopulated = hasAnyContactValue();
-  const email = hasContactValue(contact.email) ? contact.email : CONTACT_PLACEHOLDER;
+  const emails = contactEmails();
   const phone = hasContactValue(contact.phone) ? contact.phone : CONTACT_PLACEHOLDER;
-  const emailHref = contactHref("email", contact.email);
   const phoneHref = contactHref("phone", contact.phone);
   const whatsappHref = contactHref("whatsapp", contact.whatsapp);
   const hasHours = hasContactValue(contact.officeHours);
@@ -94,13 +94,24 @@ export default function FrequentlyAskedQuestionsPage() {
                   <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-forest-muted">
                     Email
                   </dt>
-                  <dd className="mt-0.5 font-medium text-forest-foreground">
-                    {emailHref ? (
-                      <a href={emailHref} className="underline-offset-4 hover:underline">
-                        {email}
-                      </a>
+                  <dd className="mt-0.5 space-y-0.5 font-medium text-forest-foreground">
+                    {emails.length > 0 ? (
+                      emails.map((email) => {
+                        const href = contactHref("email", email);
+                        return (
+                          <div key={email}>
+                            {href ? (
+                              <a href={href} className="underline-offset-4 hover:underline">
+                                {email}
+                              </a>
+                            ) : (
+                              email
+                            )}
+                          </div>
+                        );
+                      })
                     ) : (
-                      email
+                      CONTACT_PLACEHOLDER
                     )}
                   </dd>
                 </div>

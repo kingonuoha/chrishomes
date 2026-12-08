@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronUp } from "lucide-react";
 import {
   CONTACT_PLACEHOLDER,
+  contactEmails,
   contactHref,
   hasAnyContactValue,
   hasContactValue,
@@ -63,27 +64,39 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
 export function Footer() {
   const { contact } = siteConfig;
   const anyPopulated = hasAnyContactValue();
+  const emails = contactEmails();
 
   const allContactRows: readonly {
     label: string;
-    value: string;
-    href: string | null;
-    external?: boolean;
+    values: readonly { text: string; href: string | null; external?: boolean }[];
   }[] = [
-    { label: "Email", value: contact.email, href: contactHref("email", contact.email) },
-    { label: "Phone", value: contact.phone, href: contactHref("phone", contact.phone) },
+    {
+      label: "Email",
+      values:
+        emails.length > 0
+          ? emails.map((email) => ({ text: email, href: contactHref("email", email) }))
+          : [{ text: "", href: null }],
+    },
+    {
+      label: "Phone",
+      values: [{ text: contact.phone, href: contactHref("phone", contact.phone) }],
+    },
     {
       label: "WhatsApp",
-      value: contact.whatsapp,
-      href: contactHref("whatsapp", contact.whatsapp),
-      external: true,
+      values: [
+        {
+          text: contact.whatsapp,
+          href: contactHref("whatsapp", contact.whatsapp),
+          external: true,
+        },
+      ],
     },
-    { label: "Office", value: contact.address, href: null },
-    { label: "Hours", value: contact.officeHours, href: null },
+    { label: "Office", values: [{ text: contact.address, href: null }] },
+    { label: "Hours", values: [{ text: contact.officeHours, href: null }] },
   ];
 
   const contactRows = anyPopulated
-    ? allContactRows.filter((row) => hasContactValue(row.value))
+    ? allContactRows.filter((row) => row.values.some((entry) => hasContactValue(entry.text)))
     : allContactRows;
 
   return (
@@ -103,24 +116,32 @@ export function Footer() {
               </h2>
               <dl className="mt-3 space-y-2 text-sm">
                 {contactRows.map((row) => {
-                  const isSet = hasContactValue(row.value);
+                  const hasAny = row.values.some((entry) => hasContactValue(entry.text));
 
                   return (
                     <div key={row.label} className="flex gap-3">
                       <dt className="w-16 shrink-0 text-forest-muted">{row.label}</dt>
-                      <dd className={isSet ? "text-forest-foreground/85" : "text-forest-muted"}>
-                        {isSet && row.href ? (
-                          <a
-                            href={row.href}
-                            className="underline-offset-4 hover:text-forest-foreground hover:underline"
-                            {...(row.external
-                              ? { target: "_blank", rel: "noopener noreferrer" }
-                              : {})}
-                          >
-                            {row.value}
-                          </a>
-                        ) : isSet ? (
-                          row.value
+                      <dd className={hasAny ? "space-y-1 text-forest-foreground/85" : "text-forest-muted"}>
+                        {hasAny ? (
+                          row.values.map((entry) =>
+                            hasContactValue(entry.text) ? (
+                              <div key={entry.text}>
+                                {entry.href ? (
+                                  <a
+                                    href={entry.href}
+                                    className="underline-offset-4 hover:text-forest-foreground hover:underline"
+                                    {...(entry.external
+                                      ? { target: "_blank", rel: "noopener noreferrer" }
+                                      : {})}
+                                  >
+                                    {entry.text}
+                                  </a>
+                                ) : (
+                                  entry.text
+                                )}
+                              </div>
+                            ) : null,
+                          )
                         ) : (
                           <span className="italic">{CONTACT_PLACEHOLDER}</span>
                         )}

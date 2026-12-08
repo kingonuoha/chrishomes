@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
@@ -8,7 +8,7 @@ import { FloatingContactWidget } from "@/components/layout/FloatingContactWidget
 import { Header } from "@/components/layout/Header";
 import { Providers } from "@/components/layout/Providers";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
-import { absoluteUrl } from "@/lib/seo/metadata";
+import { DEFAULT_OG_IMAGE_PATH, absoluteUrl } from "@/lib/seo/metadata";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -24,6 +24,14 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const DEFAULT_TITLE = `${siteConfig.name} — ${siteConfig.tagline}`;
+const DEFAULT_OG_IMAGE = absoluteUrl(DEFAULT_OG_IMAGE_PATH);
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#047857" },
+    { media: "(prefers-color-scheme: dark)", color: "#022C22" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -36,6 +44,14 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon", type: "image/png", sizes: "64x64" },
+    ],
+    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
+  },
   alternates: {
     canonical: "/",
   },
@@ -46,11 +62,20 @@ export const metadata: Metadata = {
     url: absoluteUrl("/"),
     title: DEFAULT_TITLE,
     description: siteConfig.description,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: DEFAULT_TITLE,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: siteConfig.description,
+    images: [DEFAULT_OG_IMAGE],
   },
   robots: {
     index: true,
